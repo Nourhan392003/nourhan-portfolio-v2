@@ -121,6 +121,10 @@
   var gallery = document.getElementById('gallery');
   var row = document.getElementById('work-row');
   var sticky = gallery ? gallery.querySelector('.gallery__sticky') : null;
+  var cards = row ? [].slice.call(row.children) : [];
+  var arcOn = !!(gallery && cards.length && !reduced);
+  if (arcOn) gallery.classList.add('gallery--arc');
+  var arcSized = false;
 
   function progressOf(el, vh) {
     var r = el.getBoundingClientRect();
@@ -146,20 +150,55 @@
       arch.style.opacity = String(Math.max(0, 1 - Math.max(0, p - 0.82) / 0.18));
     }
 
-    if (row && gallery && !reduced) {
-      var travel = Math.max(0, row.scrollWidth - window.innerWidth + 80);
-      /* the band must be tall enough to hold the horizontal travel while
-         it is pinned, otherwise there is no scroll distance to drive it */
-      var need = Math.round(vh + travel);
+    if (arcOn) {
+      var narrow = window.innerWidth < 760;
+      /* the stage has to hold the tallest card, because the cards are
+         positioned on the arc and no longer size the row themselves */
+      if (!arcSized) {
+        var maxH = 0;
+        for (var i = 0; i < cards.length; i++) {
+          maxH = Math.max(maxH, cards[i].offsetHeight);
+        }
+        if (maxH) {
+          row.style.height = (maxH + (narrow ? 20 : 40)) + 'px';
+          arcSized = true;
+        }
+      }
+      /* the band's scroll length is what drives the swing between cards */
+      var need = Math.round(vh + (cards.length - 1) * Math.round(vh * 0.5));
       if (gallery.style.height !== need + 'px') gallery.style.height = need + 'px';
-      /* centre the pinned row in the viewport instead of letting it cling to
-         the top edge and leave dead space under the cards */
       if (sticky) {
         var off = Math.max(0, Math.round((vh - sticky.offsetHeight) / 2)) + 'px';
         if (sticky.style.top !== off) sticky.style.top = off;
       }
       var gp = progressOf(gallery, vh);
-      row.style.transform = 'translate3d(' + (-gp * travel).toFixed(1) + 'px,0,0)';
+      var floatPos = gp * (cards.length - 1);
+      var step = narrow
+        ? Math.round(Math.min(window.innerWidth * 0.52, 210))
+        : Math.min(330, Math.round(window.innerWidth * 0.23));
+      var depth = narrow ? 80 : 150;
+      var ryMax = narrow ? 16 : 24;
+      for (var k = 0; k < cards.length; k++) {
+        var card = cards[k];
+        var o = k - floatPos;
+        var a = Math.abs(o);
+        if (a > 2.6) {
+          card.style.opacity = '0';
+          card.style.pointerEvents = 'none';
+          continue;
+        }
+        var tx = o * step;
+        var tz = -140 + Math.pow(a, 1.2) * depth;
+        var ry = o * -ryMax;
+        var sc = 1 - Math.min(0.16, a * 0.05);
+        var op = a < 0.5 ? 1 : Math.max(narrow ? 0.2 : 0.32, 1 - (a - 0.5) * 0.42);
+        card.style.transform = 'translate(-50%,-50%) translate3d(' + tx.toFixed(1) + 'px,0,' +
+          tz.toFixed(1) + 'px) rotateY(' + ry.toFixed(2) + 'deg) scale(' + sc.toFixed(3) + ')';
+        card.style.opacity = op.toFixed(2);
+        card.style.pointerEvents = a < 0.5 ? 'auto' : 'none';
+        card.style.zIndex = String(Math.round(40 - a * 6));
+        if (!card.classList.contains('is-in')) card.classList.add('is-in');
+      }
     }
   }
   function requestPaint() {
@@ -169,7 +208,8 @@
   }
   if (!reduced && (arch || row)) {
     window.addEventListener('scroll', requestPaint, { passive: true });
-    window.addEventListener('resize', requestPaint);
+    window.addEventListener('resize', function () { arcSized = false; requestPaint(); });
+    window.addEventListener('load', function () { arcSized = false; requestPaint(); });
     paint();
   }
 
