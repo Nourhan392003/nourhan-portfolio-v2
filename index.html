@@ -46,9 +46,18 @@
     <div class="hero__glow" aria-hidden="true"></div>
 
     <div class="hero__cards" aria-hidden="true">
-      <figure class="hero__card hero__card--1"><img src="assets/work-khazana.jpg" alt="" /></figure>
-      <figure class="hero__card hero__card--2"><img src="assets/work-photographer.jpg" alt="" /></figure>
-      <figure class="hero__card hero__card--3"><img src="assets/work-cafe.jpg" alt="" /></figure>
+      <div class="marquee">
+        <div class="marquee__track">
+          <figure class="hero__card"><img src="assets/work-khazana.jpg" alt="" /></figure>
+          <figure class="hero__card"><img src="assets/work-photographer.jpg" alt="" /></figure>
+          <figure class="hero__card"><img src="assets/work-cafe.jpg" alt="" /></figure>
+          <figure class="hero__card"><img src="assets/work-portfolio.jpg" alt="" /></figure>
+          <figure class="hero__card"><img src="assets/work-khazana.jpg" alt="" /></figure>
+          <figure class="hero__card"><img src="assets/work-photographer.jpg" alt="" /></figure>
+          <figure class="hero__card"><img src="assets/work-cafe.jpg" alt="" /></figure>
+          <figure class="hero__card"><img src="assets/work-portfolio.jpg" alt="" /></figure>
+        </div>
+      </div>
     </div>
 
     <div class="wrap hero__grid">
@@ -99,13 +108,15 @@
     </div>
   </section>
 
-  <!-- ── quote ────────────────────────────────────────────── -->
-  <section class="quote">
-    <div class="wrap">
-      <blockquote class="quote__card" data-reveal>
-        <p>I build it, test it, and keep it running.</p>
-        <cite>How I work</cite>
-      </blockquote>
+  <!-- ── quote: the arch grows to fill the screen ─────────── -->
+  <section class="stage" id="stage" aria-label="How I work">
+    <div class="stage__sticky">
+      <div class="arch" id="arch">
+        <blockquote class="arch__quote">
+          <p>I build it, test it, and keep it running.</p>
+          <cite>How I work</cite>
+        </blockquote>
+      </div>
     </div>
   </section>
 
@@ -142,7 +153,9 @@
         <p class="work__lede" data-reveal>Every card opens the live site. No mockups.</p>
       </header>
 
-      <div class="work__grid">
+      <div class="gallery" id="gallery">
+        <div class="gallery__sticky">
+          <div class="work__grid" id="work-row">
         <article class="card" data-reveal>
           <a class="card__shot" href="https://tcg-web-nuhh-nourhan392003s-projects.vercel.app/en/" target="_blank" rel="noopener">
             <img src="assets/work-khazana.jpg" alt="Khazana TCG storefront" loading="lazy" />
@@ -198,6 +211,8 @@
             <a class="card__link" href="https://nourhan-portfolio-two.vercel.app/" target="_blank" rel="noopener">Open live site <span aria-hidden="true">↗</span></a>
           </div>
         </article>
+          </div>
+        </div>
       </div>
     </div>
   </section>
