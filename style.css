@@ -331,11 +331,12 @@ a { color: inherit; text-decoration: none; }
   color: var(--paper-ink);
   padding: 100px 0 110px;
   border-radius: 34px 34px 0 0;
+  overflow-x: clip;
 }
 .work__head { max-width: 60ch; margin-bottom: 46px; }
 .work__lede { color: #5b5f70; margin: 0; }
 
-.gallery { position: relative; }
+.gallery { position: relative; overflow: clip; }
 .gallery__sticky { position: sticky; top: 0; }
 /* curved stage: cards sit on an arc in 3D and swing through it as you scroll */
 .gallery--arc .work__grid {
@@ -484,12 +485,12 @@ a { color: inherit; text-decoration: none; }
 @media (max-width: 900px) {
   .hero__grid { grid-template-columns: 1fr; gap: 8px; }
   .hero__portrait { order: -1; justify-content: flex-end; }
-  /* on a phone she is not standing on the fold, so her waist dissolves into
-     the backdrop instead of ending on a hard horizontal cut */
+  /* she is not standing on the fold on a phone, so her torso dissolves into the
+     backdrop instead of ending on a hard horizontal cut */
   .hero__portrait img {
-    width: min(76%, 360px);
-    -webkit-mask-image: linear-gradient(to bottom, #000 72%, rgba(0, 0, 0, 0) 99%);
-    mask-image: linear-gradient(to bottom, #000 72%, rgba(0, 0, 0, 0) 99%);
+    width: min(82%, 420px);
+    -webkit-mask-image: linear-gradient(to bottom, #000 80%, rgba(0, 0, 0, 0) 100%);
+    mask-image: linear-gradient(to bottom, #000 80%, rgba(0, 0, 0, 0) 100%);
   }
   .hero__carousel { top: 50%; perspective: 860px; }
   .hero__ring { --r: 186px; }
@@ -518,12 +519,21 @@ a { color: inherit; text-decoration: none; }
   .nav__burger[aria-expanded="true"] span:last-child { transform: translateY(-3.2px) rotate(-45deg); }
 
   .wrap { padding: 0 20px; }
-  .hero { padding: 96px 0 26px; min-height: auto; }
+  .hero { padding: 96px 0 26px; min-height: auto; max-height: none; }
   .hero__name { font-size: clamp(2.9rem, 15vw, 4.2rem); }
   .hero__role { font-size: 0.98rem; margin-bottom: 24px; }
   .hero__actions .btn { flex: 1 1 auto; }
   .hero__foot { flex-wrap: wrap; gap: 10px; margin-top: 34px; }
   .hero__hint { display: none; }
+  /* phone: her portrait runs the full width of the screen, so her whole head sits
+     below the nav and the fold cuts her across the chest instead of above her head */
+  .hero__portrait img {
+    width: calc(100% + 40px);
+    max-width: none;
+    margin-left: -20px;
+    -webkit-mask-image: linear-gradient(to bottom, #000 86%, rgba(0, 0, 0, 0) 100%);
+    mask-image: linear-gradient(to bottom, #000 86%, rgba(0, 0, 0, 0) 100%);
+  }
   .stage { height: 170vh; }
   .about, .journey { padding: 74px 0; }
   .work { padding: 74px 0 84px; border-radius: 24px 24px 0 0; }
