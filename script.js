@@ -109,6 +109,63 @@
     });
   }
 
+
+  /* ── scroll-driven motion ───────────────────────────────────
+     Two pinned sequences, both driven by scroll progress and both
+     disabled for reduced motion:
+       .stage  the arch card grows from a card to a full-bleed panel
+       .gallery  the work row travels horizontally while the band is pinned
+     Everything is rAF-throttled and reads layout once per frame. */
+  var arch = document.getElementById('arch');
+  var stage = document.getElementById('stage');
+  var gallery = document.getElementById('gallery');
+  var row = document.getElementById('work-row');
+
+  function progressOf(el, vh) {
+    var r = el.getBoundingClientRect();
+    var total = r.height - vh;
+    if (total <= 0) return 0;
+    return Math.min(1, Math.max(0, -r.top / total));
+  }
+
+  var ticking = false;
+  function paint() {
+    ticking = false;
+    var vh = window.innerHeight;
+
+    if (arch && stage && !reduced) {
+      var p = progressOf(stage, vh);
+      /* 0 → small arch card, 1 → full-bleed panel */
+      var scale = 0.66 + p * 1.85;
+      var topR = 220 * (1 - p);
+      var botR = 26 * (1 - p);
+      arch.style.transform = 'scale(' + scale.toFixed(4) + ')';
+      arch.style.borderRadius = topR.toFixed(1) + 'px ' + topR.toFixed(1) + 'px ' +
+        botR.toFixed(1) + 'px ' + botR.toFixed(1) + 'px';
+      arch.style.opacity = String(Math.max(0, 1 - Math.max(0, p - 0.82) / 0.18));
+    }
+
+    if (row && gallery && !reduced) {
+      var travel = Math.max(0, row.scrollWidth - window.innerWidth + 80);
+      /* the band must be tall enough to hold the horizontal travel while
+         it is pinned, otherwise there is no scroll distance to drive it */
+      var need = Math.round(vh + travel);
+      if (gallery.style.height !== need + 'px') gallery.style.height = need + 'px';
+      var gp = progressOf(gallery, vh);
+      row.style.transform = 'translate3d(' + (-gp * travel).toFixed(1) + 'px,0,0)';
+    }
+  }
+  function requestPaint() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(paint);
+  }
+  if (!reduced && (arch || row)) {
+    window.addEventListener('scroll', requestPaint, { passive: true });
+    window.addEventListener('resize', requestPaint);
+    paint();
+  }
+
   /* ── year ───────────────────────────────────────────────── */
   var year = document.getElementById('year');
   if (year) year.textContent = String(new Date().getFullYear());
