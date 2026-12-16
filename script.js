@@ -120,6 +120,7 @@
   var stage = document.getElementById('stage');
   var gallery = document.getElementById('gallery');
   var row = document.getElementById('work-row');
+  var sticky = gallery ? gallery.querySelector('.gallery__sticky') : null;
 
   function progressOf(el, vh) {
     var r = el.getBoundingClientRect();
@@ -151,6 +152,12 @@
          it is pinned, otherwise there is no scroll distance to drive it */
       var need = Math.round(vh + travel);
       if (gallery.style.height !== need + 'px') gallery.style.height = need + 'px';
+      /* centre the pinned row in the viewport instead of letting it cling to
+         the top edge and leave dead space under the cards */
+      if (sticky) {
+        var off = Math.max(0, Math.round((vh - sticky.offsetHeight) / 2)) + 'px';
+        if (sticky.style.top !== off) sticky.style.top = off;
+      }
       var gp = progressOf(gallery, vh);
       row.style.transform = 'translate3d(' + (-gp * travel).toFixed(1) + 'px,0,0)';
     }
