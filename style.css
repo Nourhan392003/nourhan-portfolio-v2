@@ -133,7 +133,8 @@ a { color: inherit; text-decoration: none; }
 .hero {
   position: relative;
   min-height: 100svh;
-  max-height: 110svh;
+  /* no max-height: the hero is bottom-aligned, so capping it makes a taller
+     stack overflow upward and push her portrait off the top of the screen */
   display: flex; flex-direction: column; justify-content: flex-end;
   padding: 120px 0 34px;
   overflow: hidden;
@@ -525,6 +526,10 @@ a { color: inherit; text-decoration: none; }
   .hero__actions .btn { flex: 1 1 auto; }
   .hero__foot { flex-wrap: wrap; gap: 10px; margin-top: 34px; }
   .hero__hint { display: none; }
+  /* the portrait is full-bleed here, so the card ring can only ever show as a
+     sliver of card cut off at the screen edge; it is removed on phones rather
+     than left as a stray box. The band stays on tablets and desktop. */
+  .hero__carousel { display: none; }
   /* phone: her portrait runs the full width of the screen, so her whole head sits
      below the nav and the fold cuts her across the chest instead of above her head */
   .hero__portrait img {
