@@ -37,7 +37,7 @@ body {
   overflow-x: hidden;
 }
 
-img { max-width: 100%; display: block; }
+img { max-width: 100%; height: auto; display: block; }
 
 a { color: inherit; text-decoration: none; }
 
@@ -191,28 +191,35 @@ a { color: inherit; text-decoration: none; }
 
 /* floating work cards behind the portrait */
 .hero__cards {
-  position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  position: absolute; left: 0; right: 0; top: 9%;
+  z-index: 1; pointer-events: none;
   overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
+.marquee { overflow: hidden; }
+.marquee__track {
+  display: flex; gap: 22px; width: max-content;
+  animation: marquee 46s linear infinite;
+  will-change: transform;
 }
 .hero__card {
-  position: absolute;
   margin: 0;
   width: 300px;
   border-radius: 14px;
   overflow: hidden;
   border: 1px solid rgba(233, 234, 243, 0.14);
   box-shadow: 0 24px 60px rgba(3, 4, 10, 0.6);
-  opacity: 0.5;
+  opacity: 0.55;
   filter: saturate(0.85);
 }
+.hero__card:nth-child(odd) { transform: rotate(-2.2deg) translateY(10px); }
+.hero__card:nth-child(even) { transform: rotate(2deg) translateY(-8px); }
 .hero__card img { width: 100%; height: 188px; object-fit: cover; }
-.hero__card--1 { top: 13%; left: 2%; transform: rotate(-7deg); animation: float 13s ease-in-out infinite; }
-.hero__card--2 { top: 7%; right: 3%; transform: rotate(6deg); animation: float 16s ease-in-out infinite reverse; }
-.hero__card--3 { top: 40%; left: 40%; transform: rotate(-3deg); animation: float 19s ease-in-out infinite; opacity: 0.35; }
 
-@keyframes float {
-  0%, 100% { translate: 0 0; }
-  50% { translate: 0 -22px; }
+@keyframes marquee {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
 }
 
 .hero__foot {
@@ -243,28 +250,38 @@ a { color: inherit; text-decoration: none; }
 }
 .stat__label { font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
 
-/* ── quote ────────────────────────────────────────────────── */
-.quote { padding: 90px 0 20px; }
-.quote__card {
-  margin: 0;
-  padding: clamp(34px, 6vw, 64px);
-  border-radius: 26px;
+/* ── arch stage: a card that grows to fill the screen ─────── */
+.stage { position: relative; height: 190vh; }
+.stage__sticky {
+  position: sticky; top: 0; height: 100svh;
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden;
+}
+.arch {
+  position: relative;
+  width: min(46vw, 420px);
+  height: min(72vh, 640px);
+  display: flex; align-items: center; justify-content: center;
+  padding: clamp(26px, 4vw, 54px);
+  border-radius: 999px 999px 26px 26px;
   background:
-    radial-gradient(120% 140% at 8% 10%, rgba(124, 140, 255, 0.5), transparent 55%),
-    radial-gradient(100% 120% at 92% 90%, rgba(167, 139, 250, 0.42), transparent 60%),
-    linear-gradient(120deg, #121734, #1a1440 60%, #0d1226);
-  border: 1px solid rgba(233, 234, 243, 0.14);
+    radial-gradient(120% 120% at 12% 8%, rgba(124, 140, 255, 0.55), transparent 55%),
+    radial-gradient(100% 120% at 88% 92%, rgba(167, 139, 250, 0.45), transparent 60%),
+    linear-gradient(150deg, #1b2450, #2b2260 55%, #101733);
+  border: 1px solid rgba(233, 234, 243, 0.16);
+  box-shadow: 0 40px 90px rgba(3, 4, 10, 0.6);
+  transform-origin: 50% 60%;
+  will-change: transform, border-radius;
 }
-.quote__card p {
-  margin: 0 0 18px;
-  font-family: var(--serif);
-  font-style: italic;
-  font-size: clamp(1.6rem, 3.6vw, 2.6rem);
-  line-height: 1.15;
-  letter-spacing: -0.01em;
+.arch__quote { margin: 0; text-align: center; }
+.arch__quote p {
+  margin: 0 0 16px;
+  font-family: var(--serif); font-style: italic;
+  font-size: clamp(1.35rem, 2.6vw, 2.1rem);
+  line-height: 1.2; letter-spacing: -0.01em;
 }
-.quote__card cite {
-  font-style: normal; font-size: 11px; letter-spacing: 0.2em;
+.arch__quote cite {
+  font-style: normal; font-size: 10.5px; letter-spacing: 0.2em;
   text-transform: uppercase; color: var(--accent-3);
 }
 
@@ -276,9 +293,11 @@ a { color: inherit; text-decoration: none; }
 .about__copy p { max-width: 56ch; color: #c2c6da; }
 .about__accent { display: flex; justify-content: center; }
 .about__accent img {
-  width: min(100%, 220px);
-  opacity: 0.9;
+  width: min(100%, 196px);
+  opacity: 0.95;
   filter: drop-shadow(0 24px 48px rgba(5, 7, 15, 0.6));
+  -webkit-mask-image: linear-gradient(to bottom, #000 84%, rgba(0, 0, 0, 0) 100%);
+  mask-image: linear-gradient(to bottom, #000 84%, rgba(0, 0, 0, 0) 100%);
 }
 
 /* ── work (light) ─────────────────────────────────────────── */
@@ -291,9 +310,15 @@ a { color: inherit; text-decoration: none; }
 .work__head { max-width: 60ch; margin-bottom: 46px; }
 .work__lede { color: #5b5f70; margin: 0; }
 
+.gallery { position: relative; }
+.gallery__sticky { position: sticky; top: 0; }
 .work__grid {
-  display: grid; grid-template-columns: repeat(2, 1fr); gap: 26px;
+  display: flex; gap: 26px;
+  width: max-content;
+  padding: 12px 0 28px;
+  will-change: transform;
 }
+.work__grid > .card { width: min(46vw, 520px); flex: 0 0 auto; }
 .card {
   background: #fffdf8;
   border: 1px solid rgba(20, 22, 31, 0.1);
@@ -419,11 +444,11 @@ a { color: inherit; text-decoration: none; }
   .hero__grid { grid-template-columns: 1fr; gap: 8px; }
   .hero__portrait { order: -1; justify-content: flex-end; }
   .hero__portrait img { width: min(78%, 360px); }
-  .hero__cards { opacity: 0.5; }
-  .hero__card--1 { top: 8%; left: -8%; width: 170px; }
-  .hero__card--2 { top: 20%; right: -6%; width: 170px; }
-  .hero__card--3 { display: none; }
-  .hero__card img { height: 108px; }
+  .hero__cards { top: 6%; opacity: 0.7; }
+  .hero__card { width: 190px; }
+  .hero__card img { height: 120px; }
+  .arch { width: min(78vw, 380px); height: min(64vh, 520px); }
+  .work__grid > .card { width: min(80vw, 420px); }
   .about__grid { grid-template-columns: 1fr; gap: 34px; }
   .about__accent { justify-content: flex-start; }
   .about__accent img { width: 150px; }
@@ -451,7 +476,7 @@ a { color: inherit; text-decoration: none; }
   .hero__actions .btn { flex: 1 1 auto; }
   .hero__foot { flex-wrap: wrap; gap: 10px; margin-top: 34px; }
   .hero__hint { display: none; }
-  .quote { padding: 64px 0 10px; }
+  .stage { height: 170vh; }
   .about, .journey { padding: 74px 0; }
   .work { padding: 74px 0 84px; border-radius: 24px 24px 0 0; }
   .stack { padding: 80px 0; }
