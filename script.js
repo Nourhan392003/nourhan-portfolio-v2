@@ -486,6 +486,7 @@
     if (deckH !== need) { deck.style.height = need + 'px'; deckH = need; }
     var p = progressOf(deck, vh);
     var f = p * (deckCards.length - 1);
+    var near = Math.round(f);
     var stepX = narrow ? 130 : 430;
     var stepY = narrow ? 110 : 240;
     var depth = narrow ? 420 : 520;
@@ -515,7 +516,7 @@
          the front its caption is off outright, so it can never be read beside
          the next one. A card still coming in keeps its caption and brightens it
          as it lands. */
-      if (deckMetas[i]) deckMetas[i].style.opacity = op > 0.6 ? '1' : '0';
+      if (deckMetas[i]) deckMetas[i].style.opacity = i === near ? '1' : '0';
       c.style.pointerEvents = Math.abs(o) < 0.5 ? 'auto' : 'none';
       c.style.zIndex = String(40 - Math.round(Math.abs(o) * 6));
     }
