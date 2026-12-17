@@ -486,27 +486,27 @@
     if (deckH !== need) { deck.style.height = need + 'px'; deckH = need; }
     var p = progressOf(deck, vh);
     var f = p * (deckCards.length - 1);
-    var stepX = narrow ? 118 : 380;
-    var stepY = narrow ? 74 : 190;
+    var stepX = narrow ? 106 : 300;
+    var stepY = narrow ? 62 : 160;
     var depth = narrow ? 420 : 520;
     for (var i = 0; i < deckCards.length; i++) {
       var c = deckCards[i];
       var o = i - f;
       var ahead = o > 0 ? o : 0;
       var past = o < 0 ? -o : 0;
-      if (ahead > 3.6 || past > 0.4) { c.style.opacity = '0'; c.style.pointerEvents = 'none'; if (deckMetas[i]) deckMetas[i].style.opacity = '0'; continue; }
+      if (ahead > 3.3 || past > 1.9) { c.style.opacity = '0'; c.style.pointerEvents = 'none'; if (deckMetas[i]) deckMetas[i].style.opacity = '0'; continue; }
       /* the deck runs right to left, the way the reference does: a card waits
          to the right and further back, comes forward and flattens into the
          centre, and once its turn is over it slides out to the left and dims
          fast. Its caption travels inside the card, so it is gone before the
          next card's caption can be read over it. */
-      var tx = ahead * stepX - past * (narrow ? 260 : 520);
-      var ty = -ahead * stepY + past * (narrow ? 30 : 70);
-      var tz = -ahead * depth - past * depth * 0.5;
-      var rx = Math.min(52, ahead * 26 + past * 12);
-      var ry = ahead * 9 - past * 6;
-      var sc = 1 - ahead * 0.2 - past * 0.18;
-      var op = o >= 0 ? Math.max(0.34, 1 - ahead * 0.16) : Math.max(0, 1 - past * 14);
+      var tx = ahead * stepX - past * (narrow ? 150 : 260);
+      var ty = -ahead * stepY + past * (narrow ? 90 : 200);
+      var tz = -ahead * depth - past * depth * 0.55;
+      var rx = Math.min(52, ahead * 26 + past * 16);
+      var ry = ahead * 9 - past * 7;
+      var sc = 1 - ahead * 0.2 - past * 0.2;
+      var op = o >= 0 ? Math.max(0.34, 1 - ahead * 0.16) : Math.max(0, 0.6 - past * 0.34);
       c.style.transform = 'translate(-50%,-50%) translate3d(' + tx.toFixed(1) + 'px,' + ty.toFixed(1) +
         'px,' + tz.toFixed(1) + 'px) rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) +
         'deg) scale(' + sc.toFixed(3) + ')';
