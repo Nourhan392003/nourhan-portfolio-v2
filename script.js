@@ -187,6 +187,33 @@
   }
   function lerp(a, b, t) { return a + (b - a) * t; }
 
+  var SVGNS = 'http://www.w3.org/2000/svg';
+  /* one hairline per figure: it leaves the number, elbows once, and lands on the
+     card edge, so it stays attached to both ends through the whole transition */
+  function buildLeaders(seq) {
+    var stage = seq.querySelector('.panelseq__stage');
+    if (!stage || stage.querySelector('.leaders')) return null;
+    var svg = document.createElementNS(SVGNS, 'svg');
+    svg.setAttribute('class', 'leaders');
+    svg.setAttribute('aria-hidden', 'true');
+    var stats = seq.querySelectorAll('.stat');
+    var items = [];
+    for (var i = 0; i < stats.length; i++) {
+      var line = document.createElementNS(SVGNS, 'polyline');
+      line.setAttribute('class', 'leader');
+      var a = document.createElementNS(SVGNS, 'circle');
+      a.setAttribute('class', 'leader__dot');
+      var b = document.createElementNS(SVGNS, 'circle');
+      b.setAttribute('class', 'leader__dot leader__dot--accent');
+      svg.appendChild(line);
+      svg.appendChild(a);
+      svg.appendChild(b);
+      items.push({ line: line, a: a, b: b, stat: stats[i] });
+    }
+    stage.insertBefore(svg, stage.firstChild);
+    return items;
+  }
+
   function paintPanels(vh) {
     if (!seqs.length) return;
     var vw = window.innerWidth;
@@ -200,46 +227,82 @@
       var stage = seq.querySelector('.panelseq__stage');
       var panel = seq.querySelector('.panel');
       if (!stage || !panel) continue;
+      if (!seq._leaders) seq._leaders = buildLeaders(seq);
 
       seq.style.setProperty('--cardw', cardW.toFixed(0) + 'px');
       var p = progressOf(seq, vh);
-      /* grow, hold, then shrink back to the card */
-      var grow = smooth(0.10, 0.50, p);
-      var shrink = smooth(0.90, 1.0, p);
-      var g = grow * (1 - shrink);
+
+      /* the reference order: open full-bleed, shrink to the card, flip,
+         open the photo face, then shrink away for the next section */
+      var shrink1 = smooth(0.13, 0.44, p);
+      var grow2 = smooth(0.54, 0.85, p);
+      var endOut = smooth(0.87, 1.00, p);
+      var g = Math.min(1, Math.max(0, 1 - shrink1 + grow2 - endOut));
 
       var w = lerp(cardW, vw, g);
       var h = lerp(cardH, vh, g);
       var cap = lerp(cardW * 0.5, capFull, g);
+      var t = Math.min(1, Math.max(0, (w - cardW) / Math.max(1, vw - cardW)));
+
       panel.style.setProperty('--pw', w.toFixed(1) + 'px');
       panel.style.setProperty('--ph', h.toFixed(1) + 'px');
       panel.style.setProperty('--cap', cap.toFixed(1) + 'px');
       panel.style.setProperty('--pbr', (16 * (1 - g)).toFixed(1) + 'px');
-      /* on a phone the card sits a little above centre so the figures have room;
-         the offset is gone by the time the panel is full-bleed */
       panel.style.setProperty('--pdy', (phone ? -vh * 0.06 * (1 - g) : 0).toFixed(1) + 'px');
+      panel.style.setProperty('--flip', (180 * smooth(0.452, 0.528, p)).toFixed(2) + 'deg');
 
-      var cardOut = smooth(0.20, 0.34, p);
-      var cardBack = smooth(0.905, 0.99, p);
-      panel.style.setProperty('--cardop', Math.max(0, Math.min(1, 1 - cardOut + cardBack)).toFixed(3));
+      /* card-scale composition cross-fades into the full-bleed one, so the
+         words are never re-wrapped mid-transition */
+      panel.style.setProperty('--smop', (1 - smooth(0.30, 0.62, t)).toFixed(3));
+      panel.style.setProperty('--lgop', smooth(0.44, 0.80, t).toFixed(3));
 
-      var hold = 1 - smooth(0.88, 0.94, p);
-      var l1 = smooth(0.44, 0.58, p) * hold;
-      var l2 = smooth(0.52, 0.66, p) * hold;
-      var meta = smooth(0.60, 0.72, p) * hold;
-      panel.style.setProperty('--fullop', Math.min(1, smooth(0.32, 0.46, p) * hold * 1.5).toFixed(3));
-      panel.style.setProperty('--wipe1', (100 - l1 * 100).toFixed(1) + '%');
-      panel.style.setProperty('--wipe2', (100 - l2 * 100).toFixed(1) + '%');
-      panel.style.setProperty('--metafop', meta.toFixed(3));
-      var pop = smooth(0.32, 0.50, p) * hold;
+      /* the photo face opens: portrait pops, then the quote line by line */
+      var pop = smooth(0.55, 0.85, t);
       panel.style.setProperty('--pop', pop.toFixed(3));
       panel.style.setProperty('--py', (16 * (1 - pop)).toFixed(1) + 'px');
+      panel.style.setProperty('--wipe1', (100 - smooth(0.62, 0.86, t) * 100).toFixed(1) + '%');
+      panel.style.setProperty('--wipe2', (100 - smooth(0.70, 0.94, t) * 100).toFixed(1) + '%');
+      panel.style.setProperty('--metafop', smooth(0.80, 0.97, t).toFixed(3));
 
+      /* the figures arrive during the shrink, count, and leave before the flip */
       var nums = seq.querySelector('.numbers');
+      var nIn = smooth(0.16, 0.30, p);
+      var nOut = smooth(0.450, 0.500, p);
+      var nOp = nIn * (1 - nOut);
       if (nums) {
-        var fade = 1 - smooth(0.06, 0.30, p);
-        nums.style.opacity = fade.toFixed(3);
-        nums.style.transform = 'translate3d(0,' + (-16 * (1 - fade)).toFixed(1) + 'px,0)';
+        nums.style.opacity = nOp.toFixed(3);
+        nums.style.transform = 'translate3d(0,' + (-14 * (1 - nIn)).toFixed(1) + 'px,0)';
+      }
+      var count = smooth(0.18, 0.44, p);
+      var numEls = seq.querySelectorAll('.stat__num');
+      for (var k = 0; k < numEls.length; k++) {
+        var target = numEls[k].getAttribute('data-count');
+        if (target !== null) numEls[k].textContent = String(Math.round(parseFloat(target) * count));
+      }
+
+      if (seq._leaders) {
+        var svgEl = stage.querySelector('.leaders');
+        if (svgEl) svgEl.style.opacity = nOp.toFixed(3);
+        var pr = panel.getBoundingClientRect();
+        var pcx = pr.left + pr.width / 2;
+        for (var m = 0; m < seq._leaders.length; m++) {
+          var it = seq._leaders[m];
+          var r = it.stat.querySelector('.stat__num').getBoundingClientRect();
+          var left = (r.left + r.width / 2) < pcx;
+          var ax = left ? r.right + 2 : r.left - 2;
+          var ay = r.top + r.height * 0.55;
+          var tx = left ? pr.left + 2 : pr.right - 2;
+          var ty = Math.min(Math.max(ay, pr.top + cap * 0.62), pr.bottom - 14);
+          var ex = ax + (tx - ax) * 0.32;
+          it.line.setAttribute('points',
+            ax.toFixed(1) + ',' + ay.toFixed(1) + ' ' +
+            ex.toFixed(1) + ',' + ay.toFixed(1) + ' ' +
+            tx.toFixed(1) + ',' + ty.toFixed(1));
+          it.a.setAttribute('cx', ax.toFixed(1));
+          it.a.setAttribute('cy', ay.toFixed(1));
+          it.b.setAttribute('cx', tx.toFixed(1));
+          it.b.setAttribute('cy', ty.toFixed(1));
+        }
       }
     }
   }
