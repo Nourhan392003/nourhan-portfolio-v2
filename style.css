@@ -658,18 +658,30 @@ main > section.rise-sec::before {
   .journey__grid { grid-template-columns: 1fr; gap: 30px; }
   /* phone: the card keeps its arch, the cap is a share of the panel width
      rather than a semicircle, so it never eats a fifth of the screen */
+  /* phone keeps the reference arrangement: two figures either side of the card,
+     anchored to its four corners and joined to it by short hairlines. The gap
+     between the two figures in a column is the card's own height, so they line
+     up with its top and bottom corners rather than the screen's. */
   .panelseq.is-live .numbers {
-    inset: auto 0 9svh 0;
-    grid-template-columns: 1fr 1fr;
-    gap: 20px 16px;
-    padding: 0 24px;
-    align-items: end;
+    inset: 0;
+    grid-template-columns: 1fr var(--cardw, 133px) 1fr;
+    gap: 0 8px;
+    padding: 0 14px;
+    align-items: center;
   }
-  .panelseq.is-live .numbers__col { display: contents; }
+  .panelseq.is-live .numbers__col {
+    display: flex; flex-direction: column;
+    justify-content: center;
+    gap: calc(var(--cardw, 133px) * 1.8 - 34px);
+  }
+  /* the gap element is hidden on phone, so the two columns need explicit
+     placement or the right one slides into the card's middle column */
+  .panelseq.is-live .numbers__col--l { grid-column: 1; }
   .panelseq.is-live .numbers__gap { display: none; }
-  .panelseq.is-live .numbers__col--r { text-align: left; }
-  .panelseq.is-live .stat__num { font-size: clamp(1.8rem, 8.4vw, 2.5rem); }
-  .panelseq.is-live .stat__label { font-size: 10px; letter-spacing: 0.1em; }
+  .panelseq.is-live .numbers__col--r { grid-column: 3; }
+  .panelseq.is-live .numbers__col--r { align-items: flex-end; text-align: right; }
+  .panelseq.is-live .stat__num { font-size: clamp(1.5rem, 7vw, 2.1rem); line-height: 1; }
+  .panelseq.is-live .stat__label { font-size: 9.5px; letter-spacing: 0.08em; max-width: 40vw; }
   .panelseq.is-live .panel__lg--photo {
     grid-template-columns: minmax(0, 1fr);
     gap: 18px; padding: 30px 26px 34px;
@@ -706,9 +718,18 @@ main > section.rise-sec::before {
      copy, so her head sits below the nav, her figure is cut around the chest where
      the copy starts, and the eyebrow, name, role and buttons all land on first paint */
   .panelseq.is-live { height: 260svh; }
-  /* phone: the card is narrow, so hairline leaders would cross each other
-     and the figures. The figures read as two stacked columns instead. */
-  .panelseq.is-live .leaders { display: none; }
+  /* only the smallest screens drop the leaders: there is no room for four
+     figures beside a card and the lines would run through the labels */
+  @media (max-width: 359px) {
+    .panelseq.is-live .leaders { display: none; }
+    .panelseq.is-live .numbers {
+      inset: auto 0 8svh 0;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px 14px; padding: 0 20px; align-items: end;
+    }
+    .panelseq.is-live .numbers__col { display: contents; }
+    .panelseq.is-live .numbers__col--r { text-align: left; align-items: flex-start; }
+  }
   .about, .journey { padding: 74px 0; }
   .work { padding: 74px 0 84px; border-radius: 24px 24px 0 0; }
   .stack { padding: 80px 0; }
