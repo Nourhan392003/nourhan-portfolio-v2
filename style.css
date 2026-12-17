@@ -906,13 +906,15 @@ main > section.rise-sec::before {
   pointer-events: none;
   z-index: 0;
   background:
-    radial-gradient(58% 22% at 50% 26%, rgba(140, 160, 235, 0.16), rgba(140, 160, 235, 0) 72%),
+    radial-gradient(60% 20% at 50% 27%, rgba(150, 170, 245, 0.22), rgba(150, 170, 245, 0) 74%),
+    radial-gradient(120% 34% at 50% 30%, rgba(96, 116, 186, 0.14), rgba(96, 116, 186, 0) 76%),
     linear-gradient(180deg,
       rgba(3, 4, 10, 0) 0%,
-      rgba(4, 6, 12, 0.55) 24%,
-      rgba(7, 9, 16, 0.95) 30%,
-      #05060c 46%,
-      #04050a 100%);
+      rgba(6, 8, 15, 0.6) 25%,
+      rgba(17, 22, 38, 0.92) 30%,
+      #101728 44%,
+      #0a0f1b 62%,
+      #06080f 100%);
 }
 .deck__floor::before {
   content: "";
