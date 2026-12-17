@@ -517,6 +517,10 @@
          next card's caption can be read over it. */
       var tx = (narrow ? -24 : -120) + ahead * stepX - past * (narrow ? 230 : 400);
       var ty = -ahead * stepY + past * (narrow ? 150 : 260);
+      /* the first two projects rise up out of the floor: while one of them is
+         still on its way in it waits below the bottom edge and lifts into
+         place, the way the card stands up at the start of the reference. */
+      if (i < 2 && o >= 0) ty += ahead * vh * (narrow ? 0.95 : 0.85);
       var tz = -ahead * depth - past * depth * 1.15;
       var rx = Math.min(52, ahead * 26 + past * 22);
       var ry = ahead * 9 - past * 10;
@@ -539,7 +543,7 @@
         m.style.transform = 'translate(-50%,-50%) translate3d(' + tx.toFixed(1) + 'px,' +
           (ty + mh * 0.5 + 6).toFixed(1) + 'px,' + tz.toFixed(1) + 'px) rotateX(' + (-rx).toFixed(2) +
           'deg) rotateY(' + ry.toFixed(2) + 'deg) scale(' + sc.toFixed(3) + ',-' + sc.toFixed(3) + ')';
-        m.style.opacity = (op * 0.22).toFixed(2);
+        m.style.opacity = (op * 0.3).toFixed(2);
       }
       ops[i] = op; absos[i] = Math.abs(o);
     }
