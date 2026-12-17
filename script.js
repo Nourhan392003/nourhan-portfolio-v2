@@ -515,7 +515,7 @@
          the front its caption is off outright, so it can never be read beside
          the next one. A card still coming in keeps its caption and brightens it
          as it lands. */
-      if (deckMetas[i]) deckMetas[i].style.opacity = o < 0 ? '0' : (op * op).toFixed(2);
+      if (deckMetas[i]) deckMetas[i].style.opacity = Math.abs(o) < 0.55 ? '1' : '0';
       c.style.pointerEvents = Math.abs(o) < 0.5 ? 'auto' : 'none';
       c.style.zIndex = String(40 - Math.round(Math.abs(o) * 6));
     }
