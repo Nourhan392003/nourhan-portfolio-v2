@@ -72,37 +72,56 @@
     </div>
   </section>
 
-  <!-- ── stats ────────────────────────────────────────────── -->
-  <section class="stats">
-    <div class="wrap stats__grid">
-      <div class="stat" data-reveal>
-        <span class="stat__num" data-count="4">0</span>
-        <span class="stat__label">live sites</span>
-      </div>
-      <div class="stat" data-reveal>
-        <span class="stat__num" data-count="2">0</span>
-        <span class="stat__label">languages, EN and AR</span>
-      </div>
-      <div class="stat" data-reveal>
-        <span class="stat__num" data-count="1">0</span>
-        <span class="stat__label">client project</span>
-      </div>
-      <div class="stat" data-reveal>
-        <span class="stat__num" data-count="2025">0</span>
-        <span class="stat__label">freelancing since</span>
-      </div>
-    </div>
-  </section>
+  <!-- ── panel 01: the numbers, and the arch that opens out of them ──
+       one arch panel per section: it sits as a card in the row, grows to
+       full-bleed on scroll, reveals the next content inside, then shrinks
+       back as the following panel rises. -->
+  <section class="panelseq" id="numbers" aria-label="In numbers">
+    <div class="panelseq__stage">
 
-  <!-- ── quote: the arch grows to fill the screen ─────────── -->
-  <section class="stage" id="stage" aria-label="How I work">
-    <div class="stage__sticky">
-      <div class="arch" id="arch">
-        <blockquote class="arch__quote">
-          <p>I build it, test it, and keep it running.</p>
-          <cite>How I work</cite>
-        </blockquote>
+      <div class="numbers">
+        <div class="numbers__col numbers__col--l">
+          <div class="stat">
+            <span class="stat__num" data-count="4">4</span>
+            <span class="stat__label">live sites</span>
+          </div>
+          <div class="stat">
+            <span class="stat__num" data-count="1">1</span>
+            <span class="stat__label">client project</span>
+          </div>
+        </div>
+        <div class="numbers__gap" aria-hidden="true"></div>
+        <div class="numbers__col numbers__col--r">
+          <div class="stat">
+            <span class="stat__num" data-count="2">2</span>
+            <span class="stat__label">languages, EN and AR</span>
+          </div>
+          <div class="stat">
+            <span class="stat__num stat__num--year">2025</span>
+            <span class="stat__label">freelancing since</span>
+          </div>
+        </div>
       </div>
+
+      <div class="panel" id="panel-1">
+        <div class="panel__card" aria-hidden="true">
+          <p class="panel__eyebrow">How I work</p>
+          <p class="panel__teaser">I build it, test it, and keep it running.</p>
+        </div>
+        <div class="panel__full">
+          <div class="panel__portrait" aria-hidden="true">
+            <img src="assets/cutout-waist.webp" alt="" width="602" height="1100" />
+          </div>
+          <div class="panel__text">
+            <p class="panel__eyebrow">How I work</p>
+            <blockquote class="panel__quote">
+              <p><span class="ln">I build it, test it,</span><span class="ln">and keep it running.</span></p>
+            </blockquote>
+            <p class="panel__cite">Front-end developer &middot; Egypt</p>
+          </div>
+        </div>
+      </div>
+
     </div>
   </section>
 
