@@ -486,15 +486,15 @@
     if (deckH !== need) { deck.style.height = need + 'px'; deckH = need; }
     var p = progressOf(deck, vh);
     var f = p * (deckCards.length - 1);
-    var stepX = narrow ? 44 : 150;
-    var stepY = narrow ? 52 : 118;
-    var depth = narrow ? 210 : 340;
+    var stepX = narrow ? 76 : 215;
+    var stepY = narrow ? 42 : 92;
+    var depth = narrow ? 340 : 600;
     for (var i = 0; i < deckCards.length; i++) {
       var c = deckCards[i];
       var o = i - f;
       var ahead = o > 0 ? o : 0;
       var past = o < 0 ? -o : 0;
-      if (ahead > 2.4 || past > 0.4) { c.style.opacity = '0'; c.style.pointerEvents = 'none'; if (deckMetas[i]) deckMetas[i].style.opacity = '0'; continue; }
+      if (ahead > 3.6 || past > 0.4) { c.style.opacity = '0'; c.style.pointerEvents = 'none'; if (deckMetas[i]) deckMetas[i].style.opacity = '0'; continue; }
       /* the deck runs right to left, the way the reference does: a card waits
          to the right and further back, comes forward and flattens into the
          centre, and once its turn is over it slides out to the left and dims
@@ -503,19 +503,19 @@
       var tx = ahead * stepX - past * (narrow ? 260 : 520);
       var ty = -ahead * stepY + past * (narrow ? 30 : 70);
       var tz = -ahead * depth - past * depth * 0.5;
-      var rx = Math.min(54, ahead * 54 + past * 12);
-      var ry = ahead * 6 - past * 6;
-      var sc = 1 - ahead * 0.05 - past * 0.16;
-      var op = o >= 0 ? Math.max(0.12, 1 - ahead * 0.3) : Math.max(0, 1 - past * 14);
+      var rx = Math.min(46, ahead * 22 + past * 12);
+      var ry = ahead * 9 - past * 6;
+      var sc = 1 - ahead * 0.115 - past * 0.18;
+      var op = o >= 0 ? Math.max(0.3, 1 - ahead * 0.19) : Math.max(0, 1 - past * 14);
       c.style.transform = 'translate(-50%,-50%) translate3d(' + tx.toFixed(1) + 'px,' + ty.toFixed(1) +
         'px,' + tz.toFixed(1) + 'px) rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) +
         'deg) scale(' + sc.toFixed(3) + ')';
       c.style.opacity = op.toFixed(2);
-      /* the caption is on only while its own card is at full strength. Below
-         that it is off outright, so a leaving caption goes the moment its card
-         starts to move and an entering one arrives once its card has landed.
-         There is never a frame with two captions in the band. */
-      if (deckMetas[i]) deckMetas[i].style.opacity = op >= 0.95 ? '1' : '0';
+      /* a leaving card takes its caption with it: the moment the card is past
+         the front its caption is off outright, so it can never be read beside
+         the next one. A card still coming in keeps its caption and brightens it
+         as it lands. */
+      if (deckMetas[i]) deckMetas[i].style.opacity = o < 0 ? '0' : (op * op).toFixed(2);
       c.style.pointerEvents = Math.abs(o) < 0.5 ? 'auto' : 'none';
       c.style.zIndex = String(40 - Math.round(Math.abs(o) * 6));
     }
