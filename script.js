@@ -486,9 +486,9 @@
     if (deckH !== need) { deck.style.height = need + 'px'; deckH = need; }
     var p = progressOf(deck, vh);
     var f = p * (deckCards.length - 1);
-    var stepX = narrow ? 76 : 215;
-    var stepY = narrow ? 42 : 92;
-    var depth = narrow ? 340 : 600;
+    var stepX = narrow ? 118 : 380;
+    var stepY = narrow ? 74 : 190;
+    var depth = narrow ? 420 : 520;
     for (var i = 0; i < deckCards.length; i++) {
       var c = deckCards[i];
       var o = i - f;
@@ -503,10 +503,10 @@
       var tx = ahead * stepX - past * (narrow ? 260 : 520);
       var ty = -ahead * stepY + past * (narrow ? 30 : 70);
       var tz = -ahead * depth - past * depth * 0.5;
-      var rx = Math.min(46, ahead * 22 + past * 12);
+      var rx = Math.min(52, ahead * 26 + past * 12);
       var ry = ahead * 9 - past * 6;
-      var sc = 1 - ahead * 0.115 - past * 0.18;
-      var op = o >= 0 ? Math.max(0.3, 1 - ahead * 0.19) : Math.max(0, 1 - past * 14);
+      var sc = 1 - ahead * 0.2 - past * 0.18;
+      var op = o >= 0 ? Math.max(0.34, 1 - ahead * 0.16) : Math.max(0, 1 - past * 14);
       c.style.transform = 'translate(-50%,-50%) translate3d(' + tx.toFixed(1) + 'px,' + ty.toFixed(1) +
         'px,' + tz.toFixed(1) + 'px) rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) +
         'deg) scale(' + sc.toFixed(3) + ')';
