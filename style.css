@@ -494,6 +494,55 @@ main > section.rise-sec::before {
   pointer-events: none;
 }
 
+/* ── the deck (dark floor) ────────────────────────────────────
+   the projects lie in one shared perspective plane; the active card
+   comes forward and flattens, the ones behind it recede up-left and dim.
+   The cream work card then rises over this floor — the closing beat. */
+.deck {
+  position: relative;
+  min-height: 100vh;
+  background:
+    radial-gradient(120% 70% at 50% 4%, #0b1020 0%, #06080f 52%, #03040a 100%);
+  color: #e9eaf3;
+  padding: 0;
+}
+.deck__label {
+  position: absolute; left: 34px; top: 30px; z-index: 6;
+  margin: 0; font-size: 10.5px; letter-spacing: 0.24em; text-transform: uppercase;
+  color: rgba(233, 234, 243, 0.4);
+}
+.deck__stage {
+  position: sticky; top: 0; height: 100vh; overflow: clip;
+  perspective: 1400px; perspective-origin: 50% 46%;
+}
+.deck__card {
+  position: absolute; left: 50%; top: 50%;
+  width: min(68vw, 1000px); aspect-ratio: 16 / 10;
+  border-radius: 16px; overflow: hidden; display: block;
+  background: #0b0e1c;
+  transform-style: preserve-3d; backface-visibility: hidden;
+  will-change: transform, opacity;
+  box-shadow: 0 46px 90px rgba(0, 0, 0, 0.66), 0 0 0 1px rgba(255, 255, 255, 0.07);
+}
+.deck__card img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
+.deck__meta {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  padding: 34px 22px 18px; display: flex; flex-direction: column; gap: 5px;
+  background: linear-gradient(to top, rgba(3, 5, 12, 0.94), rgba(3, 5, 12, 0.6) 52%, rgba(3, 5, 12, 0));
+}
+.deck__meta strong {
+  font-size: 12px; font-weight: 600; letter-spacing: 0.15em;
+  text-transform: uppercase; color: #f2f3f8;
+}
+.deck__meta em { font-style: normal; font-size: 12.5px; color: rgba(233, 234, 243, 0.6); }
+@media (max-width: 759px) {
+  .deck__card { width: 82vw; border-radius: 12px; }
+  .deck__label { left: 20px; top: 18px; font-size: 9.5px; letter-spacing: 0.2em; }
+  .deck__meta { padding: 26px 14px 12px; }
+  .deck__meta strong { font-size: 10.5px; letter-spacing: 0.12em; }
+  .deck__meta em { font-size: 11px; }
+}
+
 /* ── work (light) ─────────────────────────────────────────── */
 .work {
   background: var(--paper);
