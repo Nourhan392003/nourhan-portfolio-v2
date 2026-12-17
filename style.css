@@ -229,56 +229,169 @@ a { color: inherit; text-decoration: none; }
 .hero__arc img { display: block; width: 100%; height: auto; object-fit: cover; }
 }
 
-/* ── stats ────────────────────────────────────────────────── */
-.stats { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-.stats__grid {
-  display: grid; grid-template-columns: repeat(4, 1fr);
-  gap: 24px; padding: 46px 0;
+/* ── panel 01: the numbers, and the arch that opens out of them ──
+   Static first: with no JS, or with reduced motion, the panel is an
+   ordinary full-width arch card with its content readable. Adding
+   .is-live (JS only, and only without reduced motion) pins the section
+   and hands the panel's size to the scroll driver. */
+.panelseq { position: relative; background: var(--ink); padding: 84px 0 92px; }
+.panelseq__stage {
+  position: relative; max-width: 1160px; margin: 0 auto; padding: 0 20px;
 }
+
+/* the figures: only her four real ones */
+.numbers { display: grid; grid-template-columns: 1fr 1fr; gap: 30px 22px; }
+.numbers__col { display: contents; }
+.numbers__gap { display: none; }
 .stat { display: flex; flex-direction: column; gap: 6px; }
 .stat__num {
   font-family: var(--serif);
-  font-size: clamp(2rem, 4vw, 2.9rem);
-  line-height: 1;
+  font-size: clamp(2.2rem, 6vw, 4.4rem);
+  line-height: 0.92;
   color: var(--text);
   font-variation-settings: "SOFT" 40, "WONK" 1;
 }
-.stat__label { font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+.stat__label { font-size: 11.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
 
-/* ── arch stage: a card that grows to fill the screen ─────── */
-.stage { position: relative; height: 190vh; }
-.stage__sticky {
-  position: sticky; top: 0; height: 100svh;
-  display: flex; align-items: center; justify-content: center;
-  overflow: hidden;
-}
-.arch {
+/* the panel: an arch card that becomes the section */
+.panel {
   position: relative;
-  width: min(46vw, 420px);
-  height: min(72vh, 640px);
-  display: flex; align-items: center; justify-content: center;
-  padding: clamp(26px, 4vw, 54px);
-  border-radius: 999px 999px 26px 26px;
+  width: min(100%, 900px);
+  margin: 46px auto 0;
+  overflow: clip;
+  border-radius: 210px 210px 20px 20px;
   background:
-    radial-gradient(120% 120% at 12% 8%, rgba(124, 140, 255, 0.55), transparent 55%),
-    radial-gradient(100% 120% at 88% 92%, rgba(167, 139, 250, 0.45), transparent 60%),
-    linear-gradient(150deg, #1b2450, #2b2260 55%, #101733);
-  border: 1px solid rgba(233, 234, 243, 0.16);
-  box-shadow: 0 40px 90px rgba(3, 4, 10, 0.6);
-  transform-origin: 50% 60%;
-  will-change: transform, border-radius;
+    radial-gradient(120% 90% at 14% 4%, rgba(255, 255, 255, 0.55), transparent 58%),
+    linear-gradient(168deg, #7c8cff 0%, #a9b4ff 40%, #e3dff6 78%, var(--paper) 100%);
+  box-shadow: 0 30px 80px rgba(5, 7, 15, 0.55), 0 0 70px rgba(124, 140, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.22);
 }
-.arch__quote { margin: 0; text-align: center; }
-.arch__quote p {
-  margin: 0 0 16px;
-  font-family: var(--serif); font-style: italic;
-  font-size: clamp(1.35rem, 2.6vw, 2.1rem);
-  line-height: 1.2; letter-spacing: -0.01em;
+.panel__card { display: none; }
+.panel__full {
+  padding: clamp(30px, 4vw, 62px);
+  color: var(--paper-ink);
+  display: grid;
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+  align-items: center;
+  gap: clamp(22px, 3.4vw, 54px);
 }
-.arch__quote cite {
-  font-style: normal; font-size: 10.5px; letter-spacing: 0.2em;
-  text-transform: uppercase; color: var(--accent-3);
+.panel__eyebrow {
+  margin: 0 0 14px; font-size: 10px; letter-spacing: 0.22em;
+  text-transform: uppercase; color: rgba(20, 22, 31, 0.62);
 }
+.panel__quote { margin: 0; }
+.panel__quote p {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(1.7rem, 4.8vw, 3.8rem);
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+  color: var(--paper-ink);
+  font-variation-settings: "SOFT" 30, "WONK" 1;
+}
+.panelseq:not(.is-live) .panel__quote p { font-size: clamp(1.7rem, 2.7vw, 2.9rem); }
+.panel__cite {
+  margin: 22px 0 0; font-size: 11px; letter-spacing: 0.18em;
+  text-transform: uppercase; color: rgba(20, 22, 31, 0.55);
+}
+
+/* ── live: pinned, scroll-scrubbed ───────────────────────── */
+.panelseq.is-live { height: 300svh; padding: 0; }
+.panelseq.is-live .panelseq__stage {
+  position: sticky; top: 0; height: 100svh;
+  max-width: none; padding: 0; overflow: clip;
+}
+.panelseq.is-live .numbers {
+  position: absolute; inset: 0;
+  max-width: 1160px; margin: 0 auto;
+  grid-template-columns: 1fr var(--cardw, 210px) 1fr;
+  width: min(100%, 1040px);
+  align-items: center;
+  gap: clamp(14px, 3vw, 46px);
+  padding: 0 clamp(16px, 4vw, 40px);
+  z-index: 1;
+  will-change: opacity, transform;
+}
+.panelseq.is-live .numbers__col {
+  display: flex; flex-direction: column; justify-content: space-between;
+  gap: clamp(40px, 13vh, 150px);
+}
+.panelseq.is-live .numbers__col--l { align-items: flex-start; text-align: left; }
+.panelseq.is-live .numbers__col--r { align-items: flex-end; text-align: right; }
+.panelseq.is-live .numbers__gap { display: block; }
+.panelseq.is-live .stat__num { font-size: clamp(2.4rem, 4.6vw, 4.2rem); }
+
+.panelseq.is-live .panel {
+  position: absolute; left: 50%; top: calc(50% + var(--pdy, 0px)); margin: 0;
+  width: var(--pw, 210px); height: var(--ph, 378px);
+  transform: translate(-50%, -50%);
+  border-radius: var(--cap, 105px) var(--cap, 105px) var(--pbr, 16px) var(--pbr, 16px);
+  z-index: 2;
+}
+.panelseq.is-live .panel__card {
+  display: block; position: absolute; inset: 0;
+  padding: calc(var(--cap, 115px) * 0.66) 18px 18px;
+  color: var(--paper-ink);
+  opacity: var(--cardop, 1);
+}
+.panelseq.is-live .panel__teaser {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(12px, 0.95vw, 13.5px);
+  line-height: 1.22; letter-spacing: -0.01em;
+  color: var(--paper-ink);
+}
+.panelseq.is-live .panel__card .panel__eyebrow {
+  font-size: 8.5px; letter-spacing: 0.2em; margin-bottom: 8px;
+  color: rgba(20, 22, 31, 0.55);
+}
+.panelseq.is-live .panel__full {
+  position: absolute; inset: 0;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(22px, 4.4vw, 72px);
+  padding: clamp(26px, 4.4vw, 74px);
+  opacity: var(--fullop, 0);
+}
+/* the arch repeats inside the panel: her portrait sits in its own arch */
+.panel__portrait {
+  position: relative;
+  height: min(44svh, 420px);
+  aspect-ratio: 0.64;
+  overflow: clip;
+  border-radius: 50% 50% 10px 10px / 42% 42% 10px 10px;
+  background:
+    radial-gradient(80% 55% at 50% 4%, rgba(255, 255, 255, 0.85), transparent 60%),
+    linear-gradient(180deg, #5566e0 0%, #7d8cf5 46%, #b8bdf0 100%);
+  opacity: 1;
+}
+/* only the pinned, scroll-driven state animates it in */
+.panelseq.is-live .panel__portrait {
+  opacity: var(--pop, 0);
+  transform: translate3d(0, var(--py, 18px), 0);
+  height: min(58svh, 520px);
+}
+.panel__portrait img {
+  position: absolute; left: 50%; bottom: 0;
+  width: 104%; height: auto;
+  transform: translateX(-50%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 88%, rgba(0, 0, 0, 0) 100%);
+  mask-image: linear-gradient(to bottom, #000 88%, rgba(0, 0, 0, 0) 100%);
+}
+.panel__text { max-width: 780px; }
+/* the quote arrives line by line, top to bottom, like the reference */
+.panel__quote .ln { display: block; }
+.panelseq.is-live .panel__quote .ln {
+  -webkit-clip-path: inset(0 0 var(--wipe1, 100%) 0);
+  clip-path: inset(0 0 var(--wipe1, 100%) 0);
+}
+.panelseq.is-live .panel__quote .ln + .ln {
+  -webkit-clip-path: inset(0 0 var(--wipe2, 100%) 0);
+  clip-path: inset(0 0 var(--wipe2, 100%) 0);
+}
+.panelseq.is-live .panel__full .panel__eyebrow,
+.panelseq.is-live .panel__full .panel__cite { opacity: var(--metafop, 0); }
 
 /* ── about ────────────────────────────────────────────────── */
 .about { padding: 100px 0; }
@@ -471,14 +584,35 @@ a { color: inherit; text-decoration: none; }
   .hero__aside { position: static; width: auto; text-align: left; margin: 10px 20px 0; }
   /* the hero copy must be readable on first paint, not waiting on a scroll-triggered reveal */
   .hero [data-reveal] { opacity: 1; transform: none; transition: none; }
-  .arch { width: min(78vw, 380px); height: min(64vh, 520px); }
   .work__grid > .card { width: min(80vw, 420px); }
   .about__grid { grid-template-columns: 1fr; gap: 34px; }
   .about__accent { justify-content: flex-start; }
   .about__accent img { width: 150px; }
   .work__grid { grid-template-columns: 1fr; }
   .journey__grid { grid-template-columns: 1fr; gap: 30px; }
-  .stats__grid { grid-template-columns: repeat(2, 1fr); gap: 26px 18px; }
+  /* phone: the card keeps its arch, the cap is a share of the panel width
+     rather than a semicircle, so it never eats a fifth of the screen */
+  .panelseq.is-live .numbers {
+    inset: auto 0 9svh 0;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px 16px;
+    padding: 0 24px;
+    align-items: end;
+  }
+  .panelseq.is-live .numbers__col { display: contents; }
+  .panelseq.is-live .numbers__gap { display: none; }
+  .panelseq.is-live .numbers__col--r { text-align: left; }
+  .panelseq.is-live .stat__num { font-size: clamp(1.8rem, 8.4vw, 2.5rem); }
+  .panelseq.is-live .stat__label { font-size: 10px; letter-spacing: 0.1em; }
+  .panelseq.is-live .panel__full {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px; padding: 30px 26px 34px;
+    align-content: center;
+  }
+  .panel__full { grid-template-columns: minmax(0, 1fr); gap: 20px; padding: 30px 26px 34px; }
+  .panel__portrait { height: min(26svh, 210px); justify-self: start; }
+  .panelseq.is-live .panel__portrait { height: min(26svh, 210px); }
+  .panel__quote p { font-size: clamp(1.6rem, 7.8vw, 2.3rem); }
 }
 
 @media (max-width: 760px) {
@@ -502,7 +636,7 @@ a { color: inherit; text-decoration: none; }
   /* phone: the hero is exactly one screen. Her portrait runs full width behind the
      copy, so her head sits below the nav, her figure is cut around the chest where
      the copy starts, and the eyebrow, name, role and buttons all land on first paint */
-  .stage { height: 170vh; }
+  .panelseq.is-live { height: 260svh; }
   .about, .journey { padding: 74px 0; }
   .work { padding: 74px 0 84px; border-radius: 24px 24px 0 0; }
   .stack { padding: 80px 0; }
