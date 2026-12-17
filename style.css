@@ -267,9 +267,10 @@ a { color: inherit; text-decoration: none; }
   border: 1px solid rgba(255, 255, 255, 0.22);
 }
 .panel__card { display: none; }
-.panel__full {
+.panel__sm { display: none; }
+.panel__full { color: var(--paper-ink); }
+.panel__lg--photo {
   padding: clamp(30px, 4vw, 62px);
-  color: var(--paper-ink);
   display: grid;
   grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
   align-items: center;
@@ -300,6 +301,7 @@ a { color: inherit; text-decoration: none; }
 .panelseq.is-live .panelseq__stage {
   position: sticky; top: 0; height: 100svh;
   max-width: none; padding: 0; overflow: clip;
+  perspective: 1600px;
 }
 .panelseq.is-live .numbers {
   position: absolute; inset: 0;
@@ -309,7 +311,7 @@ a { color: inherit; text-decoration: none; }
   align-items: center;
   gap: clamp(14px, 3vw, 46px);
   padding: 0 clamp(16px, 4vw, 40px);
-  z-index: 1;
+  z-index: 2;
   will-change: opacity, transform;
 }
 .panelseq.is-live .numbers__col {
@@ -324,16 +326,61 @@ a { color: inherit; text-decoration: none; }
 .panelseq.is-live .panel {
   position: absolute; left: 50%; top: calc(50% + var(--pdy, 0px)); margin: 0;
   width: var(--pw, 210px); height: var(--ph, 378px);
-  transform: translate(-50%, -50%);
+  transform: translate(-50%, -50%) rotateY(var(--flip, 0deg));
+  transform-style: preserve-3d;
+  overflow: visible;
   border-radius: var(--cap, 105px) var(--cap, 105px) var(--pbr, 16px) var(--pbr, 16px);
-  z-index: 2;
+  z-index: 3;
 }
-.panelseq.is-live .panel__card {
+/* the two faces of the card: A holds the words, B holds the photo */
+.panelseq.is-live .panel__card,
+.panelseq.is-live .panel__full {
+  display: block;
+  position: absolute; inset: 0;
+  overflow: clip;
+  border-radius: inherit;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+.panelseq.is-live .panel__full {
+  transform: rotateY(180deg);
+  opacity: 1;
+}
+/* the small composition (card scale) and the large one (full-bleed) cross-fade
+   as the panel changes size, so the words never re-wrap mid-transition */
+.panelseq.is-live .panel__sm {
   display: block; position: absolute; inset: 0;
   padding: calc(var(--cap, 115px) * 0.66) 18px 18px;
   color: var(--paper-ink);
-  opacity: var(--cardop, 1);
+  opacity: var(--smop, 1);
 }
+.panelseq.is-live .panel__lg { opacity: var(--lgop, 0); }
+.panelseq.is-live .panel__lg:not(.panel__lg--photo) {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column; justify-content: center; align-items: center;
+  text-align: center; padding: 0 18vw;
+}
+.panelseq.is-live .panel__lgword {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(26px, 4.6vw, 68px);
+  line-height: 1.06; letter-spacing: -0.02em;
+  color: var(--paper-ink);
+  font-variation-settings: "SOFT" 30, "WONK" 1;
+}
+.panelseq.is-live .panel__eyebrow--lg {
+  font-size: clamp(9px, 1.05vw, 14px); letter-spacing: 0.24em;
+  margin-bottom: clamp(10px, 1.5vw, 22px);
+  color: rgba(20, 22, 31, 0.55);
+}
+/* hairline leader lines: each figure stays tied to the card edge */
+.leaders {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  z-index: 1; pointer-events: none; overflow: visible;
+}
+.leader { fill: none; stroke: rgba(226, 231, 255, 0.5); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.leader__dot { r: 2.6px; fill: rgba(226, 231, 255, 0.85); }
+.leader__dot--accent { fill: var(--accent-2); }
 .panelseq.is-live .panel__teaser {
   margin: 0;
   font-family: var(--serif);
@@ -345,14 +392,13 @@ a { color: inherit; text-decoration: none; }
   font-size: 8.5px; letter-spacing: 0.2em; margin-bottom: 8px;
   color: rgba(20, 22, 31, 0.55);
 }
-.panelseq.is-live .panel__full {
+.panelseq.is-live .panel__lg--photo {
   position: absolute; inset: 0;
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
   gap: clamp(22px, 4.4vw, 72px);
   padding: clamp(26px, 4.4vw, 74px);
-  opacity: var(--fullop, 0);
 }
 /* the arch repeats inside the panel: her portrait sits in its own arch */
 .panel__portrait {
@@ -604,14 +650,17 @@ a { color: inherit; text-decoration: none; }
   .panelseq.is-live .numbers__col--r { text-align: left; }
   .panelseq.is-live .stat__num { font-size: clamp(1.8rem, 8.4vw, 2.5rem); }
   .panelseq.is-live .stat__label { font-size: 10px; letter-spacing: 0.1em; }
-  .panelseq.is-live .panel__full {
+  .panelseq.is-live .panel__lg--photo {
     grid-template-columns: minmax(0, 1fr);
     gap: 18px; padding: 30px 26px 34px;
     align-content: center;
   }
-  .panel__full { grid-template-columns: minmax(0, 1fr); gap: 20px; padding: 30px 26px 34px; }
+  .panel__lg--photo { grid-template-columns: minmax(0, 1fr); gap: 20px; padding: 30px 26px 34px; }
   .panel__portrait { height: min(26svh, 210px); justify-self: start; }
   .panelseq.is-live .panel__portrait { height: min(26svh, 210px); }
+  .panelseq.is-live .panel__lgword { font-size: clamp(20px, 7.2vw, 34px); }
+  .panelseq.is-live .panel__lg:not(.panel__lg--photo) { padding: 0 9vw; }
+  .panelseq.is-live .panel__sm { padding: calc(var(--cap, 78px) * 0.62) 14px 14px; }
   .panel__quote p { font-size: clamp(1.6rem, 7.8vw, 2.3rem); }
 }
 
