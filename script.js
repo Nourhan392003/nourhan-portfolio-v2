@@ -477,6 +477,7 @@
      movement rather than a swap. */
   var deck = document.getElementById('deck');
   var deckCards = deck ? [].slice.call(deck.querySelectorAll('.deck__card')) : [];
+  var deckMetas = deckCards.map(function (c) { return c.querySelector('.deck__meta'); });
   var deckH = 0;
   function paintDeck(vh) {
     if (!deck || !deckCards.length) return;
@@ -493,7 +494,7 @@
       var o = i - f;
       var ahead = o > 0 ? o : 0;
       var past = o < 0 ? -o : 0;
-      if (ahead > 2.4 || past > 0.4) { c.style.opacity = '0'; c.style.pointerEvents = 'none'; continue; }
+      if (ahead > 2.4 || past > 0.4) { c.style.opacity = '0'; c.style.pointerEvents = 'none'; if (deckMetas[i]) deckMetas[i].style.opacity = '0'; continue; }
       /* the deck runs right to left, the way the reference does: a card waits
          to the right and further back, comes forward and flattens into the
          centre, and once its turn is over it slides out to the left and dims
@@ -510,6 +511,10 @@
         'px,' + tz.toFixed(1) + 'px) rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) +
         'deg) scale(' + sc.toFixed(3) + ')';
       c.style.opacity = op.toFixed(2);
+      /* the caption clears faster than its card: squared, so a leaving caption
+         is already faint while the card itself is still readable, and the next
+         caption has the band to itself. */
+      if (deckMetas[i]) deckMetas[i].style.opacity = (op * op).toFixed(2);
       c.style.pointerEvents = Math.abs(o) < 0.5 ? 'auto' : 'none';
       c.style.zIndex = String(40 - Math.round(Math.abs(o) * 6));
     }
