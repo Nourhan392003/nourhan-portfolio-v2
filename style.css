@@ -320,6 +320,15 @@ a { color: inherit; text-decoration: none; }
 .panelseq.is-live .numbers__col--r .stat:first-child { right: 6%; top: 11%; text-align: right; }
 .panelseq.is-live .numbers__col--r .stat:last-child  { right: 8%; top: 52%; text-align: right; }
 .panelseq.is-live .stat__num { font-size: clamp(2.4rem, 4.6vw, 4.2rem); }
+/* the figures land with a small pop and a lift, so the count reads as an event
+   rather than as text sitting there */
+.panelseq.is-live .stat__num { transition: transform 0.35s cubic-bezier(0.2, 0.9, 0.25, 1), text-shadow 0.5s ease; transform-origin: 50% 70%; }
+.panelseq.is-live .numbers { transition: opacity 0.35s ease; }
+.panelseq.is-live.is-counted .stat__num {
+  transform: scale(1.06);
+  text-shadow: 0 0 26px rgba(160, 172, 255, 0.45);
+}
+.panelseq.is-live.is-counted .stat__label { opacity: 1; }
 
 .panelseq.is-live .panel {
   position: absolute; left: 50%; top: calc(50% + var(--pdy, 0px)); margin: 0;
@@ -456,12 +465,25 @@ a { color: inherit; text-decoration: none; }
 
 /* every section after the numbers panel reads as a card sliding up over the
    one above it: rounded top, a shadow that separates it, its own stacking */
+/* the entry transform pushes the card sideways; clip only the sideways spill
+   (clip, not hidden — hidden would make main a scrollport and break the sticky
+   gallery) */
+main { overflow-x: clip; }
+
 main > section.rise-sec {
   position: relative;
+  --deck: 0;
   border-radius: 34px 34px 0 0;
   transform-origin: 50% 0;
   will-change: transform;
   z-index: 2;
+  /* the second card of the deck, offset up and to the right. It only exists
+     during the entry (--deck runs 1 -> 0), and a shadow is the one layer that
+     paints behind the section's own background, so the card above stays whole. */
+  box-shadow:
+    calc(26px + 44px * var(--deck)) calc(-14px - 30px * var(--deck)) 0 -2px rgba(226, 212, 184, calc(1 * var(--deck))),
+    calc(52px + 88px * var(--deck)) calc(-28px - 60px * var(--deck)) 0 -6px rgba(198, 184, 158, calc(0.8 * var(--deck))),
+    0 -30px 70px rgba(0, 0, 0, 0.55);
 }
 main > section.rise-sec + section.rise-sec { margin-top: -34px; }
 main > section.rise-sec::before {
