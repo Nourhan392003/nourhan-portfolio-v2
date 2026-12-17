@@ -515,8 +515,12 @@
          centre, and once its turn is over it slides out to the left and dims
          fast. Its caption travels inside the card, so it is gone before the
          next card's caption can be read over it. */
-      var tx = (narrow ? -24 : -120) + ahead * stepX - past * (narrow ? 230 : 400);
-      var ty = -ahead * stepY + past * (narrow ? 150 : 260);
+      /* projects three and four travel along the floor: they come in from the
+         right side of the frame, low and far, cross to the front, and leave to
+         the left, rather than climbing the diagonal the first two use. */
+      var flat = i >= 2 ? 1 : 0;
+      var tx = (narrow ? -24 : -120) + ahead * stepX * (flat ? 1.5 : 1) - past * (narrow ? 230 : 400);
+      var ty = -ahead * stepY * (i >= 2 ? 0.22 : 1) + past * (narrow ? 150 : 260);
       /* the first two projects rise up out of the floor: while one of them is
          still on its way in it waits below the bottom edge and lifts into
          place, the way the card stands up at the start of the reference. */
