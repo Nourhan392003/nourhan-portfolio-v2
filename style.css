@@ -892,3 +892,46 @@ main > section.rise-sec::before {
     margin: 0 0 10px;
   }
 }
+
+/* ── the floor ───────────────────────────────────────────────
+   The deck stands on a ground plane: a dark surface with the
+   horizon high in the frame, so the cards read as standing on
+   something rather than floating. It is a sibling of the 3D
+   stage, painted behind it, never inside it. */
+.deck__floor {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  margin-bottom: -100vh;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(58% 22% at 50% 26%, rgba(140, 160, 235, 0.16), rgba(140, 160, 235, 0) 72%),
+    linear-gradient(180deg,
+      rgba(3, 4, 10, 0) 0%,
+      rgba(4, 6, 12, 0.55) 24%,
+      rgba(7, 9, 16, 0.95) 30%,
+      #05060c 46%,
+      #04050a 100%);
+}
+.deck__floor::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 28%;
+  width: 260vw;
+  height: 1px;
+  transform: translateX(-50%);
+  background: linear-gradient(90deg, rgba(180, 195, 255, 0) 0%, rgba(180, 195, 255, 0.22) 30%, rgba(180, 195, 255, 0.22) 70%, rgba(180, 195, 255, 0) 100%);
+}
+.deck__floor::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 28%;
+  width: 150vw;
+  height: 46vh;
+  transform: translateX(-50%);
+  background: radial-gradient(50% 60% at 50% 0%, rgba(120, 140, 210, 0.1), rgba(120, 140, 210, 0) 70%);
+}
+.deck__stage { z-index: 1; }
