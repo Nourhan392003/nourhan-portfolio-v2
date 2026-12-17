@@ -24,6 +24,66 @@
     revealables.forEach(function (el) { el.classList.add('is-in'); });
   }
 
+
+  /* ── project ribbon ────────────────────────────────────────
+     one arc, one centre, one radius: every card's place, tilt, size and
+     dimness is derived from its angle on that arc, so the band reads as a
+     single curve that wraps behind her and recedes on both sides. */
+  (function () {
+    var arc = document.querySelector('.hero__arc');
+    if (!arc) return;
+    var srcs = ['assets/work-khazana.jpg', 'assets/work-photographer.jpg', 'assets/work-cafe.jpg', 'assets/work-portfolio.jpg'];
+    var N = 22, cards = [], i;
+    for (i = 0; i < N; i++) {
+      var fig = document.createElement('figure');
+      var im = document.createElement('img');
+      im.src = srcs[i % srcs.length];
+      im.alt = '';
+      fig.appendChild(im);
+      arc.appendChild(fig);
+      cards.push(fig);
+    }
+    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var phase = 0, last = 0, cw = 0, ch = 0;
+
+    function layout() {
+      var W = arc.clientWidth || 1, H = arc.clientHeight || 1;
+      var cx = W * 0.5, cy = H * 1.32, R = Math.max(H * 1.06, W * 0.52);
+      cw = Math.max(132, Math.min(300, W * 0.21));
+      ch = Math.round(cw * 0.57);
+      for (var i = 0; i < N; i++) {
+        var th = ((i / N) * 360 + phase) % 360;
+        var t = th > 180 ? th - 360 : th;              /* -180..180 */
+        var rad = t * Math.PI / 180;
+        var a = Math.min(Math.abs(t) / 90, 1);
+        var x = cx + R * Math.sin(rad);
+        var y = cy - R * Math.cos(rad);
+        var s = 1 - 0.42 * Math.pow(a, 1.15);
+        var card = cards[i];
+        card.style.width = cw + 'px';
+        card.style.height = ch + 'px';
+        card.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0) translate(-50%,-50%) rotate(' + (t * 0.5).toFixed(2) + 'deg) scale(' + s.toFixed(3) + ')';
+        card.style.opacity = Math.max(0, 0.66 - 0.46 * Math.pow(a, 1.1)).toFixed(3);
+        card.style.zIndex = String(100 - Math.round(Math.abs(t)));
+      }
+    }
+
+    function tick(now) {
+      if (!last) last = now;
+      phase = (phase + (now - last) * 0.0045) % 360;     /* degrees per ms */
+      last = now;
+      layout();
+      requestAnimationFrame(tick);
+    }
+
+    layout();
+    if (reduced) {
+      window.addEventListener('resize', layout);
+    } else {
+      requestAnimationFrame(tick);
+    }
+  })();
+
   /* ── stat count-up ──────────────────────────────────────── */
   var counters = [].slice.call(document.querySelectorAll('[data-count]'));
   function runCount(el) {
