@@ -170,14 +170,90 @@
   }
 
 
+  /* ── arch panel sequence ────────────────────────────────────
+     Every .panelseq is one panel: it sits as a small arch card in its own
+     row, grows to full-bleed as the section is scrolled, wipes its content
+     in top to bottom, then shrinks back so the next panel can rise.
+     The panel's size and cap radius are set in px each frame; the content
+     is sized off the viewport, not the panel, so it never re-wraps while
+     the panel is growing. Reduced motion and no-JS keep the static layout. */
+  var seqs = [].slice.call(document.querySelectorAll('.panelseq'));
+
+  function smooth(a, b, x) {
+    if (x <= a) return 0;
+    if (x >= b) return 1;
+    var t = (x - a) / (b - a);
+    return t * t * (3 - 2 * t);
+  }
+  function lerp(a, b, t) { return a + (b - a) * t; }
+
+  function paintPanels(vh) {
+    if (!seqs.length) return;
+    var vw = window.innerWidth;
+    var phone = vw <= 900;
+    var cardW = Math.min(Math.max(vw * (phone ? 0.40 : 0.16), phone ? 132 : 108), phone ? 184 : 250);
+    var cardH = Math.min(cardW * (phone ? 1.5 : 1.62), vh * (phone ? 0.34 : 0.50));
+    var capFull = phone ? vw * 0.22 : Math.min(vw * 0.5, 260);
+
+    for (var i = 0; i < seqs.length; i++) {
+      var seq = seqs[i];
+      var stage = seq.querySelector('.panelseq__stage');
+      var panel = seq.querySelector('.panel');
+      if (!stage || !panel) continue;
+
+      seq.style.setProperty('--cardw', cardW.toFixed(0) + 'px');
+      var p = progressOf(seq, vh);
+      /* grow, hold, then shrink back to the card */
+      var grow = smooth(0.10, 0.50, p);
+      var shrink = smooth(0.90, 1.0, p);
+      var g = grow * (1 - shrink);
+
+      var w = lerp(cardW, vw, g);
+      var h = lerp(cardH, vh, g);
+      var cap = lerp(cardW * 0.5, capFull, g);
+      panel.style.setProperty('--pw', w.toFixed(1) + 'px');
+      panel.style.setProperty('--ph', h.toFixed(1) + 'px');
+      panel.style.setProperty('--cap', cap.toFixed(1) + 'px');
+      panel.style.setProperty('--pbr', (16 * (1 - g)).toFixed(1) + 'px');
+      /* on a phone the card sits a little above centre so the figures have room;
+         the offset is gone by the time the panel is full-bleed */
+      panel.style.setProperty('--pdy', (phone ? -vh * 0.06 * (1 - g) : 0).toFixed(1) + 'px');
+
+      var cardOut = smooth(0.20, 0.34, p);
+      var cardBack = smooth(0.905, 0.99, p);
+      panel.style.setProperty('--cardop', Math.max(0, Math.min(1, 1 - cardOut + cardBack)).toFixed(3));
+
+      var hold = 1 - smooth(0.88, 0.94, p);
+      var l1 = smooth(0.44, 0.58, p) * hold;
+      var l2 = smooth(0.52, 0.66, p) * hold;
+      var meta = smooth(0.60, 0.72, p) * hold;
+      panel.style.setProperty('--fullop', Math.min(1, smooth(0.32, 0.46, p) * hold * 1.5).toFixed(3));
+      panel.style.setProperty('--wipe1', (100 - l1 * 100).toFixed(1) + '%');
+      panel.style.setProperty('--wipe2', (100 - l2 * 100).toFixed(1) + '%');
+      panel.style.setProperty('--metafop', meta.toFixed(3));
+      var pop = smooth(0.32, 0.50, p) * hold;
+      panel.style.setProperty('--pop', pop.toFixed(3));
+      panel.style.setProperty('--py', (16 * (1 - pop)).toFixed(1) + 'px');
+
+      var nums = seq.querySelector('.numbers');
+      if (nums) {
+        var fade = 1 - smooth(0.06, 0.30, p);
+        nums.style.opacity = fade.toFixed(3);
+        nums.style.transform = 'translate3d(0,' + (-16 * (1 - fade)).toFixed(1) + 'px,0)';
+      }
+    }
+  }
+
+  if (seqs.length && !reduced) {
+    seqs.forEach(function (s) { s.classList.add('is-live'); });
+  }
+
   /* ── scroll-driven motion ───────────────────────────────────
      Two pinned sequences, both driven by scroll progress and both
      disabled for reduced motion:
        .stage  the arch card grows from a card to a full-bleed panel
        .gallery  the work row travels horizontally while the band is pinned
      Everything is rAF-throttled and reads layout once per frame. */
-  var arch = document.getElementById('arch');
-  var stage = document.getElementById('stage');
   var gallery = document.getElementById('gallery');
   var row = document.getElementById('work-row');
   var sticky = gallery ? gallery.querySelector('.gallery__sticky') : null;
@@ -198,17 +274,7 @@
     ticking = false;
     var vh = window.innerHeight;
 
-    if (arch && stage && !reduced) {
-      var p = progressOf(stage, vh);
-      /* 0 → small arch card, 1 → full-bleed panel */
-      var scale = 0.66 + p * 1.85;
-      var topR = 220 * (1 - p);
-      var botR = 26 * (1 - p);
-      arch.style.transform = 'scale(' + scale.toFixed(4) + ')';
-      arch.style.borderRadius = topR.toFixed(1) + 'px ' + topR.toFixed(1) + 'px ' +
-        botR.toFixed(1) + 'px ' + botR.toFixed(1) + 'px';
-      arch.style.opacity = String(Math.max(0, 1 - Math.max(0, p - 0.82) / 0.18));
-    }
+    paintPanels(vh);
 
     if (arcOn) {
       var narrow = window.innerWidth < 760;
@@ -266,7 +332,7 @@
     ticking = true;
     requestAnimationFrame(paint);
   }
-  if (!reduced && (arch || row)) {
+  if (!reduced && (seqs.length || row)) {
     window.addEventListener('scroll', requestPaint, { passive: true });
     window.addEventListener('resize', function () { arcSized = false; requestPaint(); });
     window.addEventListener('load', function () { arcSized = false; requestPaint(); });
