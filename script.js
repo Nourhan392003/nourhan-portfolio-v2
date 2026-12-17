@@ -125,7 +125,7 @@
   (function () {
     if (reduced) return;
     var secs = [].slice.call(document.querySelectorAll('main > section')).filter(function (s) {
-      return !s.classList.contains('hero') && !s.classList.contains('panelseq');
+      return !s.classList.contains('hero') && !s.classList.contains('panelseq') && !s.classList.contains('deck');
     });
     if (!secs.length) return;
     secs.forEach(function (s) { s.classList.add('rise-sec'); });
@@ -185,7 +185,7 @@
     var fixed = document.getElementById('guide-fixed');
     var seq = document.querySelector('.panelseq');
     var secs = [].slice.call(document.querySelectorAll('main > section')).filter(function (s) {
-      return !s.classList.contains('hero') && !s.classList.contains('panelseq');
+      return !s.classList.contains('hero') && !s.classList.contains('panelseq') && !s.classList.contains('deck');
     });
     if (!fixed || !secs.length) return;
 
@@ -469,6 +469,47 @@
     seqs.forEach(function (s) { s.classList.add('is-live'); });
   }
 
+  /* ── the deck ─────────────────────────────────────────────────
+     The projects lie in one perspective plane. The active card comes
+     forward and flattens; the ones behind it stay tilted, sit up and to
+     the left, and dim. A card that has had its turn keeps travelling
+     toward the viewer and fades, so the deck reads as one continuous
+     movement rather than a swap. */
+  var deck = document.getElementById('deck');
+  var deckCards = deck ? [].slice.call(deck.querySelectorAll('.deck__card')) : [];
+  var deckH = 0;
+  function paintDeck(vh) {
+    if (!deck || !deckCards.length) return;
+    var narrow = window.innerWidth < 760;
+    var need = Math.round(vh + (deckCards.length - 1) * vh * (narrow ? 0.62 : 0.8));
+    if (deckH !== need) { deck.style.height = need + 'px'; deckH = need; }
+    var p = progressOf(deck, vh);
+    var f = p * (deckCards.length - 1);
+    var stepX = narrow ? 44 : 150;
+    var stepY = narrow ? 52 : 118;
+    var depth = narrow ? 210 : 340;
+    for (var i = 0; i < deckCards.length; i++) {
+      var c = deckCards[i];
+      var o = i - f;
+      var ahead = o > 0 ? o : 0;
+      var past = o < 0 ? -o : 0;
+      if (ahead > 2.4 || past > 0.62) { c.style.opacity = '0'; c.style.pointerEvents = 'none'; continue; }
+      var tx = -ahead * stepX + past * (narrow ? 46 : 140);
+      var ty = -ahead * stepY + past * (narrow ? 96 : 200);
+      var tz = -ahead * depth + past * depth * 2.1;
+      var rx = Math.min(54, ahead * 54);
+      var ry = ahead * -6 + past * 5;
+      var sc = 1 - ahead * 0.05 + past * 0.34;
+      var op = o >= 0 ? Math.max(0.34, 1 - ahead * 0.3) : Math.max(0, 1 - past * 1.95);
+      c.style.transform = 'translate(-50%,-50%) translate3d(' + tx.toFixed(1) + 'px,' + ty.toFixed(1) +
+        'px,' + tz.toFixed(1) + 'px) rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) +
+        'deg) scale(' + sc.toFixed(3) + ')';
+      c.style.opacity = op.toFixed(2);
+      c.style.pointerEvents = Math.abs(o) < 0.5 ? 'auto' : 'none';
+      c.style.zIndex = String(40 - Math.round(Math.abs(o) * 6));
+    }
+  }
+
   /* ── scroll-driven motion ───────────────────────────────────
      Two pinned sequences, both driven by scroll progress and both
      disabled for reduced motion:
@@ -496,6 +537,7 @@
     var vh = window.innerHeight;
 
     paintPanels(vh);
+    paintDeck(vh);
 
     if (arcOn) {
       var narrow = window.innerWidth < 760;
