@@ -739,3 +739,58 @@ main > section.rise-sec::before {
 @media (max-width: 760px) {
   .contact__portrait { top: 58px; bottom: auto; right: 10px; width: 104px; }
 }
+
+
+/* ── the guide ────────────────────────────────────────────────
+   one character that travels with the sections. It is decoration: it never
+   carries copy and never sits over a heading, a paragraph or a button.
+   Desktop 1240+: fixed in the left gutter, outside the 1160 content column.
+   Tablet 760-1239: in flow above each section's heading.
+   Phone <760: floated beside the section eyebrow, text wraps next to it. */
+.guide { display: none; }
+.guide__img {
+  display: block; width: 100%; height: auto;
+  transition: opacity 0.28s ease;
+}
+.guide__img--open { position: absolute; inset: 0; opacity: 0; }
+.guide.is-talking .guide__img--open { opacity: 1; }
+.guide.is-talking .guide__img--closed { opacity: 0; }
+
+@media (min-width: 1240px) {
+  .guide--fixed {
+    display: block;
+    position: fixed;
+    left: max(10px, calc((100vw - 1160px) / 2 - 116px));
+    top: 50%;
+    width: 96px;
+    transform: translateY(-50%) translateY(28px);
+    z-index: 5;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+  }
+  .guide--fixed.is-on { opacity: 1; }
+  .guide--flow { display: none !important; }
+}
+
+@media (min-width: 760px) and (max-width: 1239px) {
+  .guide--fixed { display: none; }
+  .guide--flow {
+    display: block;
+    position: relative;
+    width: 84px;
+    margin: 0 0 18px;
+  }
+}
+
+@media (max-width: 759px) {
+  .guide--fixed { display: none; }
+  /* phone: above the eyebrow, not floated beside it. A float at this width
+     covered the eyebrow itself, and the heading then wrapped around her. */
+  .guide--flow {
+    display: block;
+    position: relative;
+    width: 52px;
+    margin: 0 0 10px;
+  }
+}
