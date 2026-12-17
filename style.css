@@ -536,7 +536,7 @@ main > section.rise-sec::before {
 }
 .deck__meta em { font-style: normal; font-size: 12.5px; color: rgba(233, 234, 243, 0.6); }
 @media (max-width: 759px) {
-  .deck__card { width: 82vw; border-radius: 12px; }
+  .deck__card { width: 90vw; aspect-ratio: 4 / 3; border-radius: 12px; }
   .deck__label { left: 20px; top: 18px; font-size: 9.5px; letter-spacing: 0.2em; }
   .deck__meta { padding: 26px 14px 12px; }
   .deck__meta strong { font-size: 10.5px; letter-spacing: 0.12em; }
