@@ -130,13 +130,15 @@ a { color: inherit; text-decoration: none; }
 .btn--ghost:hover { border-color: rgba(233, 234, 243, 0.4); transform: translateY(-2px); }
 
 /* ── hero ─────────────────────────────────────────────────── */
+/* ── hero ─────────────────────────────────────────────────── */
+/* composition copied from her reference frame, measured as fractions of the fold:
+   head top at 20%, head 40% of the fold height, figure centred near 60% of the
+   width and cut by the fold at the chest, type in two columns flanking her,
+   project strip curving behind and showing on both sides. */
 .hero {
   position: relative;
-  min-height: 100svh;
-  /* no max-height: the hero is bottom-aligned, so capping it makes a taller
-     stack overflow upward and push her portrait off the top of the screen */
-  display: flex; flex-direction: column; justify-content: flex-end;
-  padding: 120px 0 34px;
+  height: 100svh;
+  min-height: 620px;
   overflow: hidden;
   background:
     radial-gradient(120% 90% at 78% 12%, rgba(124, 140, 255, 0.22), transparent 58%),
@@ -151,17 +153,31 @@ a { color: inherit; text-decoration: none; }
   pointer-events: none;
 }
 
-.hero__grid {
-  position: relative; z-index: 2;
-  display: grid; grid-template-columns: 1.05fr 0.95fr; align-items: end; gap: 40px;
-  margin-top: auto;
+/* she rises from below the fold and is layered above the strip and the type */
+.hero__figure {
+  position: absolute;
+  left: 35.1%; top: 16.9%;
+  height: 106.1%; width: auto;
+  z-index: 3;
+  pointer-events: none;
+  filter: drop-shadow(0 30px 60px rgba(5, 7, 15, 0.55));
+  animation: figureRise 1.9s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+}
+@keyframes figureRise {
+  from { transform: translateY(26%); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
 }
 
+/* left column: eyebrow, name, role, buttons */
+.hero__copy {
+  position: absolute; left: 4.5%; bottom: 7.5%; width: 27%;
+  z-index: 2;
+}
 .hero__name {
-  margin: 0 0 18px;
+  margin: 0 0 16px;
   font-family: var(--serif);
   font-weight: 400;
-  font-size: clamp(2.5rem, 5vw, 4.4rem);
+  font-size: clamp(2.4rem, 4.9vw, 4.3rem);
   line-height: 0.88;
   letter-spacing: -0.03em;
   font-variation-settings: "SOFT" 60, "WONK" 1;
@@ -173,44 +189,36 @@ a { color: inherit; text-decoration: none; }
   color: var(--accent-3);
   padding-left: 0.06em;
 }
-
 .hero__role {
-  max-width: 34ch; margin: 0 0 22px;
-  font-size: clamp(0.98rem, 1.5vw, 1.1rem);
+  max-width: 34ch; margin: 0 0 20px;
+  font-size: clamp(0.95rem, 1.1vw, 1.05rem);
   color: var(--muted);
 }
 .hero__actions { display: flex; gap: 12px; flex-wrap: wrap; }
 
-.hero__portrait {
-  position: relative; z-index: 2;
-  display: flex; justify-content: center; align-items: flex-end;
-  margin-bottom: -28px;
+/* right column: her line about the work, sitting behind her shoulder */
+.hero__aside {
+  position: absolute; right: 6%; bottom: 21%; width: 17.5%;
+  z-index: 2; text-align: right;
 }
-.hero__portrait img {
-  width: auto;
-  max-width: 100%;
-  height: auto;
-  filter: drop-shadow(0 30px 60px rgba(5, 7, 15, 0.55));
-  /* her waist is cropped by the fold, so only the last sliver softens */
-  -webkit-mask-image: linear-gradient(to bottom, #000 96%, rgba(0, 0, 0, 0) 100%);
-  mask-image: linear-gradient(to bottom, #000 96%, rgba(0, 0, 0, 0) 100%);
+.hero__note {
+  margin: 0;
+  font-size: 12.5px; line-height: 1.75;
+  color: var(--muted);
 }
 
-/* her portrait rises into place, and the project strip turns on an arc
-   behind her: cards small and dim at the back, nearest one at the front */
-.hero__portrait { position: relative; }
-.hero__portrait > img { position: relative; z-index: 1; }
+/* the strip: cards on a curve behind her */
 .hero__carousel {
-  position: absolute; left: 50%; top: 24%;
+  position: absolute; left: 50%; top: 34%;
   width: 0; height: 0;
   transform: translate(-50%, -50%);
-  perspective: 1200px;
+  perspective: 1400px;
   perspective-origin: 50% 50%;
-  z-index: 0;
+  z-index: 1;
   pointer-events: none;
 }
 .hero__ring {
-  --r: 430px;
+  --r: 540px;
   position: relative; width: 0; height: 0;
   transform-style: preserve-3d;
   animation: ring 46s linear infinite;
@@ -218,47 +226,40 @@ a { color: inherit; text-decoration: none; }
 }
 .ring__card {
   position: absolute;
-  left: -170px; top: -105px;
-  width: 340px; margin: 0;
+  left: -125px; top: -78px;
+  width: 250px; margin: 0;
   border-radius: 14px;
   overflow: hidden;
   border: 1px solid rgba(233, 234, 243, 0.14);
   box-shadow: 0 24px 60px rgba(3, 4, 10, 0.6);
-  opacity: 0.52;
+  opacity: 0.58;
   filter: saturate(0.85) brightness(0.86);
   backface-visibility: hidden;
 }
-.ring__card img { display: block; width: 100%; height: 190px; object-fit: cover; }
-.ring__card:nth-child(1) { transform: rotateY(0deg) translateZ(var(--r)); }
-.ring__card:nth-child(2) { transform: rotateY(45deg) translateZ(var(--r)); }
-.ring__card:nth-child(3) { transform: rotateY(90deg) translateZ(var(--r)); }
-.ring__card:nth-child(4) { transform: rotateY(135deg) translateZ(var(--r)); }
-.ring__card:nth-child(5) { transform: rotateY(180deg) translateZ(var(--r)); }
-.ring__card:nth-child(6) { transform: rotateY(225deg) translateZ(var(--r)); }
-.ring__card:nth-child(7) { transform: rotateY(270deg) translateZ(var(--r)); }
-.ring__card:nth-child(8) { transform: rotateY(315deg) translateZ(var(--r)); }
+.ring__card img { display: block; width: 100%; height: 142px; object-fit: cover; }
+.ring__card:nth-child(1) { transform: rotateY(0deg) translateZ(var(--r)) rotateZ(-6deg); }
+.ring__card:nth-child(2) { transform: rotateY(45deg) translateZ(var(--r)) rotateZ(4deg); }
+.ring__card:nth-child(3) { transform: rotateY(90deg) translateZ(var(--r)) rotateZ(-8deg); }
+.ring__card:nth-child(4) { transform: rotateY(135deg) translateZ(var(--r)) rotateZ(5deg); }
+.ring__card:nth-child(5) { transform: rotateY(180deg) translateZ(var(--r)) rotateZ(3deg); }
+.ring__card:nth-child(6) { transform: rotateY(225deg) translateZ(var(--r)) rotateZ(-4deg); }
+.ring__card:nth-child(7) { transform: rotateY(270deg) translateZ(var(--r)) rotateZ(6deg); }
+.ring__card:nth-child(8) { transform: rotateY(315deg) translateZ(var(--r)) rotateZ(-5deg); }
+
+/* a wider, slower, dimmer ring so the strip reads across the whole frame */
+.hero__carousel--far { top: 40%; perspective: 1800px; }
+.hero__carousel--far .hero__ring { --r: 820px; animation-duration: 68s; animation-direction: reverse; }
+.hero__carousel--far .ring__card {
+  left: -95px; top: -60px; width: 190px;
+  opacity: 0.34;
+  filter: blur(0.6px) saturate(0.8) brightness(0.78);
+}
+.hero__carousel--far .ring__card img { height: 108px; }
 
 @keyframes ring {
   from { transform: rotateY(0deg); }
   to { transform: rotateY(360deg); }
 }
-@keyframes portraitRise {
-  from { transform: translateY(15%) scale(0.99); opacity: 0; }
-  to { transform: translateY(0) scale(1); opacity: 1; }
-}
-.hero__portrait img { animation: portraitRise 1.7s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both; }
-
-.hero__foot {
-  position: relative; z-index: 2;
-  display: flex; align-items: center; gap: 14px;
-  margin-top: 30px;
-  font-size: 11.5px; letter-spacing: 0.16em; text-transform: uppercase;
-  color: var(--muted);
-}
-.hero__dot {
-  width: 26px; height: 1px; background: var(--line);
-}
-.hero__hint { letter-spacing: 0.06em; text-transform: none; font-size: 12px; }
 
 /* ── stats ────────────────────────────────────────────────── */
 .stats { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
@@ -484,19 +485,26 @@ a { color: inherit; text-decoration: none; }
 
 /* ── responsive ───────────────────────────────────────────── */
 @media (max-width: 900px) {
-  .hero__grid { grid-template-columns: 1fr; gap: 8px; }
-  .hero__portrait { order: -1; justify-content: flex-end; }
-  /* she is not standing on the fold on a phone, so her torso dissolves into the
-     backdrop instead of ending on a hard horizontal cut */
-  .hero__portrait img {
-    width: min(82%, 420px);
-    -webkit-mask-image: linear-gradient(to bottom, #000 80%, rgba(0, 0, 0, 0) 100%);
-    mask-image: linear-gradient(to bottom, #000 80%, rgba(0, 0, 0, 0) 100%);
+  /* phone: same stack as the reference, one screen tall. Her head sits below the
+     nav, her figure is cut around the chest, the copy runs under it and the strip
+     curves behind her with cards showing on both sides */
+  .hero { height: auto; min-height: 100svh; padding: 96px 0 0; display: block; }
+  .hero__figure {
+    position: relative; left: auto; top: auto;
+    display: block; margin: 0 auto;
+    width: 50%; height: auto;
+    -webkit-mask-image: linear-gradient(to bottom, #000 84%, rgba(0, 0, 0, 0) 100%);
+    mask-image: linear-gradient(to bottom, #000 84%, rgba(0, 0, 0, 0) 100%);
   }
-  .hero__carousel { top: 50%; perspective: 860px; }
-  .hero__ring { --r: 186px; }
-  .ring__card { left: -78px; top: -54px; width: 156px; opacity: 0.55; }
-  .ring__card img { height: 98px; }
+  .hero__copy {
+    position: relative; left: auto; right: auto; bottom: auto; width: auto;
+    padding: 10px 20px 18px; background: none;
+  }
+  .hero__aside { display: none; }
+  .hero__carousel { top: 34%; perspective: 900px; }
+  .hero__ring { --r: 210px; }
+  .ring__card { left: -84px; top: -56px; width: 168px; opacity: 0.5; }
+  .ring__card img { height: 104px; }
   .arch { width: min(78vw, 380px); height: min(64vh, 520px); }
   .work__grid > .card { width: min(80vw, 420px); }
   .about__grid { grid-template-columns: 1fr; gap: 34px; }
@@ -520,25 +528,18 @@ a { color: inherit; text-decoration: none; }
   .nav__burger[aria-expanded="true"] span:last-child { transform: translateY(-3.2px) rotate(-45deg); }
 
   .wrap { padding: 0 20px; }
-  .hero { padding: 96px 0 26px; min-height: auto; max-height: none; }
+  .hero { min-height: 100svh; height: auto; padding: 96px 0 0; }
   .hero__name { font-size: clamp(2.9rem, 15vw, 4.2rem); }
   .hero__role { font-size: 0.98rem; margin-bottom: 24px; }
   .hero__actions .btn { flex: 1 1 auto; }
-  .hero__foot { flex-wrap: wrap; gap: 10px; margin-top: 34px; }
-  .hero__hint { display: none; }
-  /* the portrait is full-bleed here, so the card ring can only ever show as a
-     sliver of card cut off at the screen edge; it is removed on phones rather
-     than left as a stray box. The band stays on tablets and desktop. */
-  .hero__carousel { display: none; }
-  /* phone: her portrait runs the full width of the screen, so her whole head sits
-     below the nav and the fold cuts her across the chest instead of above her head */
-  .hero__portrait img {
-    width: calc(100% + 40px);
-    max-width: none;
-    margin-left: -20px;
-    -webkit-mask-image: linear-gradient(to bottom, #000 86%, rgba(0, 0, 0, 0) 100%);
-    mask-image: linear-gradient(to bottom, #000 86%, rgba(0, 0, 0, 0) 100%);
-  }
+  .hero__figure { height: 62%; }
+  .hero__carousel--far { top: 46%; }
+  .hero__carousel--far .hero__ring { --r: 300px; }
+  .hero__carousel--far .ring__card { width: 120px; left: -60px; top: -40px; }
+  .hero__carousel--far .ring__card img { height: 68px; }
+  /* phone: the hero is exactly one screen. Her portrait runs full width behind the
+     copy, so her head sits below the nav, her figure is cut around the chest where
+     the copy starts, and the eyebrow, name, role and buttons all land on first paint */
   .stage { height: 170vh; }
   .about, .journey { padding: 74px 0; }
   .work { padding: 74px 0 84px; border-radius: 24px 24px 0 0; }
@@ -569,11 +570,4 @@ a { color: inherit; text-decoration: none; }
 .contact__portrait img { display: block; width: 100%; height: auto; }
 @media (max-width: 760px) {
   .contact__portrait { top: 58px; bottom: auto; right: 10px; width: 104px; }
-}
-
-@media (min-width: 901px) {
-  /* waist-up figure standing on the fold: 80% of the viewport height, head at
-     20%, waist cut by the fold line (foot line + hero bottom padding) */
-  .hero__portrait { margin-bottom: -79px; }
-  .hero__portrait > img { height: 80vh; width: auto; max-width: none; left: 0; }
 }
