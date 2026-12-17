@@ -892,3 +892,38 @@ main > section.rise-sec::before {
     margin: 0 0 10px;
   }
 }
+
+/* ── the floor ───────────────────────────────────────────────
+   The deck sits on a ground plane: a dark surface with a horizon
+   high in the frame and a mirror image of each card under it, the
+   way the reference does it. */
+.deck__stage { position: relative; }
+.deck__stage::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -6vh;
+  width: 240vw;
+  height: 78vh;
+  transform: translateX(-50%);
+  background:
+    radial-gradient(ellipse 60% 45% at 50% 0%, rgba(126, 148, 200, 0.16), rgba(126, 148, 200, 0) 70%),
+    linear-gradient(180deg, rgba(9, 11, 18, 0) 0%, rgba(9, 11, 18, 0.55) 38%, #04050a 100%);
+  pointer-events: none;
+  z-index: 0;
+}
+.deck__stage::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 14vh;
+  width: 240vw;
+  height: 1px;
+  transform: translateX(-50%);
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.1) 35%, rgba(255, 255, 255, 0.1) 65%, rgba(255, 255, 255, 0) 100%);
+  pointer-events: none;
+  z-index: 0;
+}
+.deck__card {
+  -webkit-box-reflect: below 6px linear-gradient(transparent 58%, rgba(255, 255, 255, 0.3));
+}
