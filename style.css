@@ -303,24 +303,22 @@ a { color: inherit; text-decoration: none; }
   max-width: none; padding: 0; overflow: clip;
   perspective: 1600px;
 }
+/* the figures sit out near the edges, at four different heights, the way the
+   reference spreads them: not a grid, and not hugging the card */
 .panelseq.is-live .numbers {
   position: absolute; inset: 0;
-  max-width: 1160px; margin: 0 auto;
-  grid-template-columns: 1fr var(--cardw, 210px) 1fr;
-  width: min(100%, 1040px);
-  align-items: center;
-  gap: clamp(14px, 3vw, 46px);
-  padding: 0 clamp(16px, 4vw, 40px);
+  max-width: none; width: auto; margin: 0; padding: 0;
+  display: block;
   z-index: 2;
   will-change: opacity, transform;
 }
-.panelseq.is-live .numbers__col {
-  display: flex; flex-direction: column; justify-content: space-between;
-  gap: clamp(40px, 13vh, 150px);
-}
-.panelseq.is-live .numbers__col--l { align-items: flex-start; text-align: left; }
-.panelseq.is-live .numbers__col--r { align-items: flex-end; text-align: right; }
-.panelseq.is-live .numbers__gap { display: block; }
+.panelseq.is-live .numbers__col { display: contents; }
+.panelseq.is-live .numbers__gap { display: none; }
+.panelseq.is-live .stat { position: absolute; }
+.panelseq.is-live .numbers__col--l .stat:first-child { left: 6%;  top: 21%; text-align: left; }
+.panelseq.is-live .numbers__col--l .stat:last-child  { left: 12%; top: 63%; text-align: left; }
+.panelseq.is-live .numbers__col--r .stat:first-child { right: 6%; top: 11%; text-align: right; }
+.panelseq.is-live .numbers__col--r .stat:last-child  { right: 8%; top: 52%; text-align: right; }
 .panelseq.is-live .stat__num { font-size: clamp(2.4rem, 4.6vw, 4.2rem); }
 
 .panelseq.is-live .panel {
@@ -658,30 +656,14 @@ main > section.rise-sec::before {
   .journey__grid { grid-template-columns: 1fr; gap: 30px; }
   /* phone: the card keeps its arch, the cap is a share of the panel width
      rather than a semicircle, so it never eats a fifth of the screen */
-  /* phone keeps the reference arrangement: two figures either side of the card,
-     anchored to its four corners and joined to it by short hairlines. The gap
-     between the two figures in a column is the card's own height, so they line
-     up with its top and bottom corners rather than the screen's. */
-  .panelseq.is-live .numbers {
-    inset: 0;
-    grid-template-columns: 1fr var(--cardw, 133px) 1fr;
-    gap: 0 8px;
-    padding: 0 14px;
-    align-items: center;
-  }
-  .panelseq.is-live .numbers__col {
-    display: flex; flex-direction: column;
-    justify-content: center;
-    gap: calc(var(--cardw, 133px) * 1.8 - 34px);
-  }
-  /* the gap element is hidden on phone, so the two columns need explicit
-     placement or the right one slides into the card's middle column */
-  .panelseq.is-live .numbers__col--l { grid-column: 1; }
-  .panelseq.is-live .numbers__gap { display: none; }
-  .panelseq.is-live .numbers__col--r { grid-column: 3; }
-  .panelseq.is-live .numbers__col--r { align-items: flex-end; text-align: right; }
-  .panelseq.is-live .stat__num { font-size: clamp(1.5rem, 7vw, 2.1rem); line-height: 1; }
-  .panelseq.is-live .stat__label { font-size: 9.5px; letter-spacing: 0.08em; max-width: 40vw; }
+  /* phone: same spread as the reference, pulled in toward the screen edges and
+     staggered in height, so the leaders have room to sweep */
+  .panelseq.is-live .numbers__col--l .stat:first-child { left: 3%;  top: 20%; }
+  .panelseq.is-live .numbers__col--l .stat:last-child  { left: 7%;  top: 66%; }
+  .panelseq.is-live .numbers__col--r .stat:first-child { right: 3%; top: 12%; }
+  .panelseq.is-live .numbers__col--r .stat:last-child  { right: 4%; top: 55%; }
+  .panelseq.is-live .stat__num { font-size: clamp(1.9rem, 8.6vw, 2.5rem); line-height: 1; }
+  .panelseq.is-live .stat__label { font-size: 9px; letter-spacing: 0.07em; max-width: 34vw; }
   .panelseq.is-live .panel__lg--photo {
     grid-template-columns: minmax(0, 1fr);
     gap: 18px; padding: 30px 26px 34px;
@@ -720,16 +702,17 @@ main > section.rise-sec::before {
   .panelseq.is-live { height: 260svh; }
   /* only the smallest screens drop the leaders: there is no room for four
      figures beside a card and the lines would run through the labels */
-  @media (max-width: 359px) {
-    .panelseq.is-live .leaders { display: none; }
-    .panelseq.is-live .numbers {
-      inset: auto 0 8svh 0;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px 14px; padding: 0 20px; align-items: end;
-    }
-    .panelseq.is-live .numbers__col { display: contents; }
-    .panelseq.is-live .numbers__col--r { text-align: left; align-items: flex-start; }
+  /* narrow phones keep the same arrangement, just smaller: the figures pull in
+     a little and the type steps down. The leaders are never dropped. */
+  @media (max-width: 380px) {
+    .panelseq.is-live .numbers__col--l .stat:first-child { left: 2%;  top: 19%; }
+    .panelseq.is-live .numbers__col--l .stat:last-child  { left: 5%;  top: 67%; }
+    .panelseq.is-live .numbers__col--r .stat:first-child { right: 2%; top: 11%; }
+    .panelseq.is-live .numbers__col--r .stat:last-child  { right: 3%; top: 56%; }
+    .panelseq.is-live .stat__num { font-size: clamp(1.6rem, 8vw, 2.2rem); }
+    .panelseq.is-live .stat__label { font-size: 8px; letter-spacing: 0.05em; max-width: 31vw; }
   }
+
   .about, .journey { padding: 74px 0; }
   .work { padding: 74px 0 84px; border-radius: 24px 24px 0 0; }
   .stack { padding: 80px 0; }
