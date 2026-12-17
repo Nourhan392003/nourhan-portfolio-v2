@@ -561,6 +561,11 @@ main > section.rise-sec::before {
   .deck__meta em { font-size: 11px; max-width: 25ch; line-height: 1.35; }
 }
 
+/* the cream card has to start rising while the deck's last card is still on
+   screen, the way the reference does. Without this the last beat scrolls
+   away and leaves a stretch of empty floor before the cream card arrives. */
+.deck + .work { margin-top: -25vh; }
+
 /* ── work (light) ─────────────────────────────────────────── */
 .work {
   background: var(--paper);
