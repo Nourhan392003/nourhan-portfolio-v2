@@ -511,10 +511,11 @@
         'px,' + tz.toFixed(1) + 'px) rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) +
         'deg) scale(' + sc.toFixed(3) + ')';
       c.style.opacity = op.toFixed(2);
-      /* the caption clears faster than its card: squared, so a leaving caption
-         is already faint while the card itself is still readable, and the next
-         caption has the band to itself. */
-      if (deckMetas[i]) deckMetas[i].style.opacity = (op * op).toFixed(2);
+      /* the caption is on only while its own card is at full strength. Below
+         that it is off outright, so a leaving caption goes the moment its card
+         starts to move and an entering one arrives once its card has landed.
+         There is never a frame with two captions in the band. */
+      if (deckMetas[i]) deckMetas[i].style.opacity = op >= 0.95 ? '1' : '0';
       c.style.pointerEvents = Math.abs(o) < 0.5 ? 'auto' : 'none';
       c.style.zIndex = String(40 - Math.round(Math.abs(o) * 6));
     }
