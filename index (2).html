@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Nourhan Ashraf — Front-End Developer</title>
+<meta name="description" content="Nourhan Ashraf, front-end developer in Egypt. Bilingual Next.js and React sites, e-commerce checkout flows, headless CMS dashboards." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css?v=7" />
+</head>
+<body>
+
+<a class="skip" href="#work">Skip to work</a>
+
+<header class="nav" id="nav">
+  <div class="wrap nav__inner">
+    <a class="brand" href="#top" aria-label="Nourhan Ashraf, back to top">
+      <img class="brand__face" src="assets/cutout.webp" alt="" width="480" height="560" />
+      <span class="brand__name">Nourhan <em>Ashraf</em></span>
+    </a>
+    <nav class="nav__links" aria-label="Sections">
+      <a href="#about">About</a>
+      <a href="#work">Work</a>
+      <a href="#stack">Stack</a>
+      <a href="#journey">Journey</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="btn btn--ghost nav__cv" href="assets/cv.pdf" download="Nourhan-Ashraf-CV.pdf">CV</a>
+    <button class="nav__burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+      <span></span><span></span>
+    </button>
+  </div>
+  <div class="mobile-menu" id="mobile-menu" hidden>
+    <a href="#about">About</a>
+    <a href="#work">Work</a>
+    <a href="#stack">Stack</a>
+    <a href="#journey">Journey</a>
+    <a href="#contact">Contact</a>
+    <a href="assets/cv.pdf" download="Nourhan-Ashraf-CV.pdf">Download CV</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ── hero ─────────────────────────────────────────────── -->
+  <section class="hero" id="hero">
+    <div class="hero__glow" aria-hidden="true"></div>
+
+    <!-- the project strip: a curve of cards that passes behind her and shows on both sides -->
+    <!-- the project ribbon: her cards on one arc that wraps behind her -->
+    <div class="hero__arc" aria-hidden="true"></div>
+
+    <img class="hero__figure" src="assets/cutout-hero.webp" alt="Nourhan Ashraf" width="760" height="1012" />
+
+    <div class="hero__copy">
+      <p class="eyebrow" data-reveal>Front-end developer · Egypt</p>
+      <h1 class="hero__name" data-reveal>
+        <span>Nourhan</span>
+        <em>Ashraf</em>
+      </h1>
+      <p class="hero__role" data-reveal>I build bilingual sites in Next.js and React, and the checkout flows behind them.</p>
+      <div class="hero__actions" data-reveal>
+        <a class="btn btn--solid" href="#work">See the work</a>
+        <a class="btn btn--ghost" href="assets/cv.pdf" download="Nourhan-Ashraf-CV.pdf">Download CV</a>
+      </div>
+    </div>
+
+    <div class="hero__aside">
+      <p class="hero__note" data-reveal>Four live projects, one client site, English and Arabic</p>
+    </div>
+  </section>
+
+  <!-- ── panel 01: the numbers, and the arch that opens out of them ──
+       one arch panel per section: it sits as a card in the row, grows to
+       full-bleed on scroll, reveals the next content inside, then shrinks
+       back as the following panel rises. -->
+  <section class="panelseq" id="numbers" aria-label="In numbers">
+    <div class="panelseq__stage">
+
+      <div class="numbers">
+        <div class="numbers__col numbers__col--l">
+          <div class="stat">
+            <span class="stat__num" data-count="4">4</span>
+            <span class="stat__label">live sites</span>
+          </div>
+          <div class="stat">
+            <span class="stat__num" data-count="1">1</span>
+            <span class="stat__label">client project</span>
+          </div>
+        </div>
+        <div class="numbers__gap" aria-hidden="true"></div>
+        <div class="numbers__col numbers__col--r">
+          <div class="stat">
+            <span class="stat__num" data-count="2">2</span>
+            <span class="stat__label">languages, EN and AR</span>
+          </div>
+          <div class="stat">
+            <span class="stat__num stat__num--year">2025</span>
+            <span class="stat__label">freelancing since</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel" id="panel-1">
+        <!-- face A: the words. Small on the card, large when the panel fills the screen -->
+        <div class="panel__card">
+          <div class="panel__sm">
+            <p class="panel__eyebrow">How I work</p>
+            <p class="panel__teaser">I build it, test it, and keep it running.</p>
+          </div>
+          <div class="panel__lg">
+            <p class="panel__eyebrow panel__eyebrow--lg">How I work</p>
+            <p class="panel__lgword">I build it, test it, and keep it running.</p>
+          </div>
+        </div>
+        <!-- face B: the photo face, revealed by the flip -->
+        <div class="panel__full">
+          <div class="panel__sm" aria-hidden="true">
+            <p class="panel__eyebrow">How I work</p>
+            <p class="panel__teaser">I build it, test it, and keep it running.</p>
+          </div>
+          <div class="panel__lg panel__lg--photo">
+            <div class="panel__portrait" aria-hidden="true">
+              <img src="assets/cutout-waist.webp" alt="" width="602" height="1100" />
+            </div>
+            <div class="panel__text">
+              <p class="panel__eyebrow">How I work</p>
+              <blockquote class="panel__quote">
+                <p><span class="ln">I build it, test it,</span><span class="ln">and keep it running.</span></p>
+              </blockquote>
+              <p class="panel__cite">Front-end developer &middot; Egypt</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ── the deck: the projects lying in one plane on a dark floor ── -->
+  <section class="deck" id="deck" aria-label="Selected work, card deck">
+    <p class="deck__label">Selected work</p>
+    <div class="deck__stage">
+      <a class="deck__card" href="https://tcg-web-nuhh-nourhan392003s-projects.vercel.app/en/" target="_blank" rel="noopener">
+        <span class="deck__shot"><img src="assets/work-khazana.jpg" alt="Khazana TCG storefront" loading="lazy" /></span>
+        <span class="deck__meta"><strong>Khazana TCG</strong><em>Bilingual trading-card store with a Paymob checkout.</em></span>
+      </a>
+      <a class="deck__card" href="https://mohamedramdanph.pages.dev" target="_blank" rel="noopener">
+        <span class="deck__shot"><img src="assets/work-photographer.jpg" alt="Mohamed Ramadan photography site" loading="lazy" /></span>
+        <span class="deck__meta"><strong>Mohamed Ramadan</strong><em>Arabic photographer portfolio and gallery, right-to-left.</em></span>
+      </a>
+      <a class="deck__card" href="https://nourhan392003.github.io/abdo-basha-website/" target="_blank" rel="noopener">
+        <span class="deck__shot"><img src="assets/work-cafe.jpg" alt="Bon Abdo Basha cafe site" loading="lazy" /></span>
+        <span class="deck__meta"><strong>Bon Abdo Basha</strong><em>Cafe site with a menu, hours and a WhatsApp order path.</em></span>
+      </a>
+      <a class="deck__card" href="https://nourhan-portfolio-two.vercel.app/" target="_blank" rel="noopener">
+        <span class="deck__shot"><img src="assets/work-portfolio.jpg" alt="Earlier portfolio site" loading="lazy" /></span>
+        <span class="deck__meta"><strong>The portfolio before this one</strong><em>Hand-written HTML, CSS and JavaScript, with an AI chat backend.</em></span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ── work ────────────────────────────────────────────── -->
+  <section class="work" id="work">
+    <div class="wrap">
+      <header class="work__head">
+        <p class="eyebrow eyebrow--dark" data-reveal>Selected work</p>
+        <h2 class="h2 h2--dark" data-reveal>Things I've shipped</h2>
+        <p class="work__lede" data-reveal>Every card opens the live site. No mockups.</p>
+      </header>
+
+      <div class="gallery" id="gallery">
+        <div class="gallery__sticky">
+          <div class="work__grid" id="work-row">
+        <article class="card" data-reveal>
+          <a class="card__shot" href="https://tcg-web-nuhh-nourhan392003s-projects.vercel.app/en/" target="_blank" rel="noopener">
+            <img src="assets/work-khazana.jpg" alt="Khazana TCG storefront" loading="lazy" />
+          </a>
+          <div class="card__body">
+            <h3>Khazana TCG</h3>
+            <p>Trading-card store, bilingual, with a Paymob checkout and a Convex backend.</p>
+            <ul class="chips">
+              <li>Next.js</li><li>TypeScript</li><li>Convex</li><li>Paymob</li>
+            </ul>
+            <a class="card__link" href="https://tcg-web-nuhh-nourhan392003s-projects.vercel.app/en/" target="_blank" rel="noopener">Open live site <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+
+        <article class="card" data-reveal>
+          <a class="card__shot" href="https://mohamedramdanph.pages.dev" target="_blank" rel="noopener">
+            <img src="assets/work-photographer.jpg" alt="Mohamed Ramadan photography site" loading="lazy" />
+          </a>
+          <div class="card__body">
+            <h3>Mohamed Ramadan</h3>
+            <p>Arabic photographer portfolio and gallery, right-to-left, with an admin panel.</p>
+            <ul class="chips">
+              <li>HTML/CSS</li><li>JavaScript</li><li>RTL</li><li>Cloudflare</li>
+            </ul>
+            <a class="card__link" href="https://mohamedramdanph.pages.dev" target="_blank" rel="noopener">Open live site <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+
+        <article class="card" data-reveal>
+          <a class="card__shot" href="https://nourhan392003.github.io/abdo-basha-website/" target="_blank" rel="noopener">
+            <img src="assets/work-cafe.jpg" alt="Bon Abdo Basha cafe site" loading="lazy" />
+          </a>
+          <div class="card__body">
+            <h3>Bon Abdo Basha</h3>
+            <p>Cafe site with a menu, opening hours and a WhatsApp order path.</p>
+            <ul class="chips">
+              <li>HTML/CSS</li><li>JavaScript</li><li>Responsive</li>
+            </ul>
+            <a class="card__link" href="https://nourhan392003.github.io/abdo-basha-website/" target="_blank" rel="noopener">Open live site <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+
+        <article class="card" data-reveal>
+          <a class="card__shot" href="https://nourhan-portfolio-two.vercel.app/" target="_blank" rel="noopener">
+            <img src="assets/work-portfolio.jpg" alt="Earlier portfolio site" loading="lazy" />
+          </a>
+          <div class="card__body">
+            <h3>The portfolio before this one</h3>
+            <p>Hand-written HTML, CSS and JavaScript, with an AI chat backend on Vercel.</p>
+            <ul class="chips">
+              <li>Vanilla JS</li><li>Vercel</li><li>Gemini API</li>
+            </ul>
+            <a class="card__link" href="https://nourhan-portfolio-two.vercel.app/" target="_blank" rel="noopener">Open live site <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── stack ────────────────────────────────────────────── -->
+  <section class="about" id="about">
+    <div class="wrap about__grid">
+      <div class="about__copy">
+        <p class="eyebrow" data-reveal>About</p>
+        <h2 class="h2" data-reveal>Front-end, with the backend kept in view.</h2>
+        <p data-reveal>
+          I am a front-end developer in Egypt, working freelance since May 2025. Most of what I
+          build is Next.js and React: storefronts, client sites, and admin panels that someone
+          else has to use every day.
+        </p>
+        <p data-reveal>
+          My first client project is an Arabic photographer site, right-to-left from the first
+          line of CSS. The biggest is a trading-card store with bilingual pages, a Paymob
+          checkout and a Convex backend. I am early in my career and I say so; what I have is
+          work you can open in a browser.
+        </p>
+      </div>
+      <div class="about__accent" data-reveal aria-hidden="true">
+        <img src="assets/cutout.webp" alt="" width="480" height="560" />
+      </div>
+    </div>
+  </section>
+
+  <!-- ── work (light) ─────────────────────────────────────── -->
+  <section class="stack" id="stack">
+    <div class="wrap">
+      <header class="stack__head">
+        <p class="eyebrow" data-reveal>Tools</p>
+        <h2 class="h2" data-reveal>The stack, in your hands</h2>
+      </header>
+      <ul class="stack__field" data-reveal>
+        <li class="pill pill--lg">Next.js</li>
+        <li class="pill">React</li>
+        <li class="pill pill--lg">TypeScript</li>
+        <li class="pill">Tailwind</li>
+        <li class="pill pill--lg">Convex</li>
+        <li class="pill">Supabase</li>
+        <li class="pill pill--lg">Node.js</li>
+        <li class="pill">JavaScript</li>
+        <li class="pill pill--lg">Git</li>
+        <li class="pill">Clerk</li>
+        <li class="pill pill--lg">Paymob</li>
+        <li class="pill">Figma</li>
+        <li class="pill">Vercel</li>
+        <li class="pill">REST APIs</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ── journey ──────────────────────────────────────────── -->
+  <section class="journey" id="journey">
+    <div class="wrap journey__grid">
+      <header>
+        <p class="eyebrow" data-reveal>Journey</p>
+        <h2 class="h2" data-reveal>How I got here</h2>
+      </header>
+      <ol class="timeline">
+        <li data-reveal>
+          <span class="timeline__when">2026</span>
+          <div>
+            <h3>Train to Hire × Sprints</h3>
+            <p>Full-stack software development programme, accepted this year.</p>
+          </div>
+        </li>
+        <li data-reveal>
+          <span class="timeline__when">May 2025</span>
+          <div>
+            <h3>Freelance front-end developer</h3>
+            <p>Storefronts, brand sites and dashboards for clients, English and Arabic.</p>
+          </div>
+        </li>
+        <li data-reveal>
+          <span class="timeline__when">2025</span>
+          <div>
+            <h3>Independent projects</h3>
+            <p>Component-driven interfaces in Next.js, React and TypeScript.</p>
+          </div>
+        </li>
+        <li data-reveal>
+          <span class="timeline__when">Computer Science</span>
+          <div>
+            <h3>Degree</h3>
+            <p>Computer science, then front-end work.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ── contact ──────────────────────────────────────────── -->
+  <section class="contact" id="contact">
+    <div class="wrap contact__inner">
+      <div class="contact__portrait" aria-hidden="true">
+        <img src="assets/cutout.webp" alt="" width="480" height="560" />
+      </div>
+      <p class="eyebrow" data-reveal>Contact</p>
+      <h2 class="contact__title" data-reveal>Everything is<br /><em>in reach</em></h2>
+      <div class="contact__rows">
+        <a class="contact__row" href="mailto:nourhanagag392003@gmail.com" data-reveal>
+          <span class="contact__label">Email</span>
+          <span class="contact__value">nourhanagag392003@gmail.com</span>
+          <span class="contact__go" aria-hidden="true">↗</span>
+        </a>
+        <a class="contact__row" href="tel:+201011405879" data-reveal>
+          <span class="contact__label">Phone</span>
+          <span class="contact__value">+20 101 140 5879</span>
+          <span class="contact__go" aria-hidden="true">↗</span>
+        </a>
+        <a class="contact__row" href="https://www.linkedin.com/in/nourhan-ashraf-a1a503272" target="_blank" rel="noopener" data-reveal>
+          <span class="contact__label">LinkedIn</span>
+          <span class="contact__value">/in/nourhan-ashraf-a1a503272</span>
+          <span class="contact__go" aria-hidden="true">↗</span>
+        </a>
+        <a class="contact__row" href="https://github.com/Nourhan392003" target="_blank" rel="noopener" data-reveal>
+          <span class="contact__label">GitHub</span>
+          <span class="contact__value">github.com/Nourhan392003</span>
+          <span class="contact__go" aria-hidden="true">↗</span>
+        </a>
+        <a class="contact__row" href="assets/cv.pdf" download="Nourhan-Ashraf-CV.pdf" data-reveal>
+          <span class="contact__label">CV</span>
+          <span class="contact__value">Download the PDF</span>
+          <span class="contact__go" aria-hidden="true">↓</span>
+        </a>
+      </div>
+    </div>
+    <footer class="foot wrap">
+      <span>© <span id="year">2026</span> Nourhan Ashraf</span>
+      <button class="copy" id="copy-email" data-copy="nourhanagag392003@gmail.com" type="button">Copy email</button>
+    </footer>
+  </section>
+
+</main>
+
+<!-- the guide: one character that follows the sections and talks on entry.
+     It is decorative; the words are always in the page itself. -->
+<div class="guide guide--fixed" id="guide-fixed" aria-hidden="true">
+  <img class="guide__img guide__img--closed" src="assets/guide-closed.png" alt="" width="405" height="900" />
+  <img class="guide__img guide__img--open" src="assets/guide-open.png" alt="" width="405" height="900" />
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden>
+  <span class="toast__dot" aria-hidden="true"></span><span id="toast-msg">Copied</span>
+</div>
+
+<script src="script.js?v=7"></script>
+</body>
+</html>

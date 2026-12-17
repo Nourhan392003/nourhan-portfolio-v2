@@ -1,0 +1,619 @@
+/* ============================================================
+   Nourhan Ashraf — portfolio interactions
+   Small and dependency-free: reveal on scroll, stat count-up,
+   sticky nav state, mobile menu, copy-email toast.
+   Nothing here plays media or moves content the visitor is reading.
+   ============================================================ */
+(function () {
+  'use strict';
+
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ── reveal on scroll ───────────────────────────────────── */
+  var revealables = [].slice.call(document.querySelectorAll('[data-reveal]'));
+  if ('IntersectionObserver' in window && !reduced) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-in');
+        io.unobserve(entry.target);
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    revealables.forEach(function (el) { io.observe(el); });
+  } else {
+    revealables.forEach(function (el) { el.classList.add('is-in'); });
+  }
+
+
+  /* ── project ribbon ────────────────────────────────────────
+     one arc, one centre, one radius: every card's place, tilt, size and
+     dimness is derived from its angle on that arc, so the band reads as a
+     single curve that wraps behind her and recedes on both sides. */
+  (function () {
+    var arc = document.querySelector('.hero__arc');
+    if (!arc) return;
+    var srcs = ['assets/work-khazana.jpg', 'assets/work-photographer.jpg', 'assets/work-cafe.jpg', 'assets/work-portfolio.jpg'];
+    var N = 22, cards = [], i;
+    for (i = 0; i < N; i++) {
+      var fig = document.createElement('figure');
+      var im = document.createElement('img');
+      im.src = srcs[i % srcs.length];
+      im.alt = '';
+      fig.appendChild(im);
+      arc.appendChild(fig);
+      cards.push(fig);
+    }
+    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var phase = 0, last = 0, cw = 0, ch = 0;
+
+    function layout() {
+      var W = arc.clientWidth || 1, H = arc.clientHeight || 1;
+      var cx = W * 0.5, cy = H * 1.32, R = Math.max(H * 1.06, W * 0.52);
+      cw = Math.max(132, Math.min(300, W * 0.21));
+      ch = Math.round(cw * 0.57);
+      for (var i = 0; i < N; i++) {
+        var th = ((i / N) * 360 + phase) % 360;
+        var t = th > 180 ? th - 360 : th;              /* -180..180 */
+        var rad = t * Math.PI / 180;
+        var a = Math.min(Math.abs(t) / 90, 1);
+        var x = cx + R * Math.sin(rad);
+        var y = cy - R * Math.cos(rad);
+        var s = 1 - 0.42 * Math.pow(a, 1.15);
+        var card = cards[i];
+        card.style.width = cw + 'px';
+        card.style.height = ch + 'px';
+        card.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0) translate(-50%,-50%) rotate(' + (t * 0.5).toFixed(2) + 'deg) scale(' + s.toFixed(3) + ')';
+        card.style.opacity = Math.max(0, 0.66 - 0.46 * Math.pow(a, 1.1)).toFixed(3);
+        card.style.zIndex = String(100 - Math.round(Math.abs(t)));
+      }
+    }
+
+    function tick(now) {
+      if (!last) last = now;
+      phase = (phase + (now - last) * 0.0045) % 360;     /* degrees per ms */
+      last = now;
+      layout();
+      requestAnimationFrame(tick);
+    }
+
+    layout();
+    if (reduced) {
+      window.addEventListener('resize', layout);
+    } else {
+      requestAnimationFrame(tick);
+    }
+  })();
+
+  /* ── stat count-up ──────────────────────────────────────── */
+  var counters = [].slice.call(document.querySelectorAll('[data-count]')).filter(function (el) {
+    return !el.closest('.panelseq');   /* the panel figures are driven by scroll */
+  });
+  function runCount(el) {
+    var target = parseInt(el.getAttribute('data-count'), 10);
+    if (isNaN(target)) return;
+    if (reduced) { el.textContent = String(target); return; }
+    var start = null;
+    var dur = 1100;
+    function step(ts) {
+      if (start === null) start = ts;
+      var p = Math.min(1, (ts - start) / dur);
+      var eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = String(Math.round(target * eased));
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  if ('IntersectionObserver' in window) {
+    var cio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        runCount(entry.target);
+        cio.unobserve(entry.target);
+      });
+    }, { threshold: 0.5 });
+    counters.forEach(function (el) { cio.observe(el); });
+  } else {
+    counters.forEach(runCount);
+  }
+
+  /* ── section cards rise from below ─────────────────────────
+     every section after the numbers panel enters the way the reference's
+     cream card does: it travels up from the bottom edge with a rounded top
+     and settles. The transform only exists while the section's top edge is
+     between the bottom of the screen and a quarter down, so once a section
+     is in place it is at identity and sticky children are untouched. */
+  (function () {
+    if (reduced) return;
+    var secs = [].slice.call(document.querySelectorAll('main > section')).filter(function (s) {
+      return !s.classList.contains('hero') && !s.classList.contains('panelseq') && !s.classList.contains('deck');
+    });
+    if (!secs.length) return;
+    secs.forEach(function (s) { s.classList.add('rise-sec'); });
+    var ticking = false;
+    function paint() {
+      ticking = false;
+      var vh = window.innerHeight || 1;
+      for (var i = 0; i < secs.length; i++) {
+        var r = secs[i].getBoundingClientRect();
+        /* the transform moves the box it is measured from, so read the
+           untransformed top (scale has its origin on the top edge and does
+           not move it) — otherwise the entry feeds on itself and snaps */
+        var baseTop = r.top - (secs[i]._ty || 0);
+        /* 0 while the section is still below the fold, 1 once its top edge
+           has travelled a little under a third of the way up the screen */
+        var prog = (vh - baseTop) / (vh * 0.62);
+        prog = prog < 0 ? 0 : prog > 1 ? 1 : prog;
+        if (prog >= 1) {
+          secs[i].style.transform = '';
+          secs[i].style.setProperty('--rise', '0');
+          secs[i].style.setProperty('--deck', '0');
+          secs[i]._ty = 0;
+          continue;
+        }
+        var e = prog * prog * (3 - 2 * prog);
+        /* the reference's closing beat: the cream card arrives diagonally
+           from the lower right, tipped a couple of degrees, with a second
+           card behind it offset to the right, then straightens and settles
+           centred. k runs 1 -> 0 across the entry. */
+        var k = 1 - e;
+        var vw = window.innerWidth || 1;
+        var ty = k * Math.min(vh * 0.26, 250);
+        var dx = k * Math.min(vw * 0.10, 150);
+        var rot = k * -6.5;
+        /* the card lies flat and far away, then stands up toward the viewer:
+           the vertical squash unwinds faster than the width, so the card
+           lifts off the floor instead of just sliding up */
+        var sx = 0.62 + 0.38 * e;
+        var sy = 0.26 + 0.74 * (e * e * (3 - 2 * e));
+        secs[i]._ty = ty;
+        secs[i].style.transform = 'translate3d(' + dx.toFixed(1) + 'px,' + ty.toFixed(1) + 'px,0) rotate(' + rot.toFixed(2) + 'deg) scale(' + sx.toFixed(4) + ',' + sy.toFixed(4) + ')';
+        secs[i].style.setProperty('--deck', k.toFixed(3));
+      }
+    }
+    function req() { if (!ticking) { ticking = true; requestAnimationFrame(paint); } }
+    window.addEventListener('scroll', req, { passive: true });
+    window.addEventListener('resize', req, { passive: true });
+    paint();
+  })();
+
+  /* ── the guide ────────────────────────────────────────────
+     one character that travels with the sections. Below 1240 it is copied
+     into each section so it sits in the flow; at 1240 and up the single
+     fixed copy in the gutter is used. It talks for a beat when a section
+     becomes the active one. */
+  (function () {
+    var fixed = document.getElementById('guide-fixed');
+    var seq = document.querySelector('.panelseq');
+    var secs = [].slice.call(document.querySelectorAll('main > section')).filter(function (s) {
+      return !s.classList.contains('hero') && !s.classList.contains('panelseq') && !s.classList.contains('deck');
+    });
+    if (!fixed || !secs.length) return;
+
+    var flows = [];
+    secs.forEach(function (s) {
+      var wrap = s.querySelector('.wrap') || s;
+      var g = document.createElement('div');
+      g.className = 'guide guide--flow';
+      g.setAttribute('aria-hidden', 'true');
+      g.innerHTML = fixed.innerHTML;
+      wrap.insertBefore(g, wrap.firstChild);
+      flows.push(g);
+    });
+
+    function talk(g) {
+      if (!g || reduced) return;
+      g.classList.add('is-talking');
+      clearTimeout(g._t);
+      g._t = setTimeout(function () { g.classList.remove('is-talking'); }, 1600);
+    }
+
+    var seen = [];
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        var i = secs.indexOf(en.target);
+        if (i < 0) return;
+        if (en.isIntersecting && !seen[i]) { seen[i] = true; talk(flows[i]); }
+        if (!en.isIntersecting && en.boundingClientRect.top > 0) seen[i] = false;
+      });
+    }, { rootMargin: '-38% 0px -38% 0px', threshold: 0 });
+    secs.forEach(function (s) { io.observe(s); });
+
+    /* the fixed copy only exists while a section after the panel is on screen */
+    var ticking = false;
+    function paint() {
+      ticking = false;
+      var vh = window.innerHeight || 1;
+      var on = false;
+      for (var i = 0; i < secs.length; i++) {
+        var r = secs[i].getBoundingClientRect();
+        if (r.top < vh * 0.82 && r.bottom > vh * 0.18) { on = true; break; }
+      }
+      if (seq) {
+        var sr = seq.getBoundingClientRect();
+        if (sr.top < vh * 0.5 && sr.bottom > vh * 0.5) on = false;
+      }
+      fixed.classList.toggle('is-on', on);
+    }
+    function req() { if (!ticking) { ticking = true; requestAnimationFrame(paint); } }
+    window.addEventListener('scroll', req, { passive: true });
+    window.addEventListener('resize', req, { passive: true });
+    paint();
+  })();
+
+  /* ── sticky nav ─────────────────────────────────────────── */
+  var nav = document.getElementById('nav');
+  function onScroll() {
+    if (!nav) return;
+    if (window.scrollY > 24) nav.classList.add('is-stuck');
+    else nav.classList.remove('is-stuck');
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  /* ── mobile menu ────────────────────────────────────────── */
+  var burger = document.getElementById('burger');
+  var menu = document.getElementById('mobile-menu');
+  if (burger && menu) {
+    burger.addEventListener('click', function () {
+      var open = burger.getAttribute('aria-expanded') === 'true';
+      burger.setAttribute('aria-expanded', String(!open));
+      burger.setAttribute('aria-label', open ? 'Open menu' : 'Close menu');
+      menu.hidden = open;
+    });
+    menu.addEventListener('click', function (e) {
+      if (e.target.tagName !== 'A') return;
+      burger.setAttribute('aria-expanded', 'false');
+      burger.setAttribute('aria-label', 'Open menu');
+      menu.hidden = true;
+    });
+  }
+
+  /* ── copy email ─────────────────────────────────────────── */
+  var toast = document.getElementById('toast');
+  var toastMsg = document.getElementById('toast-msg');
+  var toastTimer = null;
+  function showToast(text) {
+    if (!toast || !toastMsg) return;
+    toastMsg.textContent = text;
+    toast.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toast.hidden = true; }, 2400);
+  }
+  var copyBtn = document.getElementById('copy-email');
+  if (copyBtn) {
+    copyBtn.addEventListener('click', function () {
+      var value = copyBtn.getAttribute('data-copy') || '';
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(value).then(function () {
+          showToast('Email copied');
+        }, function () {
+          showToast(value);
+        });
+      } else {
+        showToast(value);
+      }
+    });
+  }
+
+
+  /* ── arch panel sequence ────────────────────────────────────
+     Every .panelseq is one panel: it sits as a small arch card in its own
+     row, grows to full-bleed as the section is scrolled, wipes its content
+     in top to bottom, then shrinks back so the next panel can rise.
+     The panel's size and cap radius are set in px each frame; the content
+     is sized off the viewport, not the panel, so it never re-wraps while
+     the panel is growing. Reduced motion and no-JS keep the static layout. */
+  var seqs = [].slice.call(document.querySelectorAll('.panelseq'));
+
+  function smooth(a, b, x) {
+    if (x <= a) return 0;
+    if (x >= b) return 1;
+    var t = (x - a) / (b - a);
+    return t * t * (3 - 2 * t);
+  }
+  function lerp(a, b, t) { return a + (b - a) * t; }
+
+  var SVGNS = 'http://www.w3.org/2000/svg';
+  /* one hairline per figure: it leaves the number, elbows once, and lands on the
+     card edge, so it stays attached to both ends through the whole transition */
+  /* where each leader meets the card, as a fraction of its height */
+  var LEAD_ANCHORS = [0.58, 0.15, 0.78, 0.36];
+
+  function buildLeaders(seq) {
+    var stage = seq.querySelector('.panelseq__stage');
+    if (!stage || stage.querySelector('.leaders')) return null;
+    var svg = document.createElementNS(SVGNS, 'svg');
+    svg.setAttribute('class', 'leaders');
+    svg.setAttribute('aria-hidden', 'true');
+    var stats = seq.querySelectorAll('.stat');
+    var items = [];
+    for (var i = 0; i < stats.length; i++) {
+      var line = document.createElementNS(SVGNS, 'path');
+      line.setAttribute('class', 'leader');
+      var a = document.createElementNS(SVGNS, 'circle');
+      a.setAttribute('class', 'leader__dot');
+      var b = document.createElementNS(SVGNS, 'circle');
+      b.setAttribute('class', 'leader__dot leader__dot--accent');
+      svg.appendChild(line);
+      svg.appendChild(a);
+      svg.appendChild(b);
+      items.push({ line: line, a: a, b: b, stat: stats[i] });
+    }
+    stage.insertBefore(svg, stage.firstChild);
+    return items;
+  }
+
+  function now() { return (window.performance && performance.now) ? performance.now() : Date.now(); }
+
+  function paintPanels(vh) {
+    if (!seqs.length) return;
+    var needFrame = false;
+    var vw = window.innerWidth;
+    var phone = vw <= 900;
+    var cardW = Math.min(Math.max(vw * (phone ? 0.34 : 0.29), phone ? 128 : 200), phone ? 190 : 520);
+    var cardH = Math.min(cardW * 1.8, vh * (phone ? 0.36 : 0.84));
+    var capFull = phone ? vw * 0.22 : Math.min(vw * 0.5, 260);
+
+    for (var i = 0; i < seqs.length; i++) {
+      var seq = seqs[i];
+      var stage = seq.querySelector('.panelseq__stage');
+      var panel = seq.querySelector('.panel');
+      if (!stage || !panel) continue;
+      if (!seq._leaders) seq._leaders = buildLeaders(seq);
+
+      seq.style.setProperty('--cardw', cardW.toFixed(0) + 'px');
+      var p = progressOf(seq, vh);
+
+      /* the reference order: open full-bleed, shrink to the card, flip,
+         open the photo face, then shrink away for the next section */
+      var shrink1 = smooth(0.06, 0.30, p);
+      var grow2 = smooth(0.60, 0.86, p);
+      var endOut = smooth(0.90, 1.00, p);
+      var g = Math.min(1, Math.max(0, 1 - shrink1 + grow2 - endOut));
+
+      var w = lerp(cardW, vw, g);
+      var h = lerp(cardH, vh, g);
+      var cap = lerp(cardW * 0.5, capFull, g);
+      var t = Math.min(1, Math.max(0, (w - cardW) / Math.max(1, vw - cardW)));
+
+      panel.style.setProperty('--pw', w.toFixed(1) + 'px');
+      panel.style.setProperty('--ph', h.toFixed(1) + 'px');
+      panel.style.setProperty('--cap', cap.toFixed(1) + 'px');
+      panel.style.setProperty('--pbr', (16 * (1 - g)).toFixed(1) + 'px');
+      panel.style.setProperty('--pdy', (phone ? -vh * 0.06 * (1 - g) : 0).toFixed(1) + 'px');
+      panel.style.setProperty('--flip', (180 * smooth(0.545, 0.615, p)).toFixed(2) + 'deg');
+
+      /* card-scale composition cross-fades into the full-bleed one, so the
+         words are never re-wrapped mid-transition */
+      panel.style.setProperty('--smop', (1 - smooth(0.30, 0.62, t)).toFixed(3));
+      panel.style.setProperty('--lgop', smooth(0.44, 0.80, t).toFixed(3));
+
+      /* the photo face opens: portrait pops, then the quote line by line */
+      var pop = smooth(0.55, 0.85, t);
+      panel.style.setProperty('--pop', pop.toFixed(3));
+      panel.style.setProperty('--py', (16 * (1 - pop)).toFixed(1) + 'px');
+      panel.style.setProperty('--wipe1', (100 - smooth(0.62, 0.86, t) * 100).toFixed(1) + '%');
+      panel.style.setProperty('--wipe2', (100 - smooth(0.70, 0.94, t) * 100).toFixed(1) + '%');
+      panel.style.setProperty('--metafop', smooth(0.80, 0.97, t).toFixed(3));
+
+      /* the figures arrive during the shrink, count, and leave before the flip */
+      var nums = seq.querySelector('.numbers');
+      /* the figures arrive when the card is close to its rest size, so they
+         never land on top of a card that is still wide on a narrow screen */
+      var nIn = 1 - smooth(cardW * 1.06, cardW * 1.45, w);
+      var nOut = smooth(0.500, 0.560, p);
+      var nOp = nIn * (1 - nOut);
+      if (nums) {
+        nums.style.opacity = nOp.toFixed(3);
+        nums.style.transform = 'translate3d(0,' + (-14 * (1 - nIn)).toFixed(1) + 'px,0)';
+      }
+      /* the figures count themselves: once they are on screen the count runs on
+         its own clock, so it finishes whether or not she keeps scrolling */
+      var want = nIn > 0.5;
+      if (want && !seq._counting) { seq._counting = true; seq._countAt = now(); }
+      if (!seq._counting) seq._countT = 0;
+      if (seq._counting) {
+        var el2 = (now() - seq._countAt) / 1700;
+        seq._countT = el2 >= 1 ? 1 : 1 - Math.pow(1 - el2, 3);
+        if (el2 < 1) seq._needFrame = true;
+      }
+      var count = seq._counting ? seq._countT : 0;
+      var numEls = seq.querySelectorAll('.stat__num');
+      for (var k = 0; k < numEls.length; k++) {
+        var target = numEls[k].getAttribute('data-count');
+        if (target !== null) numEls[k].textContent = String(Math.round(parseFloat(target) * count));
+      }
+      /* once they land they stay landed until the panel is left again */
+      if (seq._counting && count >= 1) seq.classList.add('is-counted');
+      else if (!seq._counting) seq.classList.remove('is-counted');
+
+      if (seq._needFrame) { seq._needFrame = false; needFrame = true; }
+
+      if (seq._leaders) {
+        var svgEl = stage.querySelector('.leaders');
+        if (svgEl) svgEl.style.opacity = nOp.toFixed(3);
+        var pr = panel.getBoundingClientRect();
+        var pcx = pr.left + pr.width / 2;
+        for (var m = 0; m < seq._leaders.length; m++) {
+          var it = seq._leaders[m];
+          var r = it.stat.querySelector('.stat__num').getBoundingClientRect();
+          var left = (r.left + r.width / 2) < pcx;
+          var ax = left ? r.right + 3 : r.left - 3;
+          var ay = r.top + r.height * 0.52;
+          var tx = left ? pr.left : pr.right;
+          /* each figure lands on its own point down the card edge, so the four
+             leaders fan in rather than stacking on one spot */
+          var ty = pr.top + pr.height * (LEAD_ANCHORS[m] || 0.5);
+          ty = Math.min(Math.max(ty, pr.top + 10), pr.bottom - 10);
+          /* a long, gentle sweep: out of the number, then round into the card */
+          var reach = Math.max(26, Math.abs(tx - ax) * 0.55);
+          var c1x = ax + (left ? reach : -reach);
+          var c2x = tx - (left ? reach * 0.55 : -reach * 0.55);
+          it.line.setAttribute('d',
+            'M' + ax.toFixed(1) + ',' + ay.toFixed(1) +
+            ' C' + c1x.toFixed(1) + ',' + ay.toFixed(1) +
+            ' ' + c2x.toFixed(1) + ',' + ty.toFixed(1) +
+            ' ' + tx.toFixed(1) + ',' + ty.toFixed(1));
+          it.a.setAttribute('cx', ax.toFixed(1));
+          it.a.setAttribute('cy', ay.toFixed(1));
+          it.b.setAttribute('cx', tx.toFixed(1));
+          it.b.setAttribute('cy', ty.toFixed(1));
+        }
+      }
+    }
+
+    if (needFrame && typeof requestPaint === 'function') requestPaint();
+  }
+
+  if (seqs.length && !reduced) {
+    seqs.forEach(function (s) { s.classList.add('is-live'); });
+  }
+
+  /* ── the deck ─────────────────────────────────────────────────
+     The projects lie in one perspective plane. The active card comes
+     forward and flattens; the ones behind it stay tilted, sit up and to
+     the left, and dim. A card that has had its turn keeps travelling
+     toward the viewer and fades, so the deck reads as one continuous
+     movement rather than a swap. */
+  var deck = document.getElementById('deck');
+  var deckCards = deck ? [].slice.call(deck.querySelectorAll('.deck__card')) : [];
+  var deckMetas = deckCards.map(function (c) { return c.querySelector('.deck__meta'); });
+  var deckH = 0;
+  function paintDeck(vh) {
+    if (!deck || !deckCards.length) return;
+    var narrow = window.innerWidth < 760;
+    var need = Math.round(vh + (deckCards.length - 1) * vh * (narrow ? 0.62 : 0.8));
+    if (deckH !== need) { deck.style.height = need + 'px'; deckH = need; }
+    var p = progressOf(deck, vh);
+    var f = p * (deckCards.length - 1);
+    var stepX = narrow ? 44 : 150;
+    var stepY = narrow ? 52 : 118;
+    var depth = narrow ? 210 : 340;
+    for (var i = 0; i < deckCards.length; i++) {
+      var c = deckCards[i];
+      var o = i - f;
+      var ahead = o > 0 ? o : 0;
+      var past = o < 0 ? -o : 0;
+      if (ahead > 2.4 || past > 0.4) { c.style.opacity = '0'; c.style.pointerEvents = 'none'; if (deckMetas[i]) deckMetas[i].style.opacity = '0'; continue; }
+      /* the deck runs right to left, the way the reference does: a card waits
+         to the right and further back, comes forward and flattens into the
+         centre, and once its turn is over it slides out to the left and dims
+         fast. Its caption travels inside the card, so it is gone before the
+         next card's caption can be read over it. */
+      var tx = ahead * stepX - past * (narrow ? 260 : 520);
+      var ty = -ahead * stepY + past * (narrow ? 30 : 70);
+      var tz = -ahead * depth - past * depth * 0.5;
+      var rx = Math.min(54, ahead * 54 + past * 12);
+      var ry = ahead * 6 - past * 6;
+      var sc = 1 - ahead * 0.05 - past * 0.16;
+      var op = o >= 0 ? Math.max(0.12, 1 - ahead * 0.3) : Math.max(0, 1 - past * 14);
+      c.style.transform = 'translate(-50%,-50%) translate3d(' + tx.toFixed(1) + 'px,' + ty.toFixed(1) +
+        'px,' + tz.toFixed(1) + 'px) rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) +
+        'deg) scale(' + sc.toFixed(3) + ')';
+      c.style.opacity = op.toFixed(2);
+      /* a leaving card takes its caption with it: the moment the card is past
+         the front its caption is off outright, so it can never be read beside
+         the next one. A card still coming in keeps its caption and brightens it
+         as it lands, which is the only side where a fade reads as arrival. */
+      if (deckMetas[i]) deckMetas[i].style.opacity = o < 0 ? '0' : (op * op).toFixed(2);
+      c.style.pointerEvents = Math.abs(o) < 0.5 ? 'auto' : 'none';
+      c.style.zIndex = String(40 - Math.round(Math.abs(o) * 6));
+    }
+  }
+
+  /* ── scroll-driven motion ───────────────────────────────────
+     Two pinned sequences, both driven by scroll progress and both
+     disabled for reduced motion:
+       .stage  the arch card grows from a card to a full-bleed panel
+       .gallery  the work row travels horizontally while the band is pinned
+     Everything is rAF-throttled and reads layout once per frame. */
+  var gallery = document.getElementById('gallery');
+  var row = document.getElementById('work-row');
+  var sticky = gallery ? gallery.querySelector('.gallery__sticky') : null;
+  var cards = row ? [].slice.call(row.children) : [];
+  var arcOn = !!(gallery && cards.length && !reduced);
+  if (arcOn) gallery.classList.add('gallery--arc');
+  var arcSized = false;
+
+  function progressOf(el, vh) {
+    var r = el.getBoundingClientRect();
+    var total = r.height - vh;
+    if (total <= 0) return 0;
+    return Math.min(1, Math.max(0, -r.top / total));
+  }
+
+  var ticking = false;
+  function paint() {
+    ticking = false;
+    var vh = window.innerHeight;
+
+    paintPanels(vh);
+    paintDeck(vh);
+
+    if (arcOn) {
+      var narrow = window.innerWidth < 760;
+      /* the stage has to hold the tallest card, because the cards are
+         positioned on the arc and no longer size the row themselves */
+      if (!arcSized) {
+        var maxH = 0;
+        for (var i = 0; i < cards.length; i++) {
+          maxH = Math.max(maxH, cards[i].offsetHeight);
+        }
+        if (maxH) {
+          row.style.height = (maxH + (narrow ? 20 : 40)) + 'px';
+          arcSized = true;
+        }
+      }
+      /* the band's scroll length is what drives the swing between cards */
+      var need = Math.round(vh + (cards.length - 1) * Math.round(vh * 0.5));
+      if (gallery.style.height !== need + 'px') gallery.style.height = need + 'px';
+      if (sticky) {
+        var off = Math.max(0, Math.round((vh - sticky.offsetHeight) / 2)) + 'px';
+        if (sticky.style.top !== off) sticky.style.top = off;
+      }
+      var gp = progressOf(gallery, vh);
+      var floatPos = gp * (cards.length - 1);
+      var step = narrow
+        ? Math.round(Math.min(window.innerWidth * 0.52, 210))
+        : Math.min(330, Math.round(window.innerWidth * 0.23));
+      var depth = narrow ? 80 : 150;
+      var ryMax = narrow ? 16 : 24;
+      for (var k = 0; k < cards.length; k++) {
+        var card = cards[k];
+        var o = k - floatPos;
+        var a = Math.abs(o);
+        if (a > 2.6) {
+          card.style.opacity = '0';
+          card.style.pointerEvents = 'none';
+          continue;
+        }
+        var tx = o * step;
+        var tz = -140 + Math.pow(a, 1.2) * depth;
+        var ry = o * -ryMax;
+        var sc = 1 - Math.min(0.16, a * 0.05);
+        var op = a < 0.5 ? 1 : Math.max(narrow ? 0.2 : 0.32, 1 - (a - 0.5) * 0.42);
+        card.style.transform = 'translate(-50%,-50%) translate3d(' + tx.toFixed(1) + 'px,0,' +
+          tz.toFixed(1) + 'px) rotateY(' + ry.toFixed(2) + 'deg) scale(' + sc.toFixed(3) + ')';
+        card.style.opacity = op.toFixed(2);
+        card.style.pointerEvents = a < 0.5 ? 'auto' : 'none';
+        card.style.zIndex = String(Math.round(40 - a * 6));
+        if (!card.classList.contains('is-in')) card.classList.add('is-in');
+      }
+    }
+  }
+  function requestPaint() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(paint);
+  }
+  if (!reduced && (seqs.length || row)) {
+    window.addEventListener('scroll', requestPaint, { passive: true });
+    window.addEventListener('resize', function () { arcSized = false; requestPaint(); });
+    window.addEventListener('load', function () { arcSized = false; requestPaint(); });
+    paint();
+  }
+
+  /* ── year ───────────────────────────────────────────────── */
+  var year = document.getElementById('year');
+  if (year) year.textContent = String(new Date().getFullYear());
+})();
