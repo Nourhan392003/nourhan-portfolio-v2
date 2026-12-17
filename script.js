@@ -493,14 +493,19 @@
       var o = i - f;
       var ahead = o > 0 ? o : 0;
       var past = o < 0 ? -o : 0;
-      if (ahead > 2.4 || past > 0.62) { c.style.opacity = '0'; c.style.pointerEvents = 'none'; continue; }
-      var tx = -ahead * stepX + past * (narrow ? 46 : 140);
-      var ty = -ahead * stepY + past * (narrow ? 96 : 200);
-      var tz = -ahead * depth + past * depth * 2.1;
-      var rx = Math.min(54, ahead * 54);
-      var ry = ahead * -6 + past * 5;
-      var sc = 1 - ahead * 0.05 + past * 0.34;
-      var op = o >= 0 ? Math.max(0.34, 1 - ahead * 0.3) : Math.max(0, 1 - past * 1.95);
+      if (ahead > 2.4 || past > 0.4) { c.style.opacity = '0'; c.style.pointerEvents = 'none'; continue; }
+      /* the deck runs right to left, the way the reference does: a card waits
+         to the right and further back, comes forward and flattens into the
+         centre, and once its turn is over it slides out to the left and dims
+         fast. Its caption travels inside the card, so it is gone before the
+         next card's caption can be read over it. */
+      var tx = ahead * stepX - past * (narrow ? 260 : 520);
+      var ty = -ahead * stepY + past * (narrow ? 30 : 70);
+      var tz = -ahead * depth - past * depth * 0.5;
+      var rx = Math.min(54, ahead * 54 + past * 12);
+      var ry = ahead * 6 - past * 6;
+      var sc = 1 - ahead * 0.05 - past * 0.16;
+      var op = o >= 0 ? Math.max(0.34, 1 - ahead * 0.3) : Math.max(0, 1 - past * 3.3);
       c.style.transform = 'translate(-50%,-50%) translate3d(' + tx.toFixed(1) + 'px,' + ty.toFixed(1) +
         'px,' + tz.toFixed(1) + 'px) rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) +
         'deg) scale(' + sc.toFixed(3) + ')';
