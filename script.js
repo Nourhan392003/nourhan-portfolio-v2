@@ -338,9 +338,9 @@
 
       /* the reference order: open full-bleed, shrink to the card, flip,
          open the photo face, then shrink away for the next section */
-      var shrink1 = smooth(0.13, 0.44, p);
-      var grow2 = smooth(0.54, 0.85, p);
-      var endOut = smooth(0.87, 1.00, p);
+      var shrink1 = smooth(0.06, 0.30, p);
+      var grow2 = smooth(0.60, 0.86, p);
+      var endOut = smooth(0.90, 1.00, p);
       var g = Math.min(1, Math.max(0, 1 - shrink1 + grow2 - endOut));
 
       var w = lerp(cardW, vw, g);
@@ -353,7 +353,7 @@
       panel.style.setProperty('--cap', cap.toFixed(1) + 'px');
       panel.style.setProperty('--pbr', (16 * (1 - g)).toFixed(1) + 'px');
       panel.style.setProperty('--pdy', (phone ? -vh * 0.06 * (1 - g) : 0).toFixed(1) + 'px');
-      panel.style.setProperty('--flip', (180 * smooth(0.452, 0.528, p)).toFixed(2) + 'deg');
+      panel.style.setProperty('--flip', (180 * smooth(0.545, 0.615, p)).toFixed(2) + 'deg');
 
       /* card-scale composition cross-fades into the full-bleed one, so the
          words are never re-wrapped mid-transition */
@@ -370,14 +370,16 @@
 
       /* the figures arrive during the shrink, count, and leave before the flip */
       var nums = seq.querySelector('.numbers');
-      var nIn = smooth(0.16, 0.30, p);
-      var nOut = smooth(0.450, 0.500, p);
+      /* the figures arrive when the card is close to its rest size, so they
+         never land on top of a card that is still wide on a narrow screen */
+      var nIn = 1 - smooth(cardW * 1.06, cardW * 1.45, w);
+      var nOut = smooth(0.500, 0.560, p);
       var nOp = nIn * (1 - nOut);
       if (nums) {
         nums.style.opacity = nOp.toFixed(3);
         nums.style.transform = 'translate3d(0,' + (-14 * (1 - nIn)).toFixed(1) + 'px,0)';
       }
-      var count = smooth(0.10, 0.44, p);
+      var count = smooth(0.29, 0.47, p);
       var numEls = seq.querySelectorAll('.stat__num');
       for (var k = 0; k < numEls.length; k++) {
         var target = numEls[k].getAttribute('data-count');
