@@ -539,7 +539,9 @@
          the next one. A card still coming in keeps its caption and brightens it
          as it lands. */
       
-      c.style.pointerEvents = Math.abs(o) < 0.5 ? 'auto' : 'none';
+      /* every card you can actually see is tappable, not only the one at the
+         front: a finger on a visible card must open it. */
+      c.style.pointerEvents = op > 0.08 ? 'auto' : 'none';
       c.style.zIndex = String(40 - Math.round(Math.abs(o) * 6));
       if (deckMirrors[i]) {
         var mh = c.offsetHeight * sc;
@@ -548,6 +550,7 @@
           (ty + mh * 0.5 + 6).toFixed(1) + 'px,' + tz.toFixed(1) + 'px) rotateX(' + (-rx).toFixed(2) +
           'deg) rotateY(' + ry.toFixed(2) + 'deg) scale(' + sc.toFixed(3) + ',-' + sc.toFixed(3) + ')';
         m.style.opacity = (op * 0.3).toFixed(2);
+        m.style.pointerEvents = 'none';
       }
       ops[i] = op; absos[i] = Math.abs(o); pasts[i] = past;
     }
