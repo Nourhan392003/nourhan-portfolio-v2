@@ -486,8 +486,8 @@
     if (deckH !== need) { deck.style.height = need + 'px'; deckH = need; }
     var p = progressOf(deck, vh);
     var f = p * (deckCards.length - 1);
-    var stepX = narrow ? 106 : 300;
-    var stepY = narrow ? 62 : 160;
+    var stepX = narrow ? 130 : 430;
+    var stepY = narrow ? 110 : 240;
     var depth = narrow ? 420 : 520;
     for (var i = 0; i < deckCards.length; i++) {
       var c = deckCards[i];
@@ -500,7 +500,7 @@
          centre, and once its turn is over it slides out to the left and dims
          fast. Its caption travels inside the card, so it is gone before the
          next card's caption can be read over it. */
-      var tx = ahead * stepX - past * (narrow ? 150 : 260);
+      var tx = (narrow ? -24 : -120) + ahead * stepX - past * (narrow ? 150 : 260);
       var ty = -ahead * stepY + past * (narrow ? 90 : 200);
       var tz = -ahead * depth - past * depth * 0.55;
       var rx = Math.min(52, ahead * 26 + past * 16);
