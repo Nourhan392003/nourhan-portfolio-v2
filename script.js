@@ -478,6 +478,20 @@
   var deck = document.getElementById('deck');
   var deckCards = deck ? [].slice.call(deck.querySelectorAll('.deck__card')) : [];
   var deckMetas = deckCards.map(function (c) { return c.querySelector('.deck__meta'); });
+  /* a mirror image of every card, laid on the floor under it: a duplicated,
+     flipped copy, dimmed and masked so it fades away as it recedes. */
+  var deckMirrors = deckCards.map(function (c) {
+    var m = c.cloneNode(true);
+    m.className = 'deck__mirror';
+    m.setAttribute('aria-hidden', 'true');
+    m.removeAttribute('href');
+    m.removeAttribute('target');
+    m.removeAttribute('rel');
+    var meta = m.querySelector('.deck__meta');
+    if (meta) meta.parentNode.removeChild(meta);
+    c.parentNode.insertBefore(m, c.nextSibling);
+    return m;
+  });
   var deckH = 0;
   function paintDeck(vh) {
     if (!deck || !deckCards.length) return;
@@ -495,7 +509,7 @@
       var o = i - f;
       var ahead = o > 0 ? o : 0;
       var past = o < 0 ? -o : 0;
-      if (ahead > 3.3 || past > 1.9) { c.style.opacity = '0'; c.style.pointerEvents = 'none'; ops[i] = 0; absos[i] = 99; continue; }
+      if (ahead > 3.3 || past > 1.9) { c.style.opacity = '0'; c.style.pointerEvents = 'none'; ops[i] = 0; absos[i] = 99; if (deckMirrors[i]) deckMirrors[i].style.opacity = '0'; continue; }
       /* the deck runs right to left, the way the reference does: a card waits
          to the right and further back, comes forward and flattens into the
          centre, and once its turn is over it slides out to the left and dims
@@ -519,6 +533,14 @@
       
       c.style.pointerEvents = Math.abs(o) < 0.5 ? 'auto' : 'none';
       c.style.zIndex = String(40 - Math.round(Math.abs(o) * 6));
+      if (deckMirrors[i]) {
+        var mh = c.offsetHeight * sc;
+        var m = deckMirrors[i];
+        m.style.transform = 'translate(-50%,-50%) translate3d(' + tx.toFixed(1) + 'px,' +
+          (ty + mh + 12).toFixed(1) + 'px,' + tz.toFixed(1) + 'px) rotateX(' + (-rx).toFixed(2) +
+          'deg) rotateY(' + ry.toFixed(2) + 'deg) scale(' + sc.toFixed(3) + ',-' + sc.toFixed(3) + ')';
+        m.style.opacity = (op * 0.3).toFixed(2);
+      }
       ops[i] = op; absos[i] = Math.abs(o);
     }
     /* one caption, always: it belongs to the card that is brightest, which is
