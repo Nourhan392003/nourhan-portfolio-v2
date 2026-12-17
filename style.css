@@ -198,7 +198,7 @@ a { color: inherit; text-decoration: none; }
 
 /* right column: her line about the work, sitting behind her shoulder */
 .hero__aside {
-  position: absolute; right: 6%; bottom: 21%; width: 17.5%;
+  position: absolute; right: 5.5%; bottom: 21%; width: 14%;
   z-index: 2; text-align: right;
 }
 .hero__note {
@@ -492,7 +492,7 @@ a { color: inherit; text-decoration: none; }
   .hero__figure {
     position: relative; left: auto; top: auto;
     display: block; margin: 0 auto;
-    width: 46%; height: auto;
+    width: 42%; height: auto;
     -webkit-mask-image: linear-gradient(to bottom, #000 84%, rgba(0, 0, 0, 0) 100%);
     mask-image: linear-gradient(to bottom, #000 84%, rgba(0, 0, 0, 0) 100%);
   }
@@ -500,9 +500,9 @@ a { color: inherit; text-decoration: none; }
     position: relative; left: auto; right: auto; bottom: auto; width: auto;
     padding: 10px 20px 14px; background: none;
   }
-  .hero__aside { display: none; }
+  .hero__aside { position: static; width: auto; text-align: left; margin: 10px 20px 0; }
   /* the hero copy must be readable on first paint, not waiting on a scroll-triggered reveal */
-  .hero__copy [data-reveal] { opacity: 1; transform: none; transition: none; }
+  .hero [data-reveal] { opacity: 1; transform: none; transition: none; }
   .hero__carousel { top: 34%; perspective: 900px; }
   .hero__ring { --r: 210px; }
   .ring__card { left: -84px; top: -56px; width: 168px; opacity: 0.5; }
