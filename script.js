@@ -218,8 +218,8 @@
     if (!seqs.length) return;
     var vw = window.innerWidth;
     var phone = vw <= 900;
-    var cardW = Math.min(Math.max(vw * (phone ? 0.40 : 0.16), phone ? 132 : 108), phone ? 184 : 250);
-    var cardH = Math.min(cardW * (phone ? 1.5 : 1.62), vh * (phone ? 0.34 : 0.50));
+    var cardW = Math.min(Math.max(vw * (phone ? 0.34 : 0.29), phone ? 128 : 200), phone ? 190 : 520);
+    var cardH = Math.min(cardW * 1.8, vh * (phone ? 0.36 : 0.84));
     var capFull = phone ? vw * 0.22 : Math.min(vw * 0.5, 260);
 
     for (var i = 0; i < seqs.length; i++) {
