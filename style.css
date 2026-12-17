@@ -513,7 +513,7 @@ main > section.rise-sec::before {
 }
 .deck__stage {
   position: sticky; top: 0; height: 100vh; overflow: clip;
-  perspective: 1400px; perspective-origin: 50% 46%;
+  perspective: 1500px; perspective-origin: 50% 46%;
 }
 /* a light pool on the floor under the cards, so the space around them reads
    as a floor rather than as emptiness */
@@ -525,7 +525,7 @@ main > section.rise-sec::before {
 }
 .deck__card {
   position: absolute; left: 50%; top: 50%;
-  width: min(68vw, 1000px);
+  width: min(54vw, 780px);
   display: block;
   transform-style: preserve-3d; backface-visibility: hidden;
   will-change: transform, opacity;
@@ -552,7 +552,7 @@ main > section.rise-sec::before {
   max-width: 34ch; overflow-wrap: anywhere;
 }
 @media (max-width: 759px) {
-  .deck__card { width: 92vw; }
+  .deck__card { width: 56vw; }
   .deck__shot { aspect-ratio: 5 / 4; border-radius: 14px; }
   .deck__label { left: 20px; top: 18px; font-size: 9.5px; letter-spacing: 0.2em; }
   .deck__stage { perspective-origin: 50% 46%; }
