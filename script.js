@@ -85,7 +85,9 @@
   })();
 
   /* ── stat count-up ──────────────────────────────────────── */
-  var counters = [].slice.call(document.querySelectorAll('[data-count]'));
+  var counters = [].slice.call(document.querySelectorAll('[data-count]')).filter(function (el) {
+    return !el.closest('.panelseq');   /* the panel figures are driven by scroll */
+  });
   function runCount(el) {
     var target = parseInt(el.getAttribute('data-count'), 10);
     if (isNaN(target)) return;
@@ -113,6 +115,44 @@
   } else {
     counters.forEach(runCount);
   }
+
+  /* ── section cards rise from below ─────────────────────────
+     every section after the numbers panel enters the way the reference's
+     cream card does: it travels up from the bottom edge with a rounded top
+     and settles. The transform only exists while the section's top edge is
+     between the bottom of the screen and a quarter down, so once a section
+     is in place it is at identity and sticky children are untouched. */
+  (function () {
+    if (reduced) return;
+    var secs = [].slice.call(document.querySelectorAll('main > section')).filter(function (s) {
+      return !s.classList.contains('hero') && !s.classList.contains('panelseq');
+    });
+    if (!secs.length) return;
+    secs.forEach(function (s) { s.classList.add('rise-sec'); });
+    var ticking = false;
+    function paint() {
+      ticking = false;
+      var vh = window.innerHeight || 1;
+      for (var i = 0; i < secs.length; i++) {
+        var r = secs[i].getBoundingClientRect();
+        /* 0 while the section is still below the fold, 1 once its top edge
+           has travelled a little under a third of the way up the screen */
+        var prog = (vh - r.top) / (vh * 0.62);
+        prog = prog < 0 ? 0 : prog > 1 ? 1 : prog;
+        if (prog >= 1) {
+          secs[i].style.transform = '';
+          secs[i].style.setProperty('--rise', '0');
+          continue;
+        }
+        var e = prog * prog * (3 - 2 * prog);
+        secs[i].style.transform = 'translate3d(0,' + ((1 - e) * Math.min(96, vh * 0.12)).toFixed(1) + 'px,0) scale(' + (0.975 + 0.025 * e).toFixed(4) + ')';
+      }
+    }
+    function req() { if (!ticking) { ticking = true; requestAnimationFrame(paint); } }
+    window.addEventListener('scroll', req, { passive: true });
+    window.addEventListener('resize', req, { passive: true });
+    paint();
+  })();
 
   /* ── sticky nav ─────────────────────────────────────────── */
   var nav = document.getElementById('nav');
@@ -273,7 +313,7 @@
         nums.style.opacity = nOp.toFixed(3);
         nums.style.transform = 'translate3d(0,' + (-14 * (1 - nIn)).toFixed(1) + 'px,0)';
       }
-      var count = smooth(0.18, 0.44, p);
+      var count = smooth(0.10, 0.44, p);
       var numEls = seq.querySelectorAll('.stat__num');
       for (var k = 0; k < numEls.length; k++) {
         var target = numEls[k].getAttribute('data-count');
