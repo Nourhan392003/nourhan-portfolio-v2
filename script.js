@@ -519,8 +519,8 @@
          right side of the frame, low and far, cross to the front, and leave to
          the left, rather than climbing the diagonal the first two use. */
       var flat = i >= 2 ? 1 : 0;
-      var tx = (narrow ? -24 : -120) + ahead * stepX * (flat ? 1.5 : 1) - past * (narrow ? 230 : 400);
-      var ty = -ahead * stepY * (i >= 2 ? 0.22 : 1) + past * (narrow ? 150 : 260);
+      var tx = (narrow ? -24 : -120) + ahead * stepX * (flat ? 1.2 : 1) - past * (narrow ? 230 : 400);
+      var ty = -ahead * stepY * (i >= 2 ? 0.45 : 1) + past * (narrow ? 150 : 260);
       /* the first two projects rise up out of the floor: while one of them is
          still on its way in it waits below the bottom edge and lifts into
          place, the way the card stands up at the start of the reference. */
