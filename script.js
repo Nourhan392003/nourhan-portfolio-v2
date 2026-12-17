@@ -135,17 +135,39 @@
       var vh = window.innerHeight || 1;
       for (var i = 0; i < secs.length; i++) {
         var r = secs[i].getBoundingClientRect();
+        /* the transform moves the box it is measured from, so read the
+           untransformed top (scale has its origin on the top edge and does
+           not move it) — otherwise the entry feeds on itself and snaps */
+        var baseTop = r.top - (secs[i]._ty || 0);
         /* 0 while the section is still below the fold, 1 once its top edge
            has travelled a little under a third of the way up the screen */
-        var prog = (vh - r.top) / (vh * 0.62);
+        var prog = (vh - baseTop) / (vh * 0.62);
         prog = prog < 0 ? 0 : prog > 1 ? 1 : prog;
         if (prog >= 1) {
           secs[i].style.transform = '';
           secs[i].style.setProperty('--rise', '0');
+          secs[i].style.setProperty('--deck', '0');
+          secs[i]._ty = 0;
           continue;
         }
         var e = prog * prog * (3 - 2 * prog);
-        secs[i].style.transform = 'translate3d(0,' + ((1 - e) * Math.min(96, vh * 0.12)).toFixed(1) + 'px,0) scale(' + (0.975 + 0.025 * e).toFixed(4) + ')';
+        /* the reference's closing beat: the cream card arrives diagonally
+           from the lower right, tipped a couple of degrees, with a second
+           card behind it offset to the right, then straightens and settles
+           centred. k runs 1 -> 0 across the entry. */
+        var k = 1 - e;
+        var vw = window.innerWidth || 1;
+        var ty = k * Math.min(vh * 0.26, 250);
+        var dx = k * Math.min(vw * 0.10, 150);
+        var rot = k * -6.5;
+        /* the card lies flat and far away, then stands up toward the viewer:
+           the vertical squash unwinds faster than the width, so the card
+           lifts off the floor instead of just sliding up */
+        var sx = 0.62 + 0.38 * e;
+        var sy = 0.26 + 0.74 * (e * e * (3 - 2 * e));
+        secs[i]._ty = ty;
+        secs[i].style.transform = 'translate3d(' + dx.toFixed(1) + 'px,' + ty.toFixed(1) + 'px,0) rotate(' + rot.toFixed(2) + 'deg) scale(' + sx.toFixed(4) + ',' + sy.toFixed(4) + ')';
+        secs[i].style.setProperty('--deck', k.toFixed(3));
       }
     }
     function req() { if (!ticking) { ticking = true; requestAnimationFrame(paint); } }
@@ -321,8 +343,11 @@
     return items;
   }
 
+  function now() { return (window.performance && performance.now) ? performance.now() : Date.now(); }
+
   function paintPanels(vh) {
     if (!seqs.length) return;
+    var needFrame = false;
     var vw = window.innerWidth;
     var phone = vw <= 900;
     var cardW = Math.min(Math.max(vw * (phone ? 0.34 : 0.29), phone ? 128 : 200), phone ? 190 : 520);
@@ -382,12 +407,27 @@
         nums.style.opacity = nOp.toFixed(3);
         nums.style.transform = 'translate3d(0,' + (-14 * (1 - nIn)).toFixed(1) + 'px,0)';
       }
-      var count = smooth(0.29, 0.47, p);
+      /* the figures count themselves: once they are on screen the count runs on
+         its own clock, so it finishes whether or not she keeps scrolling */
+      var want = nIn > 0.5;
+      if (want && !seq._counting) { seq._counting = true; seq._countAt = now(); }
+      if (!seq._counting) seq._countT = 0;
+      if (seq._counting) {
+        var el2 = (now() - seq._countAt) / 1700;
+        seq._countT = el2 >= 1 ? 1 : 1 - Math.pow(1 - el2, 3);
+        if (el2 < 1) seq._needFrame = true;
+      }
+      var count = seq._counting ? seq._countT : 0;
       var numEls = seq.querySelectorAll('.stat__num');
       for (var k = 0; k < numEls.length; k++) {
         var target = numEls[k].getAttribute('data-count');
         if (target !== null) numEls[k].textContent = String(Math.round(parseFloat(target) * count));
       }
+      /* once they land they stay landed until the panel is left again */
+      if (seq._counting && count >= 1) seq.classList.add('is-counted');
+      else if (!seq._counting) seq.classList.remove('is-counted');
+
+      if (seq._needFrame) { seq._needFrame = false; needFrame = true; }
 
       if (seq._leaders) {
         var svgEl = stage.querySelector('.leaders');
@@ -421,6 +461,8 @@
         }
       }
     }
+
+    if (needFrame && typeof requestPaint === 'function') requestPaint();
   }
 
   if (seqs.length && !reduced) {
