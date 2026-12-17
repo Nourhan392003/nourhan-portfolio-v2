@@ -294,6 +294,9 @@
   var SVGNS = 'http://www.w3.org/2000/svg';
   /* one hairline per figure: it leaves the number, elbows once, and lands on the
      card edge, so it stays attached to both ends through the whole transition */
+  /* where each leader meets the card, as a fraction of its height */
+  var LEAD_ANCHORS = [0.58, 0.15, 0.78, 0.36];
+
   function buildLeaders(seq) {
     var stage = seq.querySelector('.panelseq__stage');
     if (!stage || stage.querySelector('.leaders')) return null;
@@ -303,7 +306,7 @@
     var stats = seq.querySelectorAll('.stat');
     var items = [];
     for (var i = 0; i < stats.length; i++) {
-      var line = document.createElementNS(SVGNS, 'polyline');
+      var line = document.createElementNS(SVGNS, 'path');
       line.setAttribute('class', 'leader');
       var a = document.createElementNS(SVGNS, 'circle');
       a.setAttribute('class', 'leader__dot');
@@ -395,15 +398,22 @@
           var it = seq._leaders[m];
           var r = it.stat.querySelector('.stat__num').getBoundingClientRect();
           var left = (r.left + r.width / 2) < pcx;
-          var ax = left ? r.right + 2 : r.left - 2;
-          var ay = r.top + r.height * 0.55;
-          var tx = left ? pr.left + 2 : pr.right - 2;
-          var ty = Math.min(Math.max(ay, pr.top + cap * 0.62), pr.bottom - 14);
-          var ex = ax + (tx - ax) * 0.32;
-          it.line.setAttribute('points',
-            ax.toFixed(1) + ',' + ay.toFixed(1) + ' ' +
-            ex.toFixed(1) + ',' + ay.toFixed(1) + ' ' +
-            tx.toFixed(1) + ',' + ty.toFixed(1));
+          var ax = left ? r.right + 3 : r.left - 3;
+          var ay = r.top + r.height * 0.52;
+          var tx = left ? pr.left : pr.right;
+          /* each figure lands on its own point down the card edge, so the four
+             leaders fan in rather than stacking on one spot */
+          var ty = pr.top + pr.height * (LEAD_ANCHORS[m] || 0.5);
+          ty = Math.min(Math.max(ty, pr.top + 10), pr.bottom - 10);
+          /* a long, gentle sweep: out of the number, then round into the card */
+          var reach = Math.max(26, Math.abs(tx - ax) * 0.55);
+          var c1x = ax + (left ? reach : -reach);
+          var c2x = tx - (left ? reach * 0.55 : -reach * 0.55);
+          it.line.setAttribute('d',
+            'M' + ax.toFixed(1) + ',' + ay.toFixed(1) +
+            ' C' + c1x.toFixed(1) + ',' + ay.toFixed(1) +
+            ' ' + c2x.toFixed(1) + ',' + ty.toFixed(1) +
+            ' ' + tx.toFixed(1) + ',' + ty.toFixed(1));
           it.a.setAttribute('cx', ax.toFixed(1));
           it.a.setAttribute('cy', ay.toFixed(1));
           it.b.setAttribute('cx', tx.toFixed(1));
