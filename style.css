@@ -515,6 +515,14 @@ main > section.rise-sec::before {
   position: sticky; top: 0; height: 100vh; overflow: clip;
   perspective: 1400px; perspective-origin: 50% 46%;
 }
+/* a light pool on the floor under the cards, so the space around them reads
+   as a floor rather than as emptiness */
+.deck__stage::after {
+  content: ""; position: absolute; left: 50%; top: 52%;
+  width: 140%; aspect-ratio: 2 / 1; transform: translate(-50%, 0);
+  background: radial-gradient(50% 50% at 50% 50%, rgba(150, 165, 255, 0.13), rgba(150, 165, 255, 0.04) 45%, transparent 72%);
+  pointer-events: none; z-index: 0;
+}
 .deck__card {
   position: absolute; left: 50%; top: 50%;
   width: min(68vw, 1000px); aspect-ratio: 16 / 10;
@@ -534,13 +542,17 @@ main > section.rise-sec::before {
   font-size: 12px; font-weight: 600; letter-spacing: 0.15em;
   text-transform: uppercase; color: #f2f3f8;
 }
-.deck__meta em { font-style: normal; font-size: 12.5px; color: rgba(233, 234, 243, 0.6); }
+.deck__meta em {
+  font-style: normal; font-size: 12.5px; color: rgba(233, 234, 243, 0.6);
+  max-width: 34ch; overflow-wrap: anywhere;
+}
 @media (max-width: 759px) {
-  .deck__card { width: 90vw; aspect-ratio: 4 / 3; border-radius: 12px; }
+  .deck__card { width: 98vw; aspect-ratio: 5 / 4; border-radius: 14px; }
   .deck__label { left: 20px; top: 18px; font-size: 9.5px; letter-spacing: 0.2em; }
-  .deck__meta { padding: 26px 14px 12px; }
+  .deck__stage { perspective-origin: 50% 46%; }
+  .deck__meta { padding: 30px 22px 16px; }
   .deck__meta strong { font-size: 10.5px; letter-spacing: 0.12em; }
-  .deck__meta em { font-size: 11px; }
+  .deck__meta em { font-size: 11px; max-width: 25ch; line-height: 1.35; }
 }
 
 /* ── work (light) ─────────────────────────────────────────── */
