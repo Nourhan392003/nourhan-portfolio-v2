@@ -505,7 +505,7 @@
       var rx = Math.min(54, ahead * 54 + past * 12);
       var ry = ahead * 6 - past * 6;
       var sc = 1 - ahead * 0.05 - past * 0.16;
-      var op = o >= 0 ? Math.max(0.18, 1 - ahead * 0.3) : Math.max(0, 1 - past * 9);
+      var op = o >= 0 ? Math.max(0.12, 1 - ahead * 0.3) : Math.max(0, 1 - past * 14);
       c.style.transform = 'translate(-50%,-50%) translate3d(' + tx.toFixed(1) + 'px,' + ty.toFixed(1) +
         'px,' + tz.toFixed(1) + 'px) rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) +
         'deg) scale(' + sc.toFixed(3) + ')';
