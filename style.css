@@ -350,7 +350,7 @@ a { color: inherit; text-decoration: none; }
    as the panel changes size, so the words never re-wrap mid-transition */
 .panelseq.is-live .panel__sm {
   display: block; position: absolute; inset: 0;
-  padding: calc(var(--cap, 115px) * 0.66) 18px 18px;
+  padding: calc(var(--cap, 115px) * 0.92) 18px 18px;
   color: var(--paper-ink);
   opacity: var(--smop, 1);
 }
@@ -686,6 +686,9 @@ a { color: inherit; text-decoration: none; }
      copy, so her head sits below the nav, her figure is cut around the chest where
      the copy starts, and the eyebrow, name, role and buttons all land on first paint */
   .panelseq.is-live { height: 260svh; }
+  /* phone: the card is narrow, so hairline leaders would cross each other
+     and the figures. The figures read as two stacked columns instead. */
+  .panelseq.is-live .leaders { display: none; }
   .about, .journey { padding: 74px 0; }
   .work { padding: 74px 0 84px; border-radius: 24px 24px 0 0; }
   .stack { padding: 80px 0; }
