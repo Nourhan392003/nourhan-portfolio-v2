@@ -486,7 +486,7 @@
     if (deckH !== need) { deck.style.height = need + 'px'; deckH = need; }
     var p = progressOf(deck, vh);
     var f = p * (deckCards.length - 1);
-    var near = Math.round(f);
+    var ops = [], absos = [];
     var stepX = narrow ? 130 : 430;
     var stepY = narrow ? 110 : 240;
     var depth = narrow ? 420 : 520;
@@ -495,7 +495,7 @@
       var o = i - f;
       var ahead = o > 0 ? o : 0;
       var past = o < 0 ? -o : 0;
-      if (ahead > 3.3 || past > 1.9) { c.style.opacity = '0'; c.style.pointerEvents = 'none'; if (deckMetas[i]) deckMetas[i].style.opacity = '0'; continue; }
+      if (ahead > 3.3 || past > 1.9) { c.style.opacity = '0'; c.style.pointerEvents = 'none'; ops[i] = 0; absos[i] = 99; continue; }
       /* the deck runs right to left, the way the reference does: a card waits
          to the right and further back, comes forward and flattens into the
          centre, and once its turn is over it slides out to the left and dims
@@ -516,9 +516,21 @@
          the front its caption is off outright, so it can never be read beside
          the next one. A card still coming in keeps its caption and brightens it
          as it lands. */
-      if (deckMetas[i]) deckMetas[i].style.opacity = i === near ? '1' : '0';
+      
       c.style.pointerEvents = Math.abs(o) < 0.5 ? 'auto' : 'none';
       c.style.zIndex = String(40 - Math.round(Math.abs(o) * 6));
+      ops[i] = op; absos[i] = Math.abs(o);
+    }
+    /* one caption, always: it belongs to the card that is brightest, which is
+       the one at the front, and it hands over the moment the next card takes
+       the light. No frame is left without a label. */
+    var best = -1;
+    for (var k = 0; k < deckCards.length; k++) {
+      if (!(ops[k] > 0)) continue;
+      if (best < 0 || ops[k] > ops[best] + 0.001 || (Math.abs(ops[k] - ops[best]) <= 0.001 && absos[k] < absos[best])) best = k;
+    }
+    for (var m = 0; m < deckMetas.length; m++) {
+      if (deckMetas[m]) deckMetas[m].style.opacity = m === best ? '1' : '0';
     }
   }
 
