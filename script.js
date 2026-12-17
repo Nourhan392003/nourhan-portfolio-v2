@@ -500,7 +500,7 @@
     if (deckH !== need) { deck.style.height = need + 'px'; deckH = need; }
     var p = progressOf(deck, vh);
     var f = p * (deckCards.length - 1);
-    var ops = [], absos = [];
+    var ops = [], absos = [], pasts = [];
     var stepX = narrow ? 130 : 430;
     var stepY = narrow ? 110 : 240;
     var depth = narrow ? 420 : 520;
@@ -519,7 +519,7 @@
          right side of the frame, low and far, cross to the front, and leave to
          the left, rather than climbing the diagonal the first two use. */
       var flat = i >= 2 ? 1 : 0;
-      var tx = (narrow ? -24 : -120) + ahead * stepX * (flat ? 1.2 : 1) - past * (narrow ? 230 : 400);
+      var tx = (narrow ? -24 : -120) + ahead * stepX * (flat ? 1.2 : 1) - past * (narrow ? 340 : 640);
       var ty = -ahead * stepY * (i >= 2 ? 0.45 : 1) + past * (narrow ? 150 : 260);
       /* the first two projects rise up out of the floor: while one of them is
          still on its way in it waits below the bottom edge and lifts into
@@ -529,7 +529,7 @@
       var rx = Math.min(52, ahead * 26 + past * 22);
       var ry = ahead * 9 - past * 10;
       var sc = 1 - ahead * 0.2 - past * 0.5;
-      var op = o >= 0 ? Math.max(0.3, 1 - ahead * 0.6) : Math.max(0, 0.58 - past * 0.5);
+      var op = o >= 0 ? Math.max(0.3, 1 - ahead * 0.6) : Math.max(0, 0.5 - past * 1.15);
       c.style.transform = 'translate(-50%,-50%) translate3d(' + tx.toFixed(1) + 'px,' + ty.toFixed(1) +
         'px,' + tz.toFixed(1) + 'px) rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) +
         'deg) scale(' + sc.toFixed(3) + ')';
@@ -549,14 +549,15 @@
           'deg) rotateY(' + ry.toFixed(2) + 'deg) scale(' + sc.toFixed(3) + ',-' + sc.toFixed(3) + ')';
         m.style.opacity = (op * 0.3).toFixed(2);
       }
-      ops[i] = op; absos[i] = Math.abs(o);
+      ops[i] = op; absos[i] = Math.abs(o); pasts[i] = past;
     }
     /* one caption, always: it belongs to the card that is brightest, which is
        the one at the front, and it hands over the moment the next card takes
        the light. No frame is left without a label. */
     var best = -1;
     for (var k = 0; k < deckCards.length; k++) {
-      if (!(ops[k] > 0)) continue;
+      if (!(ops[k] > 0.02)) continue;
+      if (pasts[k] > 0.12) continue;
       if (best < 0 || ops[k] > ops[best] + 0.001 || (Math.abs(ops[k] - ops[best]) <= 0.001 && absos[k] < absos[best])) best = k;
     }
     for (var m = 0; m < deckMetas.length; m++) {
