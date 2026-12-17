@@ -937,3 +937,21 @@ main > section.rise-sec::before {
   background: radial-gradient(50% 60% at 50% 0%, rgba(120, 140, 210, 0.1), rgba(120, 140, 210, 0) 70%);
 }
 .deck__stage { z-index: 1; }
+
+/* the floor reflection: a flipped copy of each card under it */
+.deck__mirror {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(54vw, 780px);
+  display: block;
+  pointer-events: none;
+  transform-style: preserve-3d;
+  will-change: transform, opacity;
+  filter: saturate(0.85) brightness(0.85);
+  -webkit-mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0) 62%);
+  mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0) 62%);
+}
+@media (max-width: 759px) {
+  .deck__mirror { width: 56vw; }
+}
