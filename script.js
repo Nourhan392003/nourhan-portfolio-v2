@@ -650,7 +650,9 @@
     ticking = true;
     requestAnimationFrame(paint);
   }
-  if (!reduced && (seqs.length || row)) {
+  /* the deck paints even when the phone asks for reduced motion: without
+     this the cards never lay themselves out and the section reads as dead. */
+  if (seqs.length || row || document.getElementById('deck')) {
     window.addEventListener('scroll', requestPaint, { passive: true });
     window.addEventListener('resize', function () { arcSized = false; requestPaint(); });
     window.addEventListener('load', function () { arcSized = false; requestPaint(); });
