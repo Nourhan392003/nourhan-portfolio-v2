@@ -104,20 +104,34 @@
       </div>
 
       <div class="panel" id="panel-1">
-        <div class="panel__card" aria-hidden="true">
-          <p class="panel__eyebrow">How I work</p>
-          <p class="panel__teaser">I build it, test it, and keep it running.</p>
-        </div>
-        <div class="panel__full">
-          <div class="panel__portrait" aria-hidden="true">
-            <img src="assets/cutout-waist.webp" alt="" width="602" height="1100" />
-          </div>
-          <div class="panel__text">
+        <!-- face A: the words. Small on the card, large when the panel fills the screen -->
+        <div class="panel__card">
+          <div class="panel__sm">
             <p class="panel__eyebrow">How I work</p>
-            <blockquote class="panel__quote">
-              <p><span class="ln">I build it, test it,</span><span class="ln">and keep it running.</span></p>
-            </blockquote>
-            <p class="panel__cite">Front-end developer &middot; Egypt</p>
+            <p class="panel__teaser">I build it, test it, and keep it running.</p>
+          </div>
+          <div class="panel__lg">
+            <p class="panel__eyebrow panel__eyebrow--lg">How I work</p>
+            <p class="panel__lgword">I build it, test it, and keep it running.</p>
+          </div>
+        </div>
+        <!-- face B: the photo face, revealed by the flip -->
+        <div class="panel__full">
+          <div class="panel__sm" aria-hidden="true">
+            <p class="panel__eyebrow">How I work</p>
+            <p class="panel__teaser">I build it, test it, and keep it running.</p>
+          </div>
+          <div class="panel__lg panel__lg--photo">
+            <div class="panel__portrait" aria-hidden="true">
+              <img src="assets/cutout-waist.webp" alt="" width="602" height="1100" />
+            </div>
+            <div class="panel__text">
+              <p class="panel__eyebrow">How I work</p>
+              <blockquote class="panel__quote">
+                <p><span class="ln">I build it, test it,</span><span class="ln">and keep it running.</span></p>
+              </blockquote>
+              <p class="panel__cite">Front-end developer &middot; Egypt</p>
+            </div>
           </div>
         </div>
       </div>
