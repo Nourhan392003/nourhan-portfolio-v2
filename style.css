@@ -207,58 +207,26 @@ a { color: inherit; text-decoration: none; }
   color: var(--muted);
 }
 
-/* the strip: cards on a curve behind her */
-.hero__carousel {
-  position: absolute; left: 50%; top: 34%;
-  width: 0; height: 0;
-  transform: translate(-50%, -50%);
-  perspective: 1400px;
-  perspective-origin: 50% 50%;
+/* the ribbon: one arc, one centre, one radius. every card's position, tilt,
+   size and dimness come from its angle on that arc, so the band reads as a
+   single curve passing behind her and receding on both sides. */
+.hero__arc {
+  position: absolute; inset: 0;
   z-index: 1;
+  overflow: hidden;
   pointer-events: none;
 }
-.hero__ring {
-  --r: 540px;
-  position: relative; width: 0; height: 0;
-  transform-style: preserve-3d;
-  animation: ring 46s linear infinite;
-  will-change: transform;
-}
-.ring__card {
-  position: absolute;
-  left: -125px; top: -78px;
-  width: 250px; margin: 0;
+.hero__arc figure {
+  position: absolute; left: 0; top: 0;
+  margin: 0;
   border-radius: 14px;
   overflow: hidden;
   border: 1px solid rgba(233, 234, 243, 0.14);
   box-shadow: 0 24px 60px rgba(3, 4, 10, 0.6);
-  opacity: 0.58;
-  filter: saturate(0.85) brightness(0.86);
-  backface-visibility: hidden;
+  filter: saturate(0.85) brightness(0.88);
+  will-change: transform, opacity;
 }
-.ring__card img { display: block; width: 100%; height: 142px; object-fit: cover; }
-.ring__card:nth-child(1) { transform: rotateY(0deg) translateZ(var(--r)) rotateZ(-6deg); }
-.ring__card:nth-child(2) { transform: rotateY(45deg) translateZ(var(--r)) rotateZ(4deg); }
-.ring__card:nth-child(3) { transform: rotateY(90deg) translateZ(var(--r)) rotateZ(-8deg); }
-.ring__card:nth-child(4) { transform: rotateY(135deg) translateZ(var(--r)) rotateZ(5deg); }
-.ring__card:nth-child(5) { transform: rotateY(180deg) translateZ(var(--r)) rotateZ(3deg); }
-.ring__card:nth-child(6) { transform: rotateY(225deg) translateZ(var(--r)) rotateZ(-4deg); }
-.ring__card:nth-child(7) { transform: rotateY(270deg) translateZ(var(--r)) rotateZ(6deg); }
-.ring__card:nth-child(8) { transform: rotateY(315deg) translateZ(var(--r)) rotateZ(-5deg); }
-
-/* a wider, slower, dimmer ring so the strip reads across the whole frame */
-.hero__carousel--far { top: 40%; perspective: 1800px; }
-.hero__carousel--far .hero__ring { --r: 820px; animation-duration: 68s; animation-direction: reverse; }
-.hero__carousel--far .ring__card {
-  left: -95px; top: -60px; width: 190px;
-  opacity: 0.34;
-  filter: blur(0.6px) saturate(0.8) brightness(0.78);
-}
-.hero__carousel--far .ring__card img { height: 108px; }
-
-@keyframes ring {
-  from { transform: rotateY(0deg); }
-  to { transform: rotateY(360deg); }
+.hero__arc img { display: block; width: 100%; height: auto; object-fit: cover; }
 }
 
 /* ── stats ────────────────────────────────────────────────── */
@@ -503,10 +471,6 @@ a { color: inherit; text-decoration: none; }
   .hero__aside { position: static; width: auto; text-align: left; margin: 10px 20px 0; }
   /* the hero copy must be readable on first paint, not waiting on a scroll-triggered reveal */
   .hero [data-reveal] { opacity: 1; transform: none; transition: none; }
-  .hero__carousel { top: 34%; perspective: 900px; }
-  .hero__ring { --r: 210px; }
-  .ring__card { left: -84px; top: -56px; width: 168px; opacity: 0.5; }
-  .ring__card img { height: 104px; }
   .arch { width: min(78vw, 380px); height: min(64vh, 520px); }
   .work__grid > .card { width: min(80vw, 420px); }
   .about__grid { grid-template-columns: 1fr; gap: 34px; }
@@ -535,10 +499,6 @@ a { color: inherit; text-decoration: none; }
   .hero__role { font-size: 0.98rem; margin-bottom: 14px; }
   .hero__actions .btn { flex: 1 1 auto; }
   .hero__figure { height: 62%; }
-  .hero__carousel--far { top: 46%; }
-  .hero__carousel--far .hero__ring { --r: 300px; }
-  .hero__carousel--far .ring__card { width: 120px; left: -60px; top: -40px; }
-  .hero__carousel--far .ring__card img { height: 68px; }
   /* phone: the hero is exactly one screen. Her portrait runs full width behind the
      copy, so her head sits below the nav, her figure is cut around the chest where
      the copy starts, and the eyebrow, name, role and buttons all land on first paint */
