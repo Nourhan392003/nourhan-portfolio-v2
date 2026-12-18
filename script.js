@@ -526,16 +526,16 @@
            are in frame at once and the row runs away from her. */
         var vw = window.innerWidth;
         var cardH0 = c.offsetHeight || 260;
-        var frontBottom = vh * 0.8;
+        var frontBottom = vh * 0.86;
         var horizonY = vh * 0.28;
         var hh, bottom;
         if (o >= 0) {
           var d = o;
-          sc = Math.pow(0.78, d);
+          sc = Math.pow(0.74, d);
           hh = cardH0 * sc;
           bottom = frontBottom - (frontBottom - horizonY) * (1 - Math.pow(0.72, d));
           ty = bottom - hh * 0.5 - vh * 0.5;
-          tx = -vw * 0.06 + d * 46;
+          tx = -vw * 0.06 + d * 50;
           tz = -d * 150;
           rx = 8 + d * 3;
           ry = -10 - d * 6;
