@@ -501,7 +501,7 @@
     var p = progressOf(deck, vh);
     var f = p * (deckCards.length - 1);
     var ops = [], absos = [], pasts = [];
-    var stepX = narrow ? 130 : 430;
+    var stepX = narrow ? 168 : 430;
     var stepY = narrow ? 110 : 240;
     var depth = narrow ? 420 : 520;
     for (var i = 0; i < deckCards.length; i++) {
