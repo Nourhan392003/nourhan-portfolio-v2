@@ -542,7 +542,7 @@
           op = Math.max(0.55, 1 - d * 0.15);
           /* the first two rise up out of the floor: while one of them is still
              on its way in it waits below the bottom edge and lifts into place */
-          if (i < 2) ty += d * vh * 0.92;
+          if (i < 2) ty += d * vh * 0.62;
         } else {
           var p = -o;
           sc = 1 - p * 0.25;
