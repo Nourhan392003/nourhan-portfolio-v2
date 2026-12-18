@@ -558,7 +558,7 @@ main > section.rise-sec::before {
   max-width: 34ch; overflow-wrap: anywhere;
 }
 @media (max-width: 759px) {
-  .deck__card { width: 84vw; }
+  .deck__card { width: 80vw; }
   .deck__shot { aspect-ratio: 16 / 11; border-radius: 14px; }
   .deck__label { left: 20px; top: 18px; font-size: 9.5px; letter-spacing: 0.2em; }
   .deck__stage { perspective: 1100px; perspective-origin: 50% 40%; }
@@ -964,5 +964,5 @@ main > section.rise-sec::before {
   mask-image: linear-gradient(to top, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0) 62%);
 }
 @media (max-width: 759px) {
-  .deck__mirror { width: 84vw; }
+  .deck__mirror { width: 80vw; }
 }
