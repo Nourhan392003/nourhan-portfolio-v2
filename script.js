@@ -493,11 +493,20 @@
     return m;
   });
   var deckH = 0;
+  /* card sizes are measured once per layout change, never inside the frame
+     loop: reading offsetHeight every frame would force a layout on a phone */
+  var deckSizes = [];
   function paintDeck(vh) {
     if (!deck || !deckCards.length) return;
     var narrow = window.innerWidth < 760;
     var need = Math.round(vh + (deckCards.length - 1) * vh * (narrow ? 0.62 : 0.8));
-    if (deckH !== need) { deck.style.height = need + 'px'; deckH = need; }
+    if (deckH !== need || deckSizes.length !== deckCards.length) {
+      deck.style.height = need + 'px'; deckH = need;
+      deckSizes = deckCards.map(function (c) {
+        var shot = c.querySelector('.deck__shot');
+        return { h: c.offsetHeight || 260, shot: shot ? shot.offsetHeight : 200 };
+      });
+    }
     var p = progressOf(deck, vh);
     var f = p * (deckCards.length - 1);
     var ops = [], absos = [], pasts = [];
@@ -525,7 +534,8 @@
            right toward the horizon, each smaller and dimmer, so several cards
            are in frame at once and the row runs away from her. */
         var vw = window.innerWidth;
-        var cardH0 = c.offsetHeight || 260;
+        var sz = deckSizes[i] || { h: 260, shot: 200 };
+        var cardH0 = sz.h;
         var frontBottom = vh * 0.86;
         var horizonY = vh * 0.28;
         var hh, bottom;
@@ -578,11 +588,11 @@
       c.style.pointerEvents = op > 0.08 ? 'auto' : 'none';
       c.style.zIndex = String(40 - Math.round(Math.abs(o) * 6));
       if (deckMirrors[i]) {
-        var shotEl = c.querySelector('.deck__shot');
-        var cardH = c.offsetHeight * sc;
-        var shotH = (shotEl ? shotEl.offsetHeight : c.offsetHeight) * sc;
+        var szm = deckSizes[i] || { h: 260, shot: 200 };
+        var cardH = szm.h * sc;
+        var shotH = szm.shot * sc;
         var m = deckMirrors[i];
-        var mh = m.offsetHeight * sc;
+        var mh = szm.shot * sc;
         /* the reflection starts at the bottom edge of the screenshot, not at
            the middle of the card: the caption below it must stay clear */
         var mY = (ty - cardH * 0.5 + shotH) + mh * 0.5 + 4;
