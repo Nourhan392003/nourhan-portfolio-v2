@@ -520,35 +520,39 @@
          the left, rather than climbing the diagonal the first two use. */
       var tx, ty, tz, rx, ry, sc, op;
       if (narrow) {
-        /* the phone camera stands close to the deck: the front card fills the
-           left of the frame and the next three stand behind it, each one
-           smaller and higher, their feet converging on the horizon, so the
-           frame reads as a corridor of cards receding away from her rather
-           than one card floating in an empty field. */
+        /* the phone camera stands on the floor of a receding row of cards: the
+           nearest card fills most of the width, the ones behind it step up and
+           right toward the horizon, each smaller and dimmer, so several cards
+           are in frame at once and the row runs away from her. */
         var vw = window.innerWidth;
-        var baseX = -vw * 0.06;
-        var baseY = vh * 0.5 + 58;
+        var cardH0 = c.offsetHeight || 260;
+        var frontBottom = vh * 0.74;
         var horizonY = vh * 0.28;
+        var hh, bottom;
         if (o >= 0) {
-          sc = 1 - o * 0.17;
-          tx = baseX + o * 60;
-          ty = baseY - o * (baseY - horizonY) * 0.3;
-          tz = -o * 210;
-          rx = 5 + o * 2.5;
-          ry = -7 - o * 2;
-          op = Math.max(0.42, 1 - o * 0.2);
+          var d = o;
+          sc = Math.pow(0.8, d);
+          hh = cardH0 * sc;
+          bottom = frontBottom - (frontBottom - horizonY) * (1 - Math.pow(0.72, d));
+          ty = bottom - hh * 0.5 - vh * 0.5;
+          tx = -vw * 0.06 + d * 52;
+          tz = -d * 150;
+          rx = 8 + d * 3;
+          ry = -10 - d * 6;
+          op = Math.max(0.55, 1 - d * 0.15);
           /* the first two rise up out of the floor: while one of them is still
              on its way in it waits below the bottom edge and lifts into place */
-          if (i < 2) ty += o * vh * 0.92;
+          if (i < 2) ty += d * vh * 0.92;
         } else {
           var p = -o;
-          sc = 1 - p * 0.3;
-          tx = baseX - p * 400;
-          ty = baseY + p * 26;
-          tz = -p * 260;
-          rx = 5 + p * 16;
-          ry = -7 + p * 12;
-          op = Math.max(0, 0.62 - p * 0.9);
+          sc = 1 - p * 0.25;
+          hh = cardH0 * sc;
+          ty = (frontBottom - hh * 0.5 - vh * 0.5) + p * 30;
+          tx = -vw * 0.06 - p * 430;
+          tz = -p * 200;
+          rx = 8 + p * 14;
+          ry = -10 + p * 14;
+          op = Math.max(0, 0.7 - p * 1.1);
         }
       } else {
         tx = -120 + ahead * stepX * (i >= 2 ? 1.2 : 1) - past * 640;
@@ -585,7 +589,7 @@
         m.style.transform = 'translate(-50%,-50%) translate3d(' + tx.toFixed(1) + 'px,' +
           mY.toFixed(1) + 'px,' + tz.toFixed(1) + 'px) rotateX(' + (-rx).toFixed(2) +
           'deg) rotateY(' + ry.toFixed(2) + 'deg) scale(' + sc.toFixed(3) + ',-' + sc.toFixed(3) + ')';
-        m.style.opacity = (op * 0.34).toFixed(2);
+        m.style.opacity = (op * 0.42).toFixed(2);
         m.style.pointerEvents = 'none';
       }
       ops[i] = op; absos[i] = Math.abs(o); pasts[i] = past;
