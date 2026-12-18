@@ -549,7 +549,7 @@
         m.style.transform = 'translate(-50%,-50%) translate3d(' + tx.toFixed(1) + 'px,' +
           (ty + mh * 0.5 + 6).toFixed(1) + 'px,' + tz.toFixed(1) + 'px) rotateX(' + (-rx).toFixed(2) +
           'deg) rotateY(' + ry.toFixed(2) + 'deg) scale(' + sc.toFixed(3) + ',-' + sc.toFixed(3) + ')';
-        m.style.opacity = (op * 0.3).toFixed(2);
+        m.style.opacity = (op * 0.5).toFixed(2);
         m.style.pointerEvents = 'none';
       }
       ops[i] = op; absos[i] = Math.abs(o); pasts[i] = past;
