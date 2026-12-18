@@ -518,18 +518,48 @@
       /* projects three and four travel along the floor: they come in from the
          right side of the frame, low and far, cross to the front, and leave to
          the left, rather than climbing the diagonal the first two use. */
-      var flat = i >= 2 ? 1 : 0;
-      var tx = (narrow ? -24 : -120) + ahead * stepX * (flat ? 1.2 : 1) - past * (narrow ? 340 : 640);
-      var ty = -ahead * stepY * (i >= 2 ? 0.45 : 1) + past * (narrow ? 150 : 260);
-      /* the first two projects rise up out of the floor: while one of them is
-         still on its way in it waits below the bottom edge and lifts into
-         place, the way the card stands up at the start of the reference. */
-      if (i < 2 && o >= 0) ty += ahead * vh * (narrow ? 0.95 : 0.85);
-      var tz = -ahead * depth - past * depth * 1.15;
-      var rx = Math.min(52, ahead * 26 + past * 22);
-      var ry = ahead * 9 - past * 10;
-      var sc = 1 - ahead * 0.2 - past * 0.5;
-      var op = o >= 0 ? Math.max(0.3, 1 - ahead * 0.6) : Math.max(0, 0.5 - past * 1.15);
+      var tx, ty, tz, rx, ry, sc, op;
+      if (narrow) {
+        /* the phone camera stands close to the deck: the front card fills the
+           left of the frame and the next three stand behind it, each one
+           smaller and higher, their feet converging on the horizon, so the
+           frame reads as a corridor of cards receding away from her rather
+           than one card floating in an empty field. */
+        var vw = window.innerWidth;
+        var baseX = -vw * 0.06;
+        var baseY = vh * 0.5 + 58;
+        var horizonY = vh * 0.28;
+        if (o >= 0) {
+          sc = 1 - o * 0.17;
+          tx = baseX + o * 60;
+          ty = baseY - o * (baseY - horizonY) * 0.3;
+          tz = -o * 210;
+          rx = 5 + o * 2.5;
+          ry = -7 - o * 2;
+          op = Math.max(0.42, 1 - o * 0.2);
+          /* the first two rise up out of the floor: while one of them is still
+             on its way in it waits below the bottom edge and lifts into place */
+          if (i < 2) ty += o * vh * 0.92;
+        } else {
+          var p = -o;
+          sc = 1 - p * 0.3;
+          tx = baseX - p * 400;
+          ty = baseY + p * 26;
+          tz = -p * 260;
+          rx = 5 + p * 16;
+          ry = -7 + p * 12;
+          op = Math.max(0, 0.62 - p * 0.9);
+        }
+      } else {
+        tx = -120 + ahead * stepX * (i >= 2 ? 1.2 : 1) - past * 640;
+        ty = -ahead * stepY * (i >= 2 ? 0.45 : 1) + past * 260;
+        if (i < 2 && o >= 0) ty += ahead * vh * 0.85;
+        tz = -ahead * depth - past * depth * 1.15;
+        rx = Math.min(52, ahead * 26 + past * 22);
+        ry = ahead * 9 - past * 10;
+        sc = 1 - ahead * 0.2 - past * 0.5;
+        op = o >= 0 ? Math.max(0.3, 1 - ahead * 0.6) : Math.max(0, 0.5 - past * 1.15);
+      }
       c.style.transform = 'translate(-50%,-50%) translate3d(' + tx.toFixed(1) + 'px,' + ty.toFixed(1) +
         'px,' + tz.toFixed(1) + 'px) rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) +
         'deg) scale(' + sc.toFixed(3) + ')';
@@ -544,12 +574,18 @@
       c.style.pointerEvents = op > 0.08 ? 'auto' : 'none';
       c.style.zIndex = String(40 - Math.round(Math.abs(o) * 6));
       if (deckMirrors[i]) {
-        var mh = c.offsetHeight * sc;
+        var shotEl = c.querySelector('.deck__shot');
+        var cardH = c.offsetHeight * sc;
+        var shotH = (shotEl ? shotEl.offsetHeight : c.offsetHeight) * sc;
         var m = deckMirrors[i];
+        var mh = m.offsetHeight * sc;
+        /* the reflection starts at the bottom edge of the screenshot, not at
+           the middle of the card: the caption below it must stay clear */
+        var mY = (ty - cardH * 0.5 + shotH) + mh * 0.5 + 4;
         m.style.transform = 'translate(-50%,-50%) translate3d(' + tx.toFixed(1) + 'px,' +
-          (ty + mh * 0.5 + 6).toFixed(1) + 'px,' + tz.toFixed(1) + 'px) rotateX(' + (-rx).toFixed(2) +
+          mY.toFixed(1) + 'px,' + tz.toFixed(1) + 'px) rotateX(' + (-rx).toFixed(2) +
           'deg) rotateY(' + ry.toFixed(2) + 'deg) scale(' + sc.toFixed(3) + ',-' + sc.toFixed(3) + ')';
-        m.style.opacity = (op * 0.5).toFixed(2);
+        m.style.opacity = (op * 0.34).toFixed(2);
         m.style.pointerEvents = 'none';
       }
       ops[i] = op; absos[i] = Math.abs(o); pasts[i] = past;
