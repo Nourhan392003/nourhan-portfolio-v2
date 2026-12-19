@@ -243,13 +243,24 @@
   /* ── sticky nav ─────────────────────────────────────────── */
   var nav = document.getElementById('nav');
   var hero = document.getElementById('hero');
+  var navLastY = 0;
   function onScroll() {
     if (!nav) return;
-    if (window.scrollY > 24) nav.classList.add('is-stuck');
+    var y = window.scrollY;
+    if (y > 24) nav.classList.add('is-stuck');
     else nav.classList.remove('is-stuck');
     /* the hero is warm: the nav reads dark on it and light after it */
-    if (hero && hero.getBoundingClientRect().bottom > 74) nav.classList.add('is-warm');
+    var inHero = !!(hero && hero.getBoundingClientRect().bottom > 74);
+    if (inHero) nav.classList.add('is-warm');
     else nav.classList.remove('is-warm');
+    /* over the hero the bar has no background of its own, so its blur only
+       smears whatever slides under it, her face included. it steps out of the
+       way while the page moves down and returns on the way up. */
+    var burger = document.getElementById('burger');
+    var menuOpen = !!(burger && burger.getAttribute('aria-expanded') === 'true');
+    if (inHero && !menuOpen && y > 120 && y > navLastY + 4) nav.classList.add('is-hidden');
+    else if (!inHero || menuOpen || y <= 120 || y < navLastY - 4) nav.classList.remove('is-hidden');
+    navLastY = y;
   }
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
