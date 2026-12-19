@@ -254,6 +254,75 @@
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
+  /* ── she introduces herself ────────────────────────────────
+     The two approved frames of the illustrated character, mouth shut and
+     mouth open, are alternated while the recording plays. This is not
+     lip-sync: it is a mouth flap timed to speech, and it returns to the
+     shut frame the moment the sound stops. Nothing plays on its own. */
+  (function () {
+    var audio = document.getElementById('hero-audio');
+    var btn = document.getElementById('hero-play');
+    var label = document.getElementById('hero-play-text');
+    var fig = document.getElementById('hero-figure');
+    var sub = document.getElementById('hero-sub');
+    if (!audio || !btn || !fig || !sub) return;
+
+    /* line timings read off the pauses in the recording */
+    var CUES = [
+      [0.00, 'أهلاً، أنا نورهان، مطورة واجهات أمامية من مصر.'],
+      [3.64, 'بعمل مواقع بالعربي والإنجليزي بـ React و Next.js'],
+      [7.52, 'من أول التصميم لحد آخر تست.'],
+      [10.28, 'بنيت متجر كروت لعبة بـ بوابة دفع،'],
+      [13.26, 'وموقع لمصور بيدير محتواه بنفسه، وموقع كافيه.'],
+      [16.90, 'بحب الحاجة اللي تبان حلوة وتشتغل صح على أي شاشة.'],
+      [20.28, 'لو عندك فكرة، يلا نعملها.']
+    ];
+    var REST = 'Hear Nourhan introduce herself';
+    var STOP = 'Stop the introduction';
+    var flap = null, open = false;
+
+    function shut() {
+      if (flap) { clearTimeout(flap); flap = null; }
+      open = false;
+      fig.classList.remove('is-mouth-open');
+    }
+    function tick() {
+      open = !open;
+      fig.classList.toggle('is-mouth-open', open);
+      flap = setTimeout(tick, (reduced ? 180 : 95) + Math.random() * 75);
+    }
+    function cue(t) {
+      var line = '';
+      for (var i = 0; i < CUES.length; i++) if (t >= CUES[i][0]) line = CUES[i][1];
+      if (line && sub.textContent !== line) sub.textContent = line;
+      sub.classList.toggle('is-live', !!line);
+    }
+    function rest() {
+      btn.setAttribute('aria-pressed', 'false');
+      label.textContent = REST;
+      shut();
+      sub.classList.remove('is-live');
+      sub.textContent = '';
+    }
+
+    btn.addEventListener('click', function () {
+      if (audio.paused) {
+        var p = audio.play();
+        if (p && p.catch) p.catch(function () { rest(); });
+      } else {
+        audio.pause();
+      }
+    });
+    audio.addEventListener('play', function () {
+      btn.setAttribute('aria-pressed', 'true');
+      label.textContent = STOP;
+      if (!flap) tick();
+    });
+    audio.addEventListener('pause', rest);
+    audio.addEventListener('ended', rest);
+    audio.addEventListener('timeupdate', function () { cue(audio.currentTime); });
+  })();
+
   /* ── mobile menu ────────────────────────────────────────── */
   var burger = document.getElementById('burger');
   var menu = document.getElementById('mobile-menu');
