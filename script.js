@@ -242,10 +242,14 @@
 
   /* ── sticky nav ─────────────────────────────────────────── */
   var nav = document.getElementById('nav');
+  var hero = document.getElementById('hero');
   function onScroll() {
     if (!nav) return;
     if (window.scrollY > 24) nav.classList.add('is-stuck');
     else nav.classList.remove('is-stuck');
+    /* the hero is warm: the nav reads dark on it and light after it */
+    if (hero && hero.getBoundingClientRect().bottom > 74) nav.classList.add('is-warm');
+    else nav.classList.remove('is-warm');
   }
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
