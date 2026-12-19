@@ -213,17 +213,33 @@ a { color: inherit; text-decoration: none; }
 
 /* the room: desk, screens, and her behind it */
 .hero__scene { position: relative; z-index: 2; height: min(76svh, 640px); align-self: end; }
+/* the illustrated character: two approved frames, shut and open, stacked.
+   at rest the shut mouth shows; while the recording plays the pair is
+   alternated so she reads as talking. */
 .hero__figure {
-  position: absolute; left: 46%; bottom: 34.6%;
-  height: 64%; width: auto; z-index: 2;
-  filter: drop-shadow(0 24px 34px rgba(70, 26, 8, 0.32));
+  position: absolute; left: 50%; bottom: 12%;
+  height: 84%; z-index: 2;
   animation: figureRise 1.9s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
 }
+.hero__face {
+  position: absolute; bottom: 0; left: 0; height: 100%; width: auto;
+  filter: drop-shadow(0 20px 28px rgba(70, 26, 8, 0.28));
+}
+.hero__face--shut { position: relative; }
+.hero__figure::after {
+  content: ""; position: absolute; left: 50%; bottom: -4px;
+  width: 78%; height: 18px; transform: translateX(-50%);
+  background: radial-gradient(50% 50% at 50% 50%, rgba(70, 26, 8, 0.32), transparent 72%);
+  border-radius: 50%;
+}
+.hero__face--open { opacity: 0; }
+.hero__figure.is-mouth-open .hero__face--shut { opacity: 0; }
+.hero__figure.is-mouth-open .hero__face--open { opacity: 1; }
 @keyframes figureRise {
   from { transform: translateY(7%); opacity: 0; }
   to { transform: translateY(0); opacity: 1; }
 }
-.hero__desk { position: absolute; left: 3%; right: 13%; bottom: 12%; height: 19%; z-index: 3; }
+.hero__desk { position: absolute; left: 0; right: 44%; bottom: 12%; height: 20%; z-index: 3; }
 /* a solid front, not legs: the desk reads as one piece of furniture and her
    cut edge is hidden behind its top */
 .hero__desk::before {
@@ -248,6 +264,50 @@ a { color: inherit; text-decoration: none; }
 .hero__monitor img { display: block; width: 100%; height: auto; border-radius: 3px; opacity: 0.94; }
 .hero__monitor--a { left: 0; width: 26%; transform: rotate(-1.6deg); }
 .hero__monitor--b { left: 28%; width: 21%; transform: rotate(-0.4deg); }
+
+/* the introduction: a labelled play control, the line she is saying, and
+   the whole text reachable without the sound */
+.hero__voice {
+  margin: clamp(16px, 2.2vh, 26px) 0 0;
+  display: flex; flex-wrap: wrap; align-items: flex-start; gap: 12px 18px;
+}
+.hero__play {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 10px 18px 10px 15px; border-radius: 999px;
+  border: 1px solid rgba(42, 18, 7, 0.34);
+  background: rgba(255, 240, 230, 0.16);
+  color: #2a1207; font: inherit; font-size: 12.5px; font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+.hero__play:hover { background: rgba(255, 240, 230, 0.3); border-color: rgba(42, 18, 7, 0.55); }
+.hero__play:focus-visible { outline: 2px solid #2a1207; outline-offset: 3px; }
+.hero__play-icon {
+  width: 0; height: 0;
+  border-left: 9px solid currentColor;
+  border-top: 6px solid transparent;
+  border-bottom: 6px solid transparent;
+}
+.hero__play[aria-pressed="true"] .hero__play-icon {
+  width: 9px; height: 11px; border: 0; background: currentColor;
+}
+.hero__sub {
+  flex: 1 1 240px; margin: 0; min-height: 2.7em;
+  font-size: clamp(15px, 1.4vw, 17px); line-height: 1.4;
+  color: #3a1a0b; text-align: right;
+  opacity: 0; transition: opacity 0.25s ease;
+}
+.hero__sub.is-live { opacity: 1; }
+.hero__script {
+  margin: 12px 0 0; max-width: 46ch;
+  font-size: 12.5px; line-height: 1.6; color: rgba(42, 18, 7, 0.74);
+}
+.hero__script summary {
+  cursor: pointer; font-size: 10px; letter-spacing: 0.18em;
+  text-transform: uppercase; color: rgba(42, 18, 7, 0.62);
+}
+.hero__script p { margin: 10px 0 0; }
+.hero__script [dir="rtl"] { text-align: right; font-size: 13.5px; }
 
 .hero__scroll {
   position: absolute; right: 4%; bottom: 6%; z-index: 6;
@@ -780,8 +840,11 @@ main > section.rise-sec::before {
     min-height: 100svh;
   }
   .hero__copy { padding: 0 20px; max-width: none; }
-  .hero__scene { height: 355px; align-self: end; }
-  .hero__figure { left: 44%; bottom: 30%; height: 70%; }
+  .hero__scene { height: 330px; align-self: end; }
+  .hero__figure { left: 40%; bottom: 10%; height: 88%; }
+  .hero__voice { margin-top: 14px; }
+  .hero__sub { min-height: 2.3em; font-size: 14px; flex-basis: 100%; }
+  .hero__script { margin-top: 8px; }
   .hero__desk { left: 4%; right: 4%; bottom: 10%; height: 20%; }
   .hero__monitor--a { left: 1.5%; width: 30%; }
   .hero__monitor--b { left: 33%; width: 24%; }
