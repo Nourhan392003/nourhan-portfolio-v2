@@ -255,17 +255,16 @@
   onScroll();
 
   /* ── she introduces herself ────────────────────────────────
-     The two approved frames of the illustrated character, mouth shut and
-     mouth open, are alternated while the recording plays. This is not
-     lip-sync: it is a mouth flap timed to speech, and it returns to the
-     shut frame the moment the sound stops. Nothing plays on its own. */
+     Her introduction is a rendered clip of the character speaking, with the
+     recording inside it. Nothing plays on its own: the labelled button is the
+     only trigger, and stopping or reaching the end returns the clip to its
+     first frame. */
   (function () {
-    var audio = document.getElementById('hero-audio');
+    var video = document.getElementById('hero-video');
     var btn = document.getElementById('hero-play');
     var label = document.getElementById('hero-play-text');
-    var fig = document.getElementById('hero-figure');
     var sub = document.getElementById('hero-sub');
-    if (!audio || !btn || !fig || !sub) return;
+    if (!video || !btn || !sub) return;
 
     /* line timings read off the pauses in the recording */
     var CUES = [
@@ -279,18 +278,8 @@
     ];
     var REST = 'Hear Nourhan introduce herself';
     var STOP = 'Stop the introduction';
-    var flap = null, open = false, live = false;
+    var live = false;
 
-    function shut() {
-      if (flap) { clearTimeout(flap); flap = null; }
-      open = false;
-      fig.classList.remove('is-mouth-open');
-    }
-    function tick() {
-      open = !open;
-      fig.classList.toggle('is-mouth-open', open);
-      flap = setTimeout(tick, (reduced ? 180 : 95) + Math.random() * 75);
-    }
     function cue(t) {
       if (!live) return;
       var line = '';
@@ -302,28 +291,27 @@
       live = false;
       btn.setAttribute('aria-pressed', 'false');
       label.textContent = REST;
-      shut();
       sub.classList.remove('is-live');
       sub.textContent = '';
+      if (video.currentTime > 0.05) video.currentTime = 0;
     }
 
     btn.addEventListener('click', function () {
-      if (audio.paused) {
-        var p = audio.play();
+      if (video.paused) {
+        var p = video.play();
         if (p && p.catch) p.catch(function () { rest(); });
       } else {
-        audio.pause();
+        video.pause();
       }
     });
-    audio.addEventListener('play', function () {
+    video.addEventListener('play', function () {
       live = true;
       btn.setAttribute('aria-pressed', 'true');
       label.textContent = STOP;
-      if (!flap) tick();
     });
-    audio.addEventListener('pause', rest);
-    audio.addEventListener('ended', rest);
-    audio.addEventListener('timeupdate', function () { cue(audio.currentTime); });
+    video.addEventListener('pause', rest);
+    video.addEventListener('ended', rest);
+    video.addEventListener('timeupdate', function () { cue(video.currentTime); });
   })();
 
   /* ── mobile menu ────────────────────────────────────────── */
