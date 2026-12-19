@@ -279,7 +279,7 @@
     ];
     var REST = 'Hear Nourhan introduce herself';
     var STOP = 'Stop the introduction';
-    var flap = null, open = false;
+    var flap = null, open = false, live = false;
 
     function shut() {
       if (flap) { clearTimeout(flap); flap = null; }
@@ -292,12 +292,14 @@
       flap = setTimeout(tick, (reduced ? 180 : 95) + Math.random() * 75);
     }
     function cue(t) {
+      if (!live) return;
       var line = '';
       for (var i = 0; i < CUES.length; i++) if (t >= CUES[i][0]) line = CUES[i][1];
       if (line && sub.textContent !== line) sub.textContent = line;
       sub.classList.toggle('is-live', !!line);
     }
     function rest() {
+      live = false;
       btn.setAttribute('aria-pressed', 'false');
       label.textContent = REST;
       shut();
@@ -314,6 +316,7 @@
       }
     });
     audio.addEventListener('play', function () {
+      live = true;
       btn.setAttribute('aria-pressed', 'true');
       label.textContent = STOP;
       if (!flap) tick();
