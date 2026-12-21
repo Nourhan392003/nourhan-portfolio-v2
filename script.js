@@ -266,10 +266,12 @@
   onScroll();
 
   /* ── she introduces herself ────────────────────────────────
-     Her introduction is a rendered clip of the character speaking, with the
-     recording inside it. Nothing plays on its own: the labelled button is the
-     only trigger, and stopping or reaching the end returns the clip to its
-     first frame. */
+     The clip starts on its own when the page opens, muted (every browser
+     blocks sound until the reader touches the page). The button is then the
+     unmute: one tap brings the sound in, a second one mutes it again, and the
+     line she is saying is written under the frame the whole time. Nothing
+     starts on its own for a reader who asked for less motion, and the clip is
+     never restarted by scrolling. */
   (function () {
     var video = document.getElementById('hero-video');
     var btn = document.getElementById('hero-play');
@@ -277,47 +279,62 @@
     var sub = document.getElementById('hero-sub');
     if (!video || !btn || !sub) return;
 
-    /* line timings read off the pauses in the recording */
-    var CUES = [
-      [0.00, 'أهلاً بيك في البورتفوليو بتاعي.'],
-      [2.40, 'أنا نورهان، وخليني أعرّفك على شغلي ومشاريعي في تطوير الويب.']
-    ];
-    var REST = 'Hear Nourhan introduce herself';
-    var STOP = 'Stop the introduction';
-    var live = false;
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    function cue(t) {
-      if (!live) return;
-      var line = '';
-      for (var i = 0; i < CUES.length; i++) if (t >= CUES[i][0]) line = CUES[i][1];
-      if (line && sub.textContent !== line) sub.textContent = line;
-      sub.classList.toggle('is-live', !!line);
-    }
-    function rest() {
-      live = false;
-      btn.setAttribute('aria-pressed', 'false');
-      label.textContent = REST;
-      sub.classList.remove('is-live');
-      sub.textContent = '';
-      if (video.currentTime > 0.05) video.currentTime = 0;
+    /* the whole line stays written under the frame, not swapped per cue:
+       a caption that rewrites itself mid-sentence repaints under her face and
+       reads as a glitch on a phone. it is the same sentence she says. */
+    var L_PLAY = 'Play with sound';
+    var L_SOUND = 'Turn the sound on';
+    var L_MUTE = 'Mute the sound';
+    var started = false;
+
+    function paint() {
+      var playing = !video.paused && !video.ended;
+      var silent = video.muted || video.volume === 0;
+      btn.setAttribute('aria-pressed', String(playing));
+      if (!playing) label.textContent = L_PLAY;
+      else label.textContent = silent ? L_SOUND : L_MUTE;
+      btn.classList.toggle('is-sound', playing && silent);
+      btn.setAttribute('aria-label', playing && silent ? 'Turn the sound on' : label.textContent);
     }
 
     btn.addEventListener('click', function () {
       if (video.paused) {
+        /* the click is the gesture that allows sound, so start with it on */
+        video.muted = false;
         var p = video.play();
-        if (p && p.catch) p.catch(function () { rest(); });
+        if (p && p.catch) p.catch(function () {
+          video.muted = true;
+          var q = video.play();
+          if (q && q.catch) q.catch(function () { paint(); });
+        });
+      } else if (video.muted) {
+        video.muted = false;
       } else {
-        video.pause();
+        video.muted = true;
       }
+      paint();
     });
-    video.addEventListener('play', function () {
-      live = true;
-      btn.setAttribute('aria-pressed', 'true');
-      label.textContent = STOP;
-    });
-    video.addEventListener('pause', rest);
-    video.addEventListener('ended', rest);
-    video.addEventListener('timeupdate', function () { cue(video.currentTime); });
+
+    video.addEventListener('play', paint);
+    video.addEventListener('pause', paint);
+    video.addEventListener('ended', paint);
+    video.addEventListener('volumechange', paint);
+
+    /* one muted start per page load, and only for a reader who did not ask
+       for less motion. if the browser refuses, the poster and the button stay */
+    function autoStart() {
+      if (reduce || started) return;
+      started = true;
+      video.muted = true;
+      var p = video.play();
+      if (p && p.catch) p.catch(function () { paint(); });
+    }
+    if (document.readyState === 'complete') autoStart();
+    else window.addEventListener('load', autoStart, { once: true });
+
+    paint();
   })();
 
   /* ── mobile menu ────────────────────────────────────────── */
