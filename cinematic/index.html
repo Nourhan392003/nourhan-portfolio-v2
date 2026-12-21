@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="style.css?v=1" />
+<link rel="stylesheet" href="style.css?v=2" />
 <script>
 /* the curtain runs once per session, and never for a reader who asked for
    less motion. If anything after this fails to load, the timer below still
@@ -191,103 +191,126 @@
     </div>
   </section>
 
-  <!-- ── the deck: the projects lying in one plane on a dark floor ── -->
-  <section class="deck" id="deck" aria-label="Selected work, card deck">
-    <div class="deck__floor" aria-hidden="true"></div>
-    <p class="deck__label">Selected work</p>
-    <div class="deck__stage">
-      <a class="deck__card" href="https://tcg-web-nuhh-nourhan392003s-projects.vercel.app/en/" target="_blank" rel="noopener">
-        <span class="deck__shot"><img src="../assets/work-khazana.jpg" alt="Khazana TCG storefront" loading="lazy" /></span>
-        <span class="deck__meta"><strong>Khazana TCG</strong><em>Bilingual trading-card store with a Paymob checkout.</em></span>
-      </a>
-      <a class="deck__card" href="https://mohamedramdanph.pages.dev" target="_blank" rel="noopener">
-        <span class="deck__shot"><img src="../assets/work-photographer.jpg" alt="Mohamed Ramadan photography site" loading="lazy" /></span>
-        <span class="deck__meta"><strong>Mohamed Ramadan</strong><em>Arabic photographer portfolio and gallery, right-to-left.</em></span>
-      </a>
-      <a class="deck__card" href="https://nourhan392003.github.io/abdo-basha-website/" target="_blank" rel="noopener">
-        <span class="deck__shot"><img src="../assets/work-cafe.jpg" alt="Bon Abdo Basha cafe site" loading="lazy" /></span>
-        <span class="deck__meta"><strong>Bon Abdo Basha</strong><em>Cafe site with a menu, hours and a WhatsApp order path.</em></span>
-      </a>
-      <a class="deck__card" href="https://nourhan-portfolio-two.vercel.app/" target="_blank" rel="noopener">
-        <span class="deck__shot"><img src="../assets/work-portfolio.jpg" alt="Earlier portfolio site" loading="lazy" /></span>
-        <span class="deck__meta"><strong>The portfolio before this one</strong><em>Hand-written HTML, CSS and JavaScript, with an AI chat backend.</em></span>
-      </a>
-    </div>
-  </section>
-
-  <!-- ── work ────────────────────────────────────────────── -->
-  <section class="work" id="work">
+  <!-- ── selected work: one large block per project ─────────────
+       the brief asks for the problem, what was built and where it
+       stands, with the real link. no invented numbers anywhere. -->
+  <section class="projects" id="work">
     <div class="wrap">
-      <header class="work__head">
+      <header class="projects__head">
         <p class="eyebrow eyebrow--dark" data-reveal>Selected work</p>
-        <h2 class="h2 h2--dark" data-reveal>Things I've shipped</h2>
-        <p class="work__lede" data-reveal>Every card opens the live site. No mockups.</p>
+        <h2 class="h2 h2--dark" data-reveal>Four sites, all live</h2>
+        <p class="projects__lede" data-reveal>Every block below opens the real thing. What the problem was, what I built, and where it stands now.</p>
       </header>
 
-      <div class="gallery" id="gallery">
-        <div class="gallery__sticky">
-          <div class="work__grid" id="work-row">
-        <article class="card" data-reveal>
-          <a class="card__shot" href="https://tcg-web-nuhh-nourhan392003s-projects.vercel.app/en/" target="_blank" rel="noopener">
-            <img src="../assets/work-khazana.jpg" alt="Khazana TCG storefront" loading="lazy" />
-          </a>
-          <div class="card__body">
-            <h3>Khazana TCG</h3>
-            <p>Trading-card store, bilingual, with a Paymob checkout and a Convex backend.</p>
-            <ul class="chips">
-              <li>Next.js</li><li>TypeScript</li><li>Convex</li><li>Paymob</li>
-            </ul>
-            <a class="card__link" href="https://tcg-web-nuhh-nourhan392003s-projects.vercel.app/en/" target="_blank" rel="noopener">Open live site <span aria-hidden="true">↗</span></a>
-          </div>
-        </article>
-
-        <article class="card" data-reveal>
-          <a class="card__shot" href="https://mohamedramdanph.pages.dev" target="_blank" rel="noopener">
-            <img src="../assets/work-photographer.jpg" alt="Mohamed Ramadan photography site" loading="lazy" />
-          </a>
-          <div class="card__body">
-            <h3>Mohamed Ramadan</h3>
-            <p>Arabic photographer portfolio and gallery, right-to-left, with an admin panel.</p>
-            <ul class="chips">
-              <li>HTML/CSS</li><li>JavaScript</li><li>RTL</li><li>Cloudflare</li>
-            </ul>
-            <a class="card__link" href="https://mohamedramdanph.pages.dev" target="_blank" rel="noopener">Open live site <span aria-hidden="true">↗</span></a>
-          </div>
-        </article>
-
-        <article class="card" data-reveal>
-          <a class="card__shot" href="https://nourhan392003.github.io/abdo-basha-website/" target="_blank" rel="noopener">
-            <img src="../assets/work-cafe.jpg" alt="Bon Abdo Basha cafe site" loading="lazy" />
-          </a>
-          <div class="card__body">
-            <h3>Bon Abdo Basha</h3>
-            <p>Cafe site with a menu, opening hours and a WhatsApp order path.</p>
-            <ul class="chips">
-              <li>HTML/CSS</li><li>JavaScript</li><li>Responsive</li>
-            </ul>
-            <a class="card__link" href="https://nourhan392003.github.io/abdo-basha-website/" target="_blank" rel="noopener">Open live site <span aria-hidden="true">↗</span></a>
-          </div>
-        </article>
-
-        <article class="card" data-reveal>
-          <a class="card__shot" href="https://nourhan-portfolio-two.vercel.app/" target="_blank" rel="noopener">
-            <img src="../assets/work-portfolio.jpg" alt="Earlier portfolio site" loading="lazy" />
-          </a>
-          <div class="card__body">
-            <h3>The portfolio before this one</h3>
-            <p>Hand-written HTML, CSS and JavaScript, with an AI chat backend on Vercel.</p>
-            <ul class="chips">
-              <li>Vanilla JS</li><li>Vercel</li><li>Gemini API</li>
-            </ul>
-            <a class="card__link" href="https://nourhan-portfolio-two.vercel.app/" target="_blank" rel="noopener">Open live site <span aria-hidden="true">↗</span></a>
-          </div>
-        </article>
-          </div>
+      <article class="proj" data-reveal>
+        <a class="proj__shot" href="https://tcg-web-nuhh-nourhan392003s-projects.vercel.app/en/" target="_blank" rel="noopener">
+          <img src="../assets/work-khazana.jpg" alt="Khazana TCG storefront" loading="lazy" width="1280" height="800" />
+        </a>
+        <div class="proj__body">
+          <p class="proj__no">01</p>
+          <h3 class="proj__title">Khazana TCG</h3>
+          <p class="proj__sub">Trading-card store, Arabic and English</p>
+          <dl class="proj__facts">
+            <div>
+              <dt>The problem</dt>
+              <dd>A card store that has to sell in Arabic and English, take local card payments, and keep stock honest when two people go for the last card at once.</dd>
+            </div>
+            <div>
+              <dt>What I built</dt>
+              <dd>A Next.js storefront with sign-in, a Convex database and a Paymob checkout. Stock only moves when Paymob confirms the payment by webhook, so an abandoned checkout never eats a card. Every page exists in both languages.</dd>
+            </div>
+            <div>
+              <dt>Where it stands</dt>
+              <dd>Live. A paid order sends the customer a confirmation and then a tax invoice.</dd>
+            </div>
+          </dl>
+          <ul class="proj__chips"><li>Next.js</li><li>TypeScript</li><li>Convex</li><li>Clerk</li><li>Paymob</li></ul>
+          <a class="proj__link" href="https://tcg-web-nuhh-nourhan392003s-projects.vercel.app/en/" target="_blank" rel="noopener">Open the live site <span aria-hidden="true">↗</span></a>
         </div>
-      </div>
+      </article>
+
+      <article class="proj" data-reveal>
+        <a class="proj__shot" href="https://mohamedramdanph.pages.dev" target="_blank" rel="noopener">
+          <img src="../assets/work-photographer.jpg" alt="Mohamed Ramadan photography site" loading="lazy" width="1280" height="800" />
+        </a>
+        <div class="proj__body">
+          <p class="proj__no">02</p>
+          <h3 class="proj__title">Mohamed Ramadan</h3>
+          <p class="proj__sub">Photographer portfolio, Arabic right-to-left</p>
+          <dl class="proj__facts">
+            <div>
+              <dt>The problem</dt>
+              <dd>A photographer with a large photo archive and thirty reels needed a site that reads right-to-left, keeps every reel at its own 9:16 shape instead of cropping it, and lets him change photos and prices himself.</dd>
+            </div>
+            <div>
+              <dt>What I built</dt>
+              <dd>A right-to-left portfolio with a reel strip that swipes horizontally, packages laid out as cinema tickets, a booking form, and an admin panel with version history and one-click restore. Images are compressed on upload.</dd>
+            </div>
+            <div>
+              <dt>Where it stands</dt>
+              <dd>Live on Cloudflare Pages with Supabase behind it, and he edits it himself. I also profiled it on a mid-range phone and cut the scroll work by about three quarters.</dd>
+            </div>
+          </dl>
+          <ul class="proj__chips"><li>HTML/CSS</li><li>JavaScript</li><li>RTL</li><li>Supabase</li><li>Cloudflare</li></ul>
+          <a class="proj__link" href="https://mohamedramdanph.pages.dev" target="_blank" rel="noopener">Open the live site <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+
+      <article class="proj" data-reveal>
+        <a class="proj__shot" href="https://nourhan392003.github.io/abdo-basha-website/" target="_blank" rel="noopener">
+          <img src="../assets/work-cafe.jpg" alt="Bon Abdo Basha cafe site" loading="lazy" width="1280" height="800" />
+        </a>
+        <div class="proj__body">
+          <p class="proj__no">03</p>
+          <h3 class="proj__title">Bon Abdo Basha</h3>
+          <p class="proj__sub">Cafe menu and ordering, Arabic first</p>
+          <dl class="proj__facts">
+            <div>
+              <dt>The problem</dt>
+              <dd>A cafe whose menu keeps changing and whose orders arrive on WhatsApp. A printed menu, or a PDF, is no use to someone standing in the shop on their phone.</dd>
+            </div>
+            <div>
+              <dt>What I built</dt>
+              <dd>An Arabic-first site with a scroll-driven hero, a searchable menu of 137 items in 11 categories, and a cart that sends the finished order straight to the shop's WhatsApp.</dd>
+            </div>
+            <div>
+              <dt>Where it stands</dt>
+              <dd>Live on GitHub Pages. No build step and no backend, so it costs nothing to keep up.</dd>
+            </div>
+          </dl>
+          <ul class="proj__chips"><li>HTML/CSS</li><li>Vanilla JS</li><li>GSAP</li><li>Responsive</li></ul>
+          <a class="proj__link" href="https://nourhan392003.github.io/abdo-basha-website/" target="_blank" rel="noopener">Open the live site <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+
+      <article class="proj" data-reveal>
+        <a class="proj__shot" href="https://nourhan-portfolio-two.vercel.app/" target="_blank" rel="noopener">
+          <img src="../assets/work-portfolio.jpg" alt="The earlier portfolio site" loading="lazy" width="1280" height="800" />
+        </a>
+        <div class="proj__body">
+          <p class="proj__no">04</p>
+          <h3 class="proj__title">The portfolio before this one</h3>
+          <p class="proj__sub">Where the work lived until now</p>
+          <dl class="proj__facts">
+            <div>
+              <dt>The problem</dt>
+              <dd>I needed one place that shows the work, and a way to answer the questions people ask about it without me in the room.</dd>
+            </div>
+            <div>
+              <dt>What I built</dt>
+              <dd>Hand-written HTML, CSS and JavaScript, with an AI chat backend on Vercel that answers from my CV and my projects.</dd>
+            </div>
+            <div>
+              <dt>Where it stands</dt>
+              <dd>Still live. This site replaces it.</dd>
+            </div>
+          </dl>
+          <ul class="proj__chips"><li>Vanilla JS</li><li>Vercel</li><li>Gemini API</li></ul>
+          <a class="proj__link" href="https://nourhan-portfolio-two.vercel.app/" target="_blank" rel="noopener">Open the old site <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>
     </div>
   </section>
-
   <!-- ── stack ────────────────────────────────────────────── -->
   <section class="about" id="about">
     <div class="wrap about__grid">
