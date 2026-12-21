@@ -221,7 +221,7 @@ a { color: inherit; text-decoration: none; }
    alternated so she reads as talking. */
 .hero__figure {
   position: absolute; left: 50%; bottom: 12%;
-  height: 84%; z-index: 2;
+  height: 84%; aspect-ratio: 0.6; z-index: 2;
   animation: figureRise 1.9s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
 }
 .hero__face {
@@ -237,11 +237,28 @@ a { color: inherit; text-decoration: none; }
 }
 /* the introduction clip fills the same box the two frames used, so the baked
    ground, floor line and desk edge in the video line up with the live ones */
-.hero__talk { display: block; height: 100%; width: auto; pointer-events: none; }
-/* the clip carries a baked background rendered at phone size, so it only
-   composites cleanly in the phone layout. above that breakpoint the approved
-   still shows and the clip keeps running, hidden, as the soundtrack. */
-.hero__still { display: none; }
+/* the introduction clip lives in her arch: the same portrait shape the
+   about panel uses, so the studio behind her reads as a framed portrait
+   rather than a rectangle dropped onto the warm ground */
+.hero__talk {
+  display: block; width: 100%; height: 100%; object-fit: cover;
+  border-radius: 50% 50% 8px 8px / 30% 30% 8px 8px;
+  pointer-events: none;
+}
+.hero__figure {
+  border-radius: 50% 50% 10px 10px / 30% 30% 10px 10px;
+  overflow: hidden;
+  box-shadow: 0 26px 54px rgba(70, 26, 8, 0.38);
+  outline: 2px solid rgba(255, 240, 230, 0.45);
+  outline-offset: -2px;
+  -webkit-mask-image: linear-gradient(to bottom, #000 90%, rgba(0, 0, 0, 0) 100%);
+  mask-image: linear-gradient(to bottom, #000 90%, rgba(0, 0, 0, 0) 100%);
+}
+/* the warm light of the room falls across the top of the portrait */
+.hero__figure::before {
+  content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none;
+  background: linear-gradient(158deg, rgba(255, 200, 155, 0.22), rgba(255, 200, 155, 0) 52%);
+}
 .hero__face--open { opacity: 0; }
 .hero__figure.is-mouth-open .hero__face--shut { opacity: 0; }
 .hero__figure.is-mouth-open .hero__face--open { opacity: 1; }
@@ -274,6 +291,13 @@ a { color: inherit; text-decoration: none; }
 .hero__monitor img { display: block; width: 100%; height: auto; border-radius: 3px; opacity: 0.94; }
 .hero__monitor--a { left: 0; width: 26%; transform: rotate(-1.6deg); }
 .hero__monitor--b { left: 28%; width: 21%; transform: rotate(-0.4deg); }
+/* desktop: the clip already carries its own desk, screens and cup inside the
+   arch, so the extra desk and its two monitors are dropped here. Standing on
+   its own in the open ground they read as a brown block floating in the air;
+   the portrait is the whole scene on this layout. Phone keeps them. */
+@media (min-width: 901px) {
+  .hero__desk { display: none; }
+}
 
 /* the introduction: a labelled play control, the line she is saying, and
    the whole text reachable without the sound */
@@ -839,10 +863,7 @@ main > section.rise-sec::before {
 [data-reveal].is-in { opacity: 1; transform: none; }
 
 /* ── responsive ───────────────────────────────────────────── */
-@media (min-width: 901px) {
-  .hero__talk { opacity: 0; }
-  .hero__still { display: block; position: absolute; bottom: 0; left: 0; height: 100%; width: auto; }
-}
+
 @media (max-width: 900px) {
   /* phone: same stack as the reference, one screen tall. Her head sits below the
      nav, her figure is cut around the chest, the copy runs under it and the strip
@@ -855,7 +876,7 @@ main > section.rise-sec::before {
   }
   .hero__copy { padding: 0 20px; max-width: none; }
   .hero__scene { height: 330px; align-self: end; }
-  .hero__figure { left: 40%; bottom: 10%; height: 88%; }
+  .hero__figure { left: 40%; bottom: 10%; height: 84%; }
   .hero__voice { margin-top: 14px; }
   .hero__sub { min-height: 2.3em; font-size: 14px; flex-basis: 100%; }
   .hero__script { margin-top: 8px; }
