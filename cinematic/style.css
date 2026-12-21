@@ -1218,3 +1218,38 @@ body.is-cine .hero__figure { animation: heroEnter 1.15s cubic-bezier(0.16, 0.84,
 /* the play control disappears when the clip cannot load; [hidden] alone loses
    to the button's own display rule */
 .hero__play[hidden] { display: none; }
+
+/* ── selected work ───────────────────────────────────────────
+   one large block per project: the problem, what was built and
+   where it stands, with the live link. Replaces the card deck and
+   the small cards this section used to have. */
+.projects { background: var(--paper); color: var(--paper-ink); padding: 100px 0 110px; border-radius: 34px 34px 0 0; }
+.projects__head { max-width: 62ch; margin-bottom: 54px; }
+.projects__lede { margin: 0; color: #4a4d5e; max-width: 52ch; font-size: 15px; }
+.proj { display: grid; grid-template-columns: 1.12fr 0.88fr; gap: 52px; align-items: center; padding: 46px 0; border-top: 1px solid rgba(20, 22, 31, 0.12); }
+.projects__head + .proj { border-top: 0; padding-top: 0; }
+.proj__shot { display: block; border-radius: 16px; overflow: hidden; background: #0b0e18; box-shadow: 0 30px 60px rgba(20, 22, 31, 0.18); }
+.proj__shot img { display: block; width: 100%; height: auto; transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.proj__shot:hover img, .proj__shot:focus-visible img { transform: scale(1.035); }
+.proj__no { margin: 0 0 10px; font-size: 10.5px; letter-spacing: 0.26em; text-transform: uppercase; color: #8a8d9e; }
+.proj__title { margin: 0 0 6px; font-family: var(--serif); font-weight: 400; font-size: clamp(1.6rem, 3vw, 2.35rem); line-height: 1.04; letter-spacing: -0.02em; }
+.proj__sub { margin: 0 0 22px; font-size: 13.5px; color: #6a6d7e; }
+.proj__facts { margin: 0 0 22px; display: grid; gap: 16px; }
+.proj__facts div { display: grid; grid-template-columns: 96px 1fr; gap: 18px; align-items: start; }
+.proj__facts dt { font-size: 9.5px; letter-spacing: 0.2em; text-transform: uppercase; color: #8a8d9e; padding-top: 4px; }
+.proj__facts dd { margin: 0; font-size: 14px; line-height: 1.62; color: #2a2d3a; }
+.proj__chips { list-style: none; margin: 0 0 20px; padding: 0; display: flex; flex-wrap: wrap; gap: 7px; }
+.proj__chips li { font-size: 10.5px; letter-spacing: 0.04em; padding: 5px 10px; border-radius: 999px; border: 1px solid rgba(20, 22, 31, 0.16); color: #4a4d5e; }
+.proj__link { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 500; color: var(--paper-ink); border-bottom: 1px solid rgba(20, 22, 31, 0.35); padding-bottom: 3px; }
+.proj__link:hover { border-bottom-color: rgba(20, 22, 31, 0.85); }
+
+@media (min-width: 901px) {
+  .proj:nth-of-type(even) .proj__shot { order: 2; }
+}
+@media (max-width: 900px) {
+  .projects { padding: 76px 0 84px; border-radius: 26px 26px 0 0; }
+  .proj { grid-template-columns: 1fr; gap: 22px; padding: 34px 0; }
+  .proj__facts div { grid-template-columns: 1fr; gap: 4px; }
+  .proj__facts dt { padding-top: 0; }
+  .proj__title { font-size: clamp(1.5rem, 7vw, 2rem); }
+}
