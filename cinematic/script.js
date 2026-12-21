@@ -828,3 +828,21 @@
     }
   });
 })();
+
+/* ── chapter hairline ─────────────────────────────────────────
+   each section draws its top rule as it arrives. it is the transition
+   between sections: the rule leads, the words follow on their own reveal. */
+(function () {
+  var chs = [].slice.call(document.querySelectorAll('main > section'));
+  if (!chs.length) return;
+  if (!('IntersectionObserver' in window)) {
+    chs.forEach(function (c) { c.classList.add('is-in'); });
+    return;
+  }
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+    });
+  }, { rootMargin: '0px 0px -16% 0px' });
+  chs.forEach(function (c) { io.observe(c); });
+})();

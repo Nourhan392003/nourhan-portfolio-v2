@@ -1263,3 +1263,99 @@ main > section { scroll-margin-top: 96px; }
    live there too or a #work jump still parks the heading under the bar */
 html { scroll-padding-top: 96px; }
 @media (max-width: 759px) { html { scroll-padding-top: 88px; } }
+
+/* ══ chapters: about, skills, experience, contact ═════════════
+   one rhythm for the four sections after the work card: a wide column, a
+   serif heading at the same scale, and a hairline that draws itself across
+   the top when the chapter arrives. the skills card is paper, like the work
+   card, so the page alternates dark and light instead of running dark. */
+.chapter {
+  position: relative;
+  /* opaque: the sections overlap by the 34px the card-entry gives them, so a
+     transparent chapter let the cream card above show through its own top
+     corners as a pale band instead of a corner */
+  background: var(--ink);
+  padding: clamp(72px, 9vw, 108px) 0 clamp(76px, 10vw, 118px);
+}
+.chapter::before {
+  content: "";
+  position: absolute; top: 0; left: 50%;
+  width: min(calc(var(--wrap) - 56px), calc(100% - 56px)); height: 1px;
+  transform: translateX(-50%) scaleX(0);
+  transform-origin: 50% 50%;
+  background: linear-gradient(90deg, transparent, rgba(233, 234, 243, 0.3), transparent);
+  transition: transform 1.2s cubic-bezier(0.2, 0.7, 0.2, 1);
+  pointer-events: none;
+}
+.chapter.is-in::before { transform: translateX(-50%) scaleX(1); }
+
+.chapter__head { max-width: 60ch; margin-bottom: clamp(30px, 4vw, 52px); }
+.chapter__title {
+  margin: 10px 0 0;
+  font-family: var(--serif); font-weight: 400;
+  font-size: clamp(2rem, 4.6vw, 3.4rem);
+  line-height: 1.04; letter-spacing: -0.025em;
+  font-variation-settings: "SOFT" 50, "WONK" 1;
+}
+
+.chapter--paper {
+  background: var(--paper);
+  color: var(--paper-ink);
+  border-radius: 34px 34px 0 0;
+  box-shadow: 0 -26px 64px rgba(0, 0, 0, 0.42);
+}
+.chapter--paper::before { background: linear-gradient(90deg, transparent, rgba(20, 22, 31, 0.2), transparent); }
+.chapter--paper .eyebrow { color: #5a5f78; }
+
+/* about */
+.about__grid { display: grid; grid-template-columns: 1.22fr 0.78fr; gap: clamp(30px, 5vw, 64px); align-items: start; }
+.about__copy p { margin: 0 0 18px; max-width: 58ch; color: #c2c6da; font-size: 15.5px; }
+.about__facts { margin: 30px 0 0; padding: 0; display: grid; }
+.about__facts div { display: grid; grid-template-columns: 150px 1fr; gap: 18px; padding: 12px 0; border-top: 1px solid var(--line); }
+.about__facts div:last-child { border-bottom: 1px solid var(--line); }
+.about__facts dt { font-size: 9.5px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); padding-top: 4px; }
+.about__facts dd { margin: 0; font-size: 14px; }
+.about__figure { margin: 0; display: flex; flex-direction: column; align-items: center; }
+.about__figure figcaption { margin-top: 16px; font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); text-align: center; }
+/* the arch is the hero's shape, repeated: the portrait is framed, not cropped */
+.arch {
+  position: relative;
+  height: min(52svh, 430px);
+  aspect-ratio: 0.62;
+  overflow: clip;
+  border-radius: 50% 50% 10px 10px / 34% 34% 10px 10px;
+  background:
+    radial-gradient(80% 52% at 50% 6%, rgba(200, 208, 255, 0.26), transparent 62%),
+    linear-gradient(180deg, #1b2140 0%, #10142a 56%, #080b16 100%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 86%, rgba(0, 0, 0, 0) 100%);
+  mask-image: linear-gradient(to bottom, #000 86%, rgba(0, 0, 0, 0) 100%);
+}
+.arch img { position: absolute; left: 50%; bottom: 0; height: 100%; width: auto; max-width: none; transform: translateX(-50%); }
+
+/* skills */
+.skills { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 34px 54px; }
+.skills__group { border-top: 1px solid rgba(20, 22, 31, 0.14); padding-top: 16px; }
+.skills__label { margin: 0 0 12px; font-size: 9.5px; letter-spacing: 0.22em; text-transform: uppercase; color: #7b7f90; }
+.skills__group ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.skills__group li { font-size: 13px; padding: 7px 14px; border-radius: 999px; border: 1px solid rgba(20, 22, 31, 0.16); color: #2a2d3a; }
+
+/* experience */
+.exp { list-style: none; margin: 0; padding: 0; }
+.exp li { display: grid; grid-template-columns: 190px 1fr; gap: 30px; padding: 24px 0; border-top: 1px solid var(--line); }
+.exp li:last-child { border-bottom: 1px solid var(--line); }
+.exp__when { font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent-3); padding-top: 5px; }
+.exp__body h3 { margin: 0 0 6px; font-family: var(--serif); font-weight: 500; font-size: clamp(1.1rem, 1.8vw, 1.4rem); }
+.exp__body p { margin: 0; max-width: 62ch; color: var(--muted); font-size: 14.5px; }
+
+/* contact keeps its own glow, and its own padding down to the footer */
+.chapter.contact { padding: clamp(80px, 9vw, 110px) 0 0; }
+.chapter.contact::before { display: none; }
+
+@media (max-width: 900px) {
+  .about__grid { grid-template-columns: 1fr; gap: 34px; }
+  .about__figure { order: -1; }
+  .arch { height: min(44svh, 330px); }
+  .about__facts div { grid-template-columns: 118px 1fr; }
+  .skills { grid-template-columns: 1fr; gap: 26px; }
+  .exp li { grid-template-columns: 1fr; gap: 8px; padding: 20px 0; }
+}

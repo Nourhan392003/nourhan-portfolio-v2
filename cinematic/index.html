@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="style.css?v=4" />
+<link rel="stylesheet" href="style.css?v=6" />
 <script>
 /* the curtain runs once per session, and never for a reader who asked for
    less motion. If anything after this fails to load, the timer below still
@@ -50,8 +50,8 @@
     <nav class="nav__links" aria-label="Sections">
       <a href="#about">About</a>
       <a href="#work">Work</a>
-      <a href="#stack">Stack</a>
-      <a href="#journey">Journey</a>
+      <a href="#stack">Skills</a>
+      <a href="#journey">Experience</a>
       <a href="#contact">Contact</a>
     </nav>
     <a class="btn btn--ghost nav__cv" href="../assets/cv.pdf" download="Nourhan-Ashraf-CV.pdf">CV</a>
@@ -62,8 +62,8 @@
   <div class="mobile-menu" id="mobile-menu" hidden>
     <a href="#about">About</a>
     <a href="#work">Work</a>
-    <a href="#stack">Stack</a>
-    <a href="#journey">Journey</a>
+    <a href="#stack">Skills</a>
+    <a href="#journey">Experience</a>
     <a href="#contact">Contact</a>
     <a href="../assets/cv.pdf" download="Nourhan-Ashraf-CV.pdf">Download CV</a>
   </div>
@@ -312,87 +312,119 @@
     </div>
   </section>
   <!-- ── stack ────────────────────────────────────────────── -->
-  <section class="about" id="about">
-    <div class="wrap about__grid">
-      <div class="about__copy">
-        <p class="eyebrow" data-reveal>About</p>
-        <h2 class="h2" data-reveal>Front-end, with the backend kept in view.</h2>
-        <p data-reveal>
-          I am a front-end developer in Egypt, working freelance since May 2025. Most of what I
-          build is Next.js and React: storefronts, client sites, and admin panels that someone
-          else has to use every day.
-        </p>
-        <p data-reveal>
-          My first client project is an Arabic photographer site, right-to-left from the first
-          line of CSS. The biggest is a trading-card store with bilingual pages, a Paymob
-          checkout and a Convex backend. I am early in my career and I say so; what I have is
-          work you can open in a browser.
-        </p>
-      </div>
-      <div class="about__accent" data-reveal aria-hidden="true">
-        <img src="../assets/cutout.webp" alt="" width="480" height="560" />
-      </div>
-    </div>
-  </section>
-
-  <!-- ── work (light) ─────────────────────────────────────── -->
-  <section class="stack" id="stack">
+  <!-- ── about ─────────────────────────────────────────────
+       the portrait sits in the same arch as the hero, so her face is framed
+       the same way twice instead of appearing as a cut-out box. -->
+  <section class="chapter" id="about">
     <div class="wrap">
-      <header class="stack__head">
-        <p class="eyebrow" data-reveal>Tools</p>
-        <h2 class="h2" data-reveal>The stack, in your hands</h2>
+      <header class="chapter__head">
+        <p class="eyebrow" data-reveal>About</p>
+        <h2 class="chapter__title" data-reveal>Front-end, with the backend kept in view.</h2>
       </header>
-      <ul class="stack__field" data-reveal>
-        <li class="pill pill--lg">Next.js</li>
-        <li class="pill">React</li>
-        <li class="pill pill--lg">TypeScript</li>
-        <li class="pill">Tailwind</li>
-        <li class="pill pill--lg">Convex</li>
-        <li class="pill">Supabase</li>
-        <li class="pill pill--lg">Node.js</li>
-        <li class="pill">JavaScript</li>
-        <li class="pill pill--lg">Git</li>
-        <li class="pill">Clerk</li>
-        <li class="pill pill--lg">Paymob</li>
-        <li class="pill">Figma</li>
-        <li class="pill">Vercel</li>
-        <li class="pill">REST APIs</li>
-      </ul>
+      <div class="about__grid">
+        <div class="about__copy">
+          <p data-reveal>
+            I am a front-end developer in Egypt, working freelance since May 2025. Most of what I
+            build is Next.js and React: storefronts, client sites, and admin panels that someone
+            else has to use every day.
+          </p>
+          <p data-reveal>
+            One of my client projects is an Arabic photographer site, right-to-left from the first
+            line of CSS. The biggest is a trading-card store with bilingual pages, a Paymob
+            checkout and a Convex backend. I am early in my career and I say so; what I have is
+            work you can open in a browser.
+          </p>
+          <dl class="about__facts" data-reveal>
+            <div><dt>Based in</dt><dd>Egypt</dd></div>
+            <div><dt>Freelance since</dt><dd>May 2025</dd></div>
+            <div><dt>Languages</dt><dd>Arabic and English</dd></div>
+            <div><dt>Builds with</dt><dd>Next.js, React, TypeScript</dd></div>
+          </dl>
+        </div>
+        <figure class="about__figure" data-reveal>
+          <div class="arch">
+            <img src="../assets/cutout-waist.webp" alt="Nourhan Ashraf" width="602" height="1100" />
+          </div>
+          <figcaption>Nourhan Ashraf &middot; front-end developer</figcaption>
+        </figure>
+      </div>
     </div>
   </section>
 
-  <!-- ── journey ──────────────────────────────────────────── -->
-  <section class="journey" id="journey">
-    <div class="wrap journey__grid">
-      <header>
-        <p class="eyebrow" data-reveal>Journey</p>
-        <h2 class="h2" data-reveal>How I got here</h2>
+  <!-- ── skills ──────────────────────────────────────────── -->
+  <section class="chapter chapter--paper" id="stack">
+    <div class="wrap">
+      <header class="chapter__head">
+        <p class="eyebrow eyebrow--dark" data-reveal>Skills</p>
+        <h2 class="chapter__title" data-reveal>The tools behind the four sites above.</h2>
       </header>
-      <ol class="timeline">
+      <div class="skills">
+        <div class="skills__group" data-reveal>
+          <p class="skills__label">Interface</p>
+          <ul>
+            <li>Next.js</li><li>React</li><li>TypeScript</li><li>JavaScript</li><li>Tailwind CSS</li>
+          </ul>
+        </div>
+        <div class="skills__group" data-reveal>
+          <p class="skills__label">Data</p>
+          <ul>
+            <li>Convex</li><li>Supabase</li><li>Node.js</li><li>REST APIs</li>
+          </ul>
+        </div>
+        <div class="skills__group" data-reveal>
+          <p class="skills__label">Payments and sign-in</p>
+          <ul>
+            <li>Paymob</li><li>Clerk</li>
+          </ul>
+        </div>
+        <div class="skills__group" data-reveal>
+          <p class="skills__label">Ship and design</p>
+          <ul>
+            <li>Git</li><li>GitHub</li><li>Vercel</li><li>Cloudflare Pages</li><li>Figma</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── experience ──────────────────────────────────────── -->
+  <section class="chapter" id="journey">
+    <div class="wrap">
+      <header class="chapter__head">
+        <p class="eyebrow" data-reveal>Experience</p>
+        <h2 class="chapter__title" data-reveal>How I got here.</h2>
+      </header>
+      <ol class="exp">
         <li data-reveal>
-          <span class="timeline__when">2026</span>
-          <div>
-            <h3>Train to Hire × Sprints</h3>
+          <span class="exp__when">2026</span>
+          <div class="exp__body">
+            <h3>Train to Hire &times; Sprints</h3>
             <p>Full-stack software development programme, accepted this year.</p>
           </div>
         </li>
         <li data-reveal>
-          <span class="timeline__when">May 2025</span>
-          <div>
+          <span class="exp__when">May 2025 &ndash; now</span>
+          <div class="exp__body">
             <h3>Freelance front-end developer</h3>
-            <p>Storefronts, brand sites and dashboards for clients, English and Arabic.</p>
+            <p>
+              Client sites and storefronts in Arabic and English: a photographer&rsquo;s site built
+              right-to-left, a caf&eacute; brand site, and a trading-card store that takes payments.
+            </p>
           </div>
         </li>
         <li data-reveal>
-          <span class="timeline__when">2025</span>
-          <div>
-            <h3>Independent projects</h3>
-            <p>Component-driven interfaces in Next.js, React and TypeScript.</p>
+          <span class="exp__when">2025</span>
+          <div class="exp__body">
+            <h3>Independent builds</h3>
+            <p>
+              Interfaces in Next.js, React and TypeScript, built end to end: layout, state, data,
+              and the deploy that puts them online.
+            </p>
           </div>
         </li>
         <li data-reveal>
-          <span class="timeline__when">Computer Science</span>
-          <div>
+          <span class="exp__when">Computer science</span>
+          <div class="exp__body">
             <h3>Degree</h3>
             <p>Computer science, then front-end work.</p>
           </div>
@@ -401,46 +433,43 @@
     </div>
   </section>
 
-  <!-- ── contact ──────────────────────────────────────────── -->
-  <section class="contact" id="contact">
-    <div class="wrap contact__inner">
-      <div class="contact__portrait" aria-hidden="true">
-        <img src="../assets/cutout.webp" alt="" width="480" height="560" />
-      </div>
+  <!-- ── contact ─────────────────────────────────────────── -->
+  <section class="chapter contact" id="contact">
+    <div class="wrap">
       <p class="eyebrow" data-reveal>Contact</p>
       <h2 class="contact__title" data-reveal>Everything is<br /><em>in reach</em></h2>
       <div class="contact__rows">
         <a class="contact__row" href="mailto:nourhanagag392003@gmail.com" data-reveal>
           <span class="contact__label">Email</span>
           <span class="contact__value">nourhanagag392003@gmail.com</span>
-          <span class="contact__go" aria-hidden="true">↗</span>
+          <span class="contact__go" aria-hidden="true">&#8599;</span>
         </a>
         <a class="contact__row" href="tel:+201011405879" data-reveal>
           <span class="contact__label">Phone</span>
           <span class="contact__value">+20 101 140 5879</span>
-          <span class="contact__go" aria-hidden="true">↗</span>
+          <span class="contact__go" aria-hidden="true">&#8599;</span>
         </a>
         <a class="contact__row" href="https://www.linkedin.com/in/nourhan-ashraf-a1a503272" target="_blank" rel="noopener" data-reveal>
           <span class="contact__label">LinkedIn</span>
           <span class="contact__value">/in/nourhan-ashraf-a1a503272</span>
-          <span class="contact__go" aria-hidden="true">↗</span>
+          <span class="contact__go" aria-hidden="true">&#8599;</span>
         </a>
         <a class="contact__row" href="https://github.com/Nourhan392003" target="_blank" rel="noopener" data-reveal>
           <span class="contact__label">GitHub</span>
           <span class="contact__value">github.com/Nourhan392003</span>
-          <span class="contact__go" aria-hidden="true">↗</span>
+          <span class="contact__go" aria-hidden="true">&#8599;</span>
         </a>
         <a class="contact__row" href="../assets/cv.pdf" download="Nourhan-Ashraf-CV.pdf" data-reveal>
           <span class="contact__label">CV</span>
           <span class="contact__value">Download the PDF</span>
-          <span class="contact__go" aria-hidden="true">↓</span>
+          <span class="contact__go" aria-hidden="true">&#8595;</span>
         </a>
       </div>
+      <footer class="foot">
+        <span>&copy; <span id="year">2026</span> Nourhan Ashraf</span>
+        <button class="copy" id="copy-email" data-copy="nourhanagag392003@gmail.com" type="button">Copy email</button>
+      </footer>
     </div>
-    <footer class="foot wrap">
-      <span>© <span id="year">2026</span> Nourhan Ashraf</span>
-      <button class="copy" id="copy-email" data-copy="nourhanagag392003@gmail.com" type="button">Copy email</button>
-    </footer>
   </section>
 
 </main>
@@ -450,6 +479,6 @@
   <span class="toast__dot" aria-hidden="true"></span><span id="toast-msg">Copied</span>
 </div>
 
-<script src="script.js?v=4"></script>
+<script src="script.js?v=5"></script>
 </body>
 </html>
