@@ -1253,3 +1253,13 @@ body.is-cine .hero__figure { animation: heroEnter 1.15s cubic-bezier(0.16, 0.84,
   .proj__facts dt { padding-top: 0; }
   .proj__title { font-size: clamp(1.5rem, 7vw, 2rem); }
 }
+
+/* ── anchors land below the bar ───────────────────────────────
+   the nav is fixed at 74px, so a section jumped to by its id used to put its
+   eyebrow and heading underneath it. 96px leaves the bar plus a little air. */
+main > section { scroll-margin-top: 96px; }
+@media (max-width: 759px) { main > section { scroll-margin-top: 88px; } }
+/* hash links and the nav's own anchors scroll the root, so the offset has to
+   live there too or a #work jump still parks the heading under the bar */
+html { scroll-padding-top: 96px; }
+@media (max-width: 759px) { html { scroll-padding-top: 88px; } }

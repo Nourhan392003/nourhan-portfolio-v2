@@ -176,70 +176,6 @@
     paint();
   })();
 
-  /* ── the guide ────────────────────────────────────────────
-     one character that travels with the sections. Below 1240 it is copied
-     into each section so it sits in the flow; at 1240 and up the single
-     fixed copy in the gutter is used. It talks for a beat when a section
-     becomes the active one. */
-  (function () {
-    var fixed = document.getElementById('guide-fixed');
-    var seq = document.querySelector('.panelseq');
-    var secs = [].slice.call(document.querySelectorAll('main > section')).filter(function (s) {
-      return !s.classList.contains('hero') && !s.classList.contains('panelseq') && !s.classList.contains('deck');
-    });
-    if (!fixed || !secs.length) return;
-
-    var flows = [];
-    secs.forEach(function (s) {
-      var wrap = s.querySelector('.wrap') || s;
-      var g = document.createElement('div');
-      g.className = 'guide guide--flow';
-      g.setAttribute('aria-hidden', 'true');
-      g.innerHTML = fixed.innerHTML;
-      wrap.insertBefore(g, wrap.firstChild);
-      flows.push(g);
-    });
-
-    function talk(g) {
-      if (!g || reduced) return;
-      g.classList.add('is-talking');
-      clearTimeout(g._t);
-      g._t = setTimeout(function () { g.classList.remove('is-talking'); }, 1600);
-    }
-
-    var seen = [];
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        var i = secs.indexOf(en.target);
-        if (i < 0) return;
-        if (en.isIntersecting && !seen[i]) { seen[i] = true; talk(flows[i]); }
-        if (!en.isIntersecting && en.boundingClientRect.top > 0) seen[i] = false;
-      });
-    }, { rootMargin: '-38% 0px -38% 0px', threshold: 0 });
-    secs.forEach(function (s) { io.observe(s); });
-
-    /* the fixed copy only exists while a section after the panel is on screen */
-    var ticking = false;
-    function paint() {
-      ticking = false;
-      var vh = window.innerHeight || 1;
-      var on = false;
-      for (var i = 0; i < secs.length; i++) {
-        var r = secs[i].getBoundingClientRect();
-        if (r.top < vh * 0.82 && r.bottom > vh * 0.18) { on = true; break; }
-      }
-      if (seq) {
-        var sr = seq.getBoundingClientRect();
-        if (sr.top < vh * 0.5 && sr.bottom > vh * 0.5) on = false;
-      }
-      fixed.classList.toggle('is-on', on);
-    }
-    function req() { if (!ticking) { ticking = true; requestAnimationFrame(paint); } }
-    window.addEventListener('scroll', req, { passive: true });
-    window.addEventListener('resize', req, { passive: true });
-    paint();
-  })();
-
   /* ── sticky nav ─────────────────────────────────────────── */
   var nav = document.getElementById('nav');
   var hero = document.getElementById('hero');
@@ -855,4 +791,40 @@
   /* ── year ───────────────────────────────────────────────── */
   var year = document.getElementById('year');
   if (year) year.textContent = String(new Date().getFullYear());
+})();
+
+/* ── anchor jumps land below the bar ─────────────────────────
+   the browser's own hash scroll put a section's heading underneath the fixed
+   nav (measured 46px short at 1280). this scrolls to a fixed offset instead,
+   and it also fires for the logo, the menu links and any in-page link. */
+(function () {
+  var nav = document.getElementById('nav');
+  function offset() { return (nav ? nav.offsetHeight : 74) + 22; }
+  function go(id) {
+    var t = document.getElementById(id);
+    if (!t) return false;
+    var y = t.getBoundingClientRect().top + window.pageYOffset - offset();
+    if (y < 0) y = 0;
+    window.scrollTo({ top: y, behavior: 'smooth' });
+    /* the sections above settle their reveal offsets while the page is still
+       moving, which pulled the target ~45px back up under the bar. one
+       correction after the scroll stops fixes the landing for good. */
+    setTimeout(function () {
+      var d = t.getBoundingClientRect().top - offset();
+      if (Math.abs(d) > 4) window.scrollBy({ top: d, behavior: 'auto' });
+    }, 850);
+    return true;
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('a[href^="#"]') : null;
+    if (!a) return;
+    var id = (a.getAttribute('href') || '').slice(1);
+    if (!id) return;
+    if (go(id)) {
+      e.preventDefault();
+      if (history.replaceState) history.replaceState(null, '', '#' + id);
+      var burger = document.getElementById('burger');
+      if (burger && burger.getAttribute('aria-expanded') === 'true') burger.click();
+    }
+  });
 })();
