@@ -292,7 +292,8 @@
     function paint() {
       var playing = !video.paused && !video.ended;
       var silent = video.muted || video.volume === 0;
-      btn.setAttribute('aria-pressed', String(playing));
+      /* pressed means the sound is on, which is what this button toggles */
+      btn.setAttribute('aria-pressed', String(!silent));
       if (!playing) label.textContent = L_PLAY;
       else label.textContent = silent ? L_SOUND : L_MUTE;
       btn.classList.toggle('is-sound', playing && silent);
