@@ -701,47 +701,77 @@ main > section.rise-sec::before {
 .work__head { max-width: 60ch; margin-bottom: 46px; }
 .work__lede { color: #5b5f70; margin: 0; }
 
-/* one card system for all four projects: same frame, same ratio, same gap,
-   so the eye reads a grid instead of a scatter of tilted screenshots */
+/* the projects read as one horizontal reel: each one a device shot with its
+   own browser bar, a small label underneath, and the two links she needs.
+   Same frame for all four, so the row scans like a contact strip. */
 .works {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 30px;
-  align-items: stretch;
+  display: flex;
+  gap: 26px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding: 6px 0 20px;
+  /* a thin scrollbar stays: the row has to be scrollable with a mouse too,
+     not only by swiping */
+  scrollbar-width: thin;
+  scrollbar-color: rgba(20, 22, 31, 0.28) transparent;
+  -webkit-overflow-scrolling: touch;
 }
+.works::-webkit-scrollbar { height: 6px; }
+.works::-webkit-scrollbar-thumb { background: rgba(20, 22, 31, 0.24); border-radius: 99px; }
+.works::-webkit-scrollbar-track { background: transparent; }
 .proj {
-  background: #fffdf8;
-  border: 1px solid rgba(20, 22, 31, 0.1);
-  border-radius: var(--r);
-  overflow: hidden;
+  flex: 0 0 clamp(300px, 40vw, 500px);
+  scroll-snap-align: start;
   display: flex; flex-direction: column;
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
-.proj:hover { transform: translateY(-4px); box-shadow: 0 24px 50px rgba(20, 22, 31, 0.12); }
+.proj__device {
+  display: block;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #0d1024;
+  border: 1px solid rgba(20, 22, 31, 0.18);
+  box-shadow: 0 26px 50px rgba(20, 22, 31, 0.18);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.proj:hover .proj__device { transform: translateY(-6px); box-shadow: 0 34px 62px rgba(20, 22, 31, 0.24); }
+.proj__bar {
+  display: flex; align-items: center; gap: 5px;
+  height: 26px; padding: 0 11px;
+  background: #171a2b;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+.proj__bar span { width: 7px; height: 7px; border-radius: 50%; background: rgba(255, 255, 255, 0.22); }
+.proj__bar em {
+  margin-left: 12px; font-style: normal; font-size: 9.5px; letter-spacing: 0.06em;
+  color: rgba(255, 255, 255, 0.42); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
 .proj__shot { display: block; aspect-ratio: 16 / 10; overflow: hidden; background: #0d1024; }
-.proj__shot img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; transition: transform 0.5s ease; }
+.proj__shot img {
+  width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block;
+  transition: transform 0.6s ease;
+}
 .proj:hover .proj__shot img { transform: scale(1.03); }
-.proj__body { padding: 20px 24px 22px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
-.proj__meta {
-  margin: 0; display: flex; align-items: baseline; gap: 10px;
-  font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase;
-  color: #8b8fa3;
+.proj__label {
+  margin: 16px 0 0; display: flex; align-items: baseline; gap: 10px;
+  font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; color: #8b8fa3;
 }
 .proj__num { color: #1d2a6b; font-weight: 600; font-variant-numeric: tabular-nums; }
 .proj__kind { position: relative; padding-left: 10px; }
 .proj__kind::before { content: ""; position: absolute; left: 0; top: 50%; width: 4px; height: 1px; background: #c2c5d2; }
 .proj__name {
-  margin: 0; font-family: var(--serif); font-weight: 500; font-size: 1.42rem;
-  letter-spacing: -0.01em; line-height: 1.1;
+  margin: 8px 0 0; font-family: var(--serif); font-weight: 500; font-size: 1.34rem;
+  letter-spacing: -0.01em; line-height: 1.12;
 }
-.proj__line { margin: 0; color: #55596a; font-size: 14.5px; line-height: 1.5; }
+.proj__name a { color: inherit; }
+.proj__name a:hover { color: var(--accent); }
+.proj__line { margin: 8px 0 0; color: #55596a; font-size: 14px; line-height: 1.5; max-width: 42ch; }
+.proj__actions { margin: 14px 0 0; display: flex; gap: 20px; }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 0; padding: 0; list-style: none; }
 .chips li {
   font-size: 11px; letter-spacing: 0.04em; padding: 4px 9px; border-radius: 999px;
   background: rgba(20, 22, 31, 0.06); color: #3d4152;
 }
 .proj__link {
-  margin-top: auto; padding-top: 14px;
   font-size: 13px; font-weight: 500; color: #1d2a6b;
   display: inline-flex; gap: 6px; align-items: center;
 }
@@ -879,7 +909,10 @@ main > section.rise-sec::before {
   .about__grid { grid-template-columns: 1fr; gap: 34px; }
   .about__accent { justify-content: flex-start; }
   .about__accent img { width: 150px; }
-  .works { grid-template-columns: 1fr; gap: 20px; }
+  /* the row bleeds to the screen edge so the next card peeks in and the swipe reads */
+  .works { gap: 16px; padding-bottom: 18px; margin-right: -20px; padding-right: 20px; }
+  .proj { flex: 0 0 80vw; }
+  .proj__line { font-size: 13.5px; }
   .proj__body { padding: 18px 20px 20px; }
   .proj__name { font-size: 1.3rem; }
   .skillgrid { grid-template-columns: 1fr 1fr; gap: 24px 20px; }
@@ -1179,45 +1212,3 @@ main > section.rise-sec::before {
 /* a case page has no dark hero behind the bar, so the bar starts solid */
 body.is-case .nav { background: rgba(5, 7, 15, 0.92); border-bottom-color: var(--line); }
 .case__shot img { aspect-ratio: 16 / 10; object-fit: cover; object-position: top center; }
-
-/* ── the projects index, as a stacking sequence ────────────────
-   each card pins under the bar and the next one rises over it */
-.works { display: flex; flex-direction: column; gap: 30px; align-items: stretch; }
-.proj {
-  position: sticky;
-  display: grid;
-  grid-template-columns: minmax(0, 0.86fr) minmax(0, 1fr);
-  align-items: stretch;
-  min-height: 340px;
-  box-shadow: 0 -22px 46px rgba(20, 22, 31, 0.10);
-}
-.proj:hover { transform: none; box-shadow: 0 -22px 46px rgba(20, 22, 31, 0.14); }
-.proj:nth-child(1) { top: 92px; }
-.proj:nth-child(2) { top: 104px; }
-.proj:nth-child(3) { top: 116px; }
-.proj:nth-child(4) { top: 128px; }
-.proj__shot { aspect-ratio: auto; height: 100%; }
-.proj__shot img { height: 100%; }
-.proj__body { justify-content: center; padding: 26px 34px 28px; gap: 9px; }
-.proj__name { font-size: clamp(1.5rem, 2.4vw, 1.95rem); }
-.proj__line { font-size: 15px; max-width: 46ch; }
-
-@media (max-width: 900px) {
-  .works { gap: 18px; }
-  .proj {
-    grid-template-columns: 1fr;
-    min-height: 0;
-    box-shadow: 0 -16px 34px rgba(20, 22, 31, 0.12);
-  }
-  .proj:nth-child(1) { top: 84px; }
-  .proj:nth-child(2) { top: 92px; }
-  .proj:nth-child(3) { top: 100px; }
-  .proj:nth-child(4) { top: 108px; }
-  .proj__shot { aspect-ratio: 16 / 10; height: auto; }
-  .proj__body { padding: 18px 20px 20px; }
-  .proj__name { font-size: 1.3rem; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .proj { position: static; }
-}
