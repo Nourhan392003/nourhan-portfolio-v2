@@ -176,17 +176,6 @@
     paint();
   })();
 
-  /* ── the guide ────────────────────────────────────────────
-     one character, in the hero only: it rides with the hero and scrolls away
-     with it. It used to be copied into every section and pinned in the gutter,
-     which made it look like it was stuck to the screen. It talks once. */
-  (function () {
-    var g = document.querySelector('.guide--hero');
-    if (!g || reduced) return;
-    setTimeout(function () { g.classList.add('is-talking'); }, 1400);
-    setTimeout(function () { g.classList.remove('is-talking'); }, 3000);
-  })();
-
   /* ── nav jumps ──────────────────────────────────────────────
      an anchor click should land the section head below the sticky bar; the
      CSS scroll-margin alone lands short because the sections above settle

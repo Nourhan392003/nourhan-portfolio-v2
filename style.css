@@ -2359,20 +2359,6 @@ html[data-theme="light"] .cord__bead {
   .cord__bead { width: 16px; height: 16px; }
 }
 
-/* ── the guide, hero only ────────────────────────────────────
-   the character now lives inside the hero and leaves with it. No fixed copy,
-   no per-section copies: nothing of her rides over the sections. */
-.guide--fixed, .guide--flow { display: none !important; }
-.guide--hero {
-  display: block;
-  position: absolute; left: 26px; bottom: 20px; width: 92px;
-  z-index: 5; pointer-events: none;
-}
-.guide--hero .guide__img { display: block; width: 100%; height: auto; transition: opacity 0.28s ease; }
-@media (max-width: 900px) {
-  .guide--hero { left: 14px; top: 84px; bottom: auto; width: 56px; }
-}
-
 /* ── contact rows: nothing clipped, at any width ─────────────
    the value column is a long unbreakable token (an email, a URL), so it is
    given a track that can shrink below its content and permission to wrap. */
