@@ -1677,3 +1677,237 @@ body.is-case .nav { background: rgba(5, 7, 15, 0.92); border-bottom-color: var(-
   /* a touch more air between the tilted cards, so no corner touches the next */
   .works { gap: 22px; }
 }
+
+
+/* ============================================================
+   Work, night: the pale dome is gone. The cards rest on a deep
+   night sky ground with stars, the same ground on desktop and
+   phone, so the section reads as one place.
+   ============================================================ */
+.work__floor {
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+  background:
+      radial-gradient(1.6px 1.6px at 32.7% 16.2%, rgba(255,255,255,0.74) 0%, rgba(255,255,255,0) 100%),
+      radial-gradient(1.0px 1.0px at 8.1% 52.4%, rgba(255,255,255,0.57) 0%, rgba(255,255,255,0) 100%),
+      radial-gradient(1.0px 1.0px at 6.7% 49.7%, rgba(255,255,255,0.37) 0%, rgba(255,255,255,0) 100%),
+      radial-gradient(1.0px 1.0px at 43.5% 8.6%, rgba(255,255,255,0.4) 0%, rgba(255,255,255,0) 100%),
+      radial-gradient(1.0px 1.0px at 42.6% 79.7%, rgba(255,255,255,0.42) 0%, rgba(255,255,255,0) 100%),
+      radial-gradient(1.6px 1.6px at 22.9% 61.0%, rgba(255,255,255,0.92) 0%, rgba(255,255,255,0) 100%),
+      radial-gradient(1.0px 1.0px at 57.6% 39.3%, rgba(255,255,255,0.94) 0%, rgba(255,255,255,0) 100%),
+      radial-gradient(1.0px 1.0px at 5.6% 82.7%, rgba(255,255,255,0.52) 0%, rgba(255,255,255,0) 100%),
+      radial-gradient(1.0px 1.0px at 15.1% 13.1%, rgba(255,255,255,0.54) 0%, rgba(255,255,255,0) 100%),
+      radial-gradient(1.0px 1.0px at 81.0% 19.0%, rgba(255,255,255,0.7) 0%, rgba(255,255,255,0) 100%),
+      radial-gradient(1.6px 1.6px at 63.6% 37.0%, rgba(255,255,255,0.68) 0%, rgba(255,255,255,0) 100%),
+      radial-gradient(1.0px 1.0px at 7.2% 7.6%, rgba(255,255,255,0.47) 0%, rgba(255,255,255,0) 100%),
+      radial-gradient(1.0px 1.0px at 67.7% 42.2%, rgba(255,255,255,0.54) 0%, rgba(255,255,255,0) 100%),
+      radial-gradient(1.0px 1.0px at 58.4% 44.6%, rgba(255,255,255,0.53) 0%, rgba(255,255,255,0) 100%),
+      radial-gradient(1.0px 1.0px at 78.8% 67.7%, rgba(255,255,255,0.5) 0%, rgba(255,255,255,0) 100%),
+      radial-gradient(1.6px 1.6px at 57.3% 51.4%, rgba(255,255,255,0.88) 0%, rgba(255,255,255,0) 100%),
+      radial-gradient(1.0px 1.0px at 72.5% 29.1%, rgba(255,255,255,0.94) 0%, rgba(255,255,255,0) 100%),
+      radial-gradient(1.0px 1.0px at 12.6% 41.3%, rgba(255,255,255,0.8) 0%, rgba(255,255,255,0) 100%),
+      radial-gradient(1.0px 1.0px at 15.9% 48.0%, rgba(255,255,255,0.37) 0%, rgba(255,255,255,0) 100%),
+      radial-gradient(1.0px 1.0px at 66.5% 73.9%, rgba(255,255,255,0.69) 0%, rgba(255,255,255,0) 100%),
+      radial-gradient(1.6px 1.6px at 86.8% 31.5%, rgba(255,255,255,0.77) 0%, rgba(255,255,255,0) 100%),
+      radial-gradient(1.0px 1.0px at 59.2% 56.5%, rgba(255,255,255,0.62) 0%, rgba(255,255,255,0) 100%),
+      radial-gradient(1.0px 1.0px at 83.3% 90.8%, rgba(255,255,255,0.63) 0%, rgba(255,255,255,0) 100%),
+      radial-gradient(1.0px 1.0px at 66.1% 7.7%, rgba(255,255,255,0.77) 0%, rgba(255,255,255,0) 100%),
+      radial-gradient(1.0px 1.0px at 64.4% 95.4%, rgba(255,255,255,0.84) 0%, rgba(255,255,255,0) 100%),
+      radial-gradient(1.6px 1.6px at 28.9% 38.3%, rgba(255,255,255,0.75) 0%, rgba(255,255,255,0) 100%),
+      radial-gradient(1.0px 1.0px at 3.2% 45.4%, rgba(255,255,255,0.45) 0%, rgba(255,255,255,0) 100%),
+      radial-gradient(1.0px 1.0px at 12.5% 7.5%, rgba(255,255,255,0.81) 0%, rgba(255,255,255,0) 100%),
+      radial-gradient(1.0px 1.0px at 13.7% 25.3%, rgba(255,255,255,0.58) 0%, rgba(255,255,255,0) 100%),
+      radial-gradient(1.0px 1.0px at 86.4% 9.6%, rgba(255,255,255,0.62) 0%, rgba(255,255,255,0) 100%),
+      radial-gradient(1.6px 1.6px at 54.8% 85.0%, rgba(255,255,255,0.84) 0%, rgba(255,255,255,0) 100%),
+      radial-gradient(1.0px 1.0px at 85.7% 28.2%, rgba(255,255,255,0.6) 0%, rgba(255,255,255,0) 100%),
+      radial-gradient(1.0px 1.0px at 36.2% 85.1%, rgba(255,255,255,0.92) 0%, rgba(255,255,255,0) 100%),
+      radial-gradient(1.0px 1.0px at 15.8% 18.6%, rgba(255,255,255,0.49) 0%, rgba(255,255,255,0) 100%),
+      radial-gradient(1.0px 1.0px at 23.9% 47.6%, rgba(255,255,255,0.7) 0%, rgba(255,255,255,0) 100%),
+      radial-gradient(1.6px 1.6px at 26.7% 2.4%, rgba(255,255,255,0.6) 0%, rgba(255,255,255,0) 100%),
+      radial-gradient(1.0px 1.0px at 37.2% 55.2%, rgba(255,255,255,0.92) 0%, rgba(255,255,255,0) 100%),
+      radial-gradient(1.0px 1.0px at 68.7% 50.5%, rgba(255,255,255,0.72) 0%, rgba(255,255,255,0) 100%),
+      radial-gradient(1.0px 1.0px at 67.3% 7.1%, rgba(255,255,255,0.89) 0%, rgba(255,255,255,0) 100%),
+      radial-gradient(1.0px 1.0px at 77.4% 84.2%, rgba(255,255,255,0.83) 0%, rgba(255,255,255,0) 100%),
+      radial-gradient(1.6px 1.6px at 39.5% 39.5%, rgba(255,255,255,0.41) 0%, rgba(255,255,255,0) 100%),
+      radial-gradient(1.0px 1.0px at 63.2% 7.9%, rgba(255,255,255,0.39) 0%, rgba(255,255,255,0) 100%),
+      radial-gradient(1.0px 1.0px at 21.5% 17.3%, rgba(255,255,255,0.55) 0%, rgba(255,255,255,0) 100%),
+      radial-gradient(1.0px 1.0px at 6.2% 2.0%, rgba(255,255,255,0.44) 0%, rgba(255,255,255,0) 100%),
+      radial-gradient(1.0px 1.0px at 10.9% 36.2%, rgba(255,255,255,0.37) 0%, rgba(255,255,255,0) 100%),
+      radial-gradient(1.6px 1.6px at 86.7% 59.7%, rgba(255,255,255,0.44) 0%, rgba(255,255,255,0) 100%),
+      radial-gradient(120% 70% at 50% 0%, rgba(122, 146, 255, 0.22) 0%, rgba(122, 146, 255, 0) 60%),
+      linear-gradient(180deg, #0b1226 0%, #0a1020 46%, #070b17 100%);
+  box-shadow: inset 0 2px 0 rgba(150, 170, 255, 0.30);
+}
+
+/* phone: the four cards side by side on an arc, swiped sideways, the same
+   fan as the desktop with the tilt and the outer pair lower. The ground is
+   the night sky, fixed to the section, so it does not slide with the cards. */
+@media (max-width: 900px) {
+  .work { position: relative; }
+  .works {
+    position: static;
+    display: flex; flex-direction: row;
+    overflow-x: auto; overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 24px;
+    -webkit-overflow-scrolling: touch;
+    gap: 14px;
+    padding: 48px 24px 64px;
+    scrollbar-width: none;
+  }
+  .works::-webkit-scrollbar { display: none; }
+  .proj {
+    flex: 0 0 76%;
+    width: auto; margin: 0;
+    scroll-snap-align: center;
+    border-radius: 22px;
+  }
+  .proj:nth-of-type(1) { transform: translate(0, 26px) rotate(-3deg); }
+  .proj:nth-of-type(2) { transform: translate(0, 2px) rotate(-1deg); }
+  .proj:nth-of-type(3) { transform: translate(0, 2px) rotate(1deg); }
+  .proj:nth-of-type(4) { transform: translate(0, 26px) rotate(3deg); }
+  .work__floor {
+    position: absolute;
+    left: -45%; right: -45%; top: auto; bottom: 0; height: 250px;
+  }
+}
+
+
+/* the night ground runs to the section's bottom edge on every width, so it
+   flows into the dark section below instead of floating as a band */
+.works { position: static; }
+.work__floor {
+  left: -14%; right: -14%; top: auto; bottom: 0; height: 340px;
+  background:
+      radial-gradient(2.0px 2.0px at 67.5% 76.4%, rgba(255,255,255,0.78) 0%, rgba(255,255,255,0) 100%),
+      radial-gradient(1.0px 1.0px at 51.1% 38.8%, rgba(255,255,255,1.0) 0%, rgba(255,255,255,0) 100%),
+      radial-gradient(1.0px 1.0px at 29.1% 15.2%, rgba(255,255,255,0.67) 0%, rgba(255,255,255,0) 100%),
+      radial-gradient(1.0px 1.0px at 26.3% 32.4%, rgba(255,255,255,0.67) 0%, rgba(255,255,255,0) 100%),
+      radial-gradient(1.5px 1.5px at 11.2% 32.2%, rgba(255,255,255,0.69) 0%, rgba(255,255,255,0) 100%),
+      radial-gradient(1.0px 1.0px at 56.9% 20.4%, rgba(255,255,255,0.58) 0%, rgba(255,255,255,0) 100%),
+      radial-gradient(1.0px 1.0px at 20.6% 53.1%, rgba(255,255,255,0.72) 0%, rgba(255,255,255,0) 100%),
+      radial-gradient(1.0px 1.0px at 73.1% 78.1%, rgba(255,255,255,0.74) 0%, rgba(255,255,255,0) 100%),
+      radial-gradient(1.5px 1.5px at 10.3% 70.9%, rgba(255,255,255,0.89) 0%, rgba(255,255,255,0) 100%),
+      radial-gradient(1.0px 1.0px at 39.7% 64.2%, rgba(255,255,255,0.68) 0%, rgba(255,255,255,0) 100%),
+      radial-gradient(1.0px 1.0px at 91.1% 81.0%, rgba(255,255,255,0.91) 0%, rgba(255,255,255,0) 100%),
+      radial-gradient(2.0px 2.0px at 94.9% 23.4%, rgba(255,255,255,0.8) 0%, rgba(255,255,255,0) 100%),
+      radial-gradient(1.5px 1.5px at 72.9% 77.9%, rgba(255,255,255,0.73) 0%, rgba(255,255,255,0) 100%),
+      radial-gradient(1.0px 1.0px at 14.2% 61.1%, rgba(255,255,255,0.6) 0%, rgba(255,255,255,0) 100%),
+      radial-gradient(1.0px 1.0px at 70.3% 1.7%, rgba(255,255,255,0.75) 0%, rgba(255,255,255,0) 100%),
+      radial-gradient(1.0px 1.0px at 48.0% 12.5%, rgba(255,255,255,0.77) 0%, rgba(255,255,255,0) 100%),
+      radial-gradient(1.5px 1.5px at 50.0% 36.4%, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0) 100%),
+      radial-gradient(1.0px 1.0px at 86.2% 86.5%, rgba(255,255,255,0.66) 0%, rgba(255,255,255,0) 100%),
+      radial-gradient(1.0px 1.0px at 3.1% 37.2%, rgba(255,255,255,0.6) 0%, rgba(255,255,255,0) 100%),
+      radial-gradient(1.0px 1.0px at 70.3% 26.2%, rgba(255,255,255,0.61) 0%, rgba(255,255,255,0) 100%),
+      radial-gradient(1.5px 1.5px at 28.6% 39.7%, rgba(255,255,255,0.88) 0%, rgba(255,255,255,0) 100%),
+      radial-gradient(1.0px 1.0px at 46.1% 29.9%, rgba(255,255,255,0.85) 0%, rgba(255,255,255,0) 100%),
+      radial-gradient(2.0px 2.0px at 5.0% 21.1%, rgba(255,255,255,0.86) 0%, rgba(255,255,255,0) 100%),
+      radial-gradient(1.0px 1.0px at 75.0% 10.7%, rgba(255,255,255,0.58) 0%, rgba(255,255,255,0) 100%),
+      radial-gradient(1.5px 1.5px at 50.6% 64.0%, rgba(255,255,255,0.56) 0%, rgba(255,255,255,0) 100%),
+      radial-gradient(1.0px 1.0px at 43.7% 27.4%, rgba(255,255,255,0.59) 0%, rgba(255,255,255,0) 100%),
+      radial-gradient(1.0px 1.0px at 17.4% 28.4%, rgba(255,255,255,0.76) 0%, rgba(255,255,255,0) 100%),
+      radial-gradient(1.0px 1.0px at 11.6% 60.6%, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0) 100%),
+      radial-gradient(1.5px 1.5px at 68.2% 7.5%, rgba(255,255,255,0.84) 0%, rgba(255,255,255,0) 100%),
+      radial-gradient(1.0px 1.0px at 63.3% 1.8%, rgba(255,255,255,0.72) 0%, rgba(255,255,255,0) 100%),
+      radial-gradient(1.0px 1.0px at 65.1% 92.2%, rgba(255,255,255,0.97) 0%, rgba(255,255,255,0) 100%),
+      radial-gradient(1.0px 1.0px at 56.9% 57.5%, rgba(255,255,255,0.98) 0%, rgba(255,255,255,0) 100%),
+      radial-gradient(1.5px 1.5px at 21.4% 49.9%, rgba(255,255,255,0.58) 0%, rgba(255,255,255,0) 100%),
+      radial-gradient(2.0px 2.0px at 77.2% 63.7%, rgba(255,255,255,0.64) 0%, rgba(255,255,255,0) 100%),
+      radial-gradient(1.0px 1.0px at 20.0% 51.3%, rgba(255,255,255,0.89) 0%, rgba(255,255,255,0) 100%),
+      radial-gradient(1.0px 1.0px at 14.0% 32.0%, rgba(255,255,255,0.78) 0%, rgba(255,255,255,0) 100%),
+      radial-gradient(1.5px 1.5px at 26.4% 85.9%, rgba(255,255,255,0.88) 0%, rgba(255,255,255,0) 100%),
+      radial-gradient(1.0px 1.0px at 95.1% 62.5%, rgba(255,255,255,0.86) 0%, rgba(255,255,255,0) 100%),
+      radial-gradient(1.0px 1.0px at 28.8% 49.5%, rgba(255,255,255,0.74) 0%, rgba(255,255,255,0) 100%),
+      radial-gradient(1.0px 1.0px at 47.9% 7.0%, rgba(255,255,255,0.93) 0%, rgba(255,255,255,0) 100%),
+      radial-gradient(1.5px 1.5px at 15.8% 45.0%, rgba(255,255,255,0.97) 0%, rgba(255,255,255,0) 100%),
+      radial-gradient(1.0px 1.0px at 51.3% 84.4%, rgba(255,255,255,0.67) 0%, rgba(255,255,255,0) 100%),
+      radial-gradient(1.0px 1.0px at 46.7% 37.4%, rgba(255,255,255,0.7) 0%, rgba(255,255,255,0) 100%),
+      radial-gradient(1.0px 1.0px at 37.1% 43.7%, rgba(255,255,255,0.93) 0%, rgba(255,255,255,0) 100%),
+      radial-gradient(2.0px 2.0px at 96.6% 10.1%, rgba(255,255,255,0.85) 0%, rgba(255,255,255,0) 100%),
+      radial-gradient(1.0px 1.0px at 52.9% 40.7%, rgba(255,255,255,0.57) 0%, rgba(255,255,255,0) 100%),
+      radial-gradient(1.0px 1.0px at 36.3% 31.4%, rgba(255,255,255,0.72) 0%, rgba(255,255,255,0) 100%),
+      radial-gradient(1.0px 1.0px at 59.3% 36.2%, rgba(255,255,255,0.68) 0%, rgba(255,255,255,0) 100%),
+      radial-gradient(1.5px 1.5px at 27.7% 94.8%, rgba(255,255,255,0.73) 0%, rgba(255,255,255,0) 100%),
+      radial-gradient(1.0px 1.0px at 96.8% 16.9%, rgba(255,255,255,0.85) 0%, rgba(255,255,255,0) 100%),
+      radial-gradient(1.0px 1.0px at 55.4% 69.1%, rgba(255,255,255,0.78) 0%, rgba(255,255,255,0) 100%),
+      radial-gradient(1.0px 1.0px at 87.0% 57.4%, rgba(255,255,255,0.57) 0%, rgba(255,255,255,0) 100%),
+      radial-gradient(1.5px 1.5px at 68.1% 59.9%, rgba(255,255,255,0.66) 0%, rgba(255,255,255,0) 100%),
+      radial-gradient(1.0px 1.0px at 72.8% 81.2%, rgba(255,255,255,0.67) 0%, rgba(255,255,255,0) 100%),
+      radial-gradient(1.0px 1.0px at 15.2% 28.8%, rgba(255,255,255,0.82) 0%, rgba(255,255,255,0) 100%),
+      radial-gradient(2.0px 2.0px at 44.5% 7.9%, rgba(255,255,255,0.75) 0%, rgba(255,255,255,0) 100%),
+      radial-gradient(1.5px 1.5px at 54.7% 56.6%, rgba(255,255,255,0.71) 0%, rgba(255,255,255,0) 100%),
+      radial-gradient(1.0px 1.0px at 78.2% 66.0%, rgba(255,255,255,0.67) 0%, rgba(255,255,255,0) 100%),
+      radial-gradient(1.0px 1.0px at 34.8% 89.8%, rgba(255,255,255,0.65) 0%, rgba(255,255,255,0) 100%),
+      radial-gradient(1.0px 1.0px at 44.8% 30.2%, rgba(255,255,255,0.81) 0%, rgba(255,255,255,0) 100%),
+      radial-gradient(1.5px 1.5px at 79.2% 12.9%, rgba(255,255,255,0.64) 0%, rgba(255,255,255,0) 100%),
+      radial-gradient(1.0px 1.0px at 6.8% 13.1%, rgba(255,255,255,0.78) 0%, rgba(255,255,255,0) 100%),
+      radial-gradient(1.0px 1.0px at 48.9% 91.8%, rgba(255,255,255,0.75) 0%, rgba(255,255,255,0) 100%),
+      radial-gradient(1.0px 1.0px at 52.5% 3.5%, rgba(255,255,255,0.65) 0%, rgba(255,255,255,0) 100%),
+      radial-gradient(1.5px 1.5px at 31.1% 24.4%, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0) 100%),
+      radial-gradient(1.0px 1.0px at 41.8% 14.1%, rgba(255,255,255,0.79) 0%, rgba(255,255,255,0) 100%),
+      radial-gradient(2.0px 2.0px at 16.0% 18.9%, rgba(255,255,255,0.82) 0%, rgba(255,255,255,0) 100%),
+      radial-gradient(1.0px 1.0px at 9.0% 73.6%, rgba(255,255,255,0.75) 0%, rgba(255,255,255,0) 100%),
+      radial-gradient(1.5px 1.5px at 6.9% 65.7%, rgba(255,255,255,0.98) 0%, rgba(255,255,255,0) 100%),
+      radial-gradient(1.0px 1.0px at 73.6% 81.8%, rgba(255,255,255,0.97) 0%, rgba(255,255,255,0) 100%),
+      radial-gradient(130% 80% at 50% 0%, rgba(126, 150, 255, 0.26) 0%, rgba(126, 150, 255, 0) 62%),
+      linear-gradient(180deg, #0c1429 0%, #0a1020 44%, #070b17 100%);
+}
+@media (max-width: 900px) {
+  .work__floor { left: -45%; right: -45%; bottom: 0; height: 300px; }
+}
+
+/* the ground runs past the section's edge and into the dark section below,
+   so the night sky is the ground of the page here, not a band */
+.work { overflow: visible; }
+.work__floor { bottom: -104px; }
+
+/* the ground belongs to the section, not the card field: on the phone the
+   cards live in a sideways scroller and the sky must not slide with them */
+.work { position: relative; }
+.works { position: relative; }
+.work__floor {
+  position: absolute;
+  left: -14%; right: -14%; top: auto; bottom: -151px; height: 282px;
+}
+@media (max-width: 900px) {
+  .work__floor { left: -45%; right: -45%; bottom: -128px; height: 250px; }
+}
+
+/* the horizon is carved with a mask so its crest peaks under the middle of
+   the fan and falls away to both sides, instead of the border-radius box */
+.work__floor {
+  border-radius: 0;
+  box-shadow: none;
+  bottom: -151px; height: 330px;
+  -webkit-mask-image: radial-gradient(ellipse 78% 100% at 50% 100%, #000 0 78%, rgba(0,0,0,0.6) 90%, rgba(0,0,0,0) 100%);
+  mask-image: radial-gradient(ellipse 78% 100% at 50% 100%, #000 0 78%, rgba(0,0,0,0.6) 90%, rgba(0,0,0,0) 100%);
+}
+@media (max-width: 900px) {
+  .work__floor {
+    bottom: -128px; height: 300px;
+    -webkit-mask-image: radial-gradient(ellipse 95% 100% at 50% 100%, #000 0 74%, rgba(0,0,0,0.55) 90%, rgba(0,0,0,0) 100%);
+    mask-image: radial-gradient(ellipse 95% 100% at 50% 100%, #000 0 74%, rgba(0,0,0,0.55) 90%, rgba(0,0,0,0) 100%);
+  }
+}
+
+/* crisper horizon: a real edge with a soft glow, not fog */
+.work__floor {
+  bottom: -121px; height: 330px;
+  -webkit-mask-image: radial-gradient(ellipse 78% 100% at 50% 100%, #000 0 86%, rgba(0,0,0,0.82) 94%, rgba(0,0,0,0) 100%);
+  mask-image: radial-gradient(ellipse 78% 100% at 50% 100%, #000 0 86%, rgba(0,0,0,0.82) 94%, rgba(0,0,0,0) 100%);
+}
+@media (max-width: 900px) {
+  .work__floor {
+    bottom: -118px; height: 300px;
+    -webkit-mask-image: radial-gradient(ellipse 100% 100% at 50% 100%, #000 0 82%, rgba(0,0,0,0.8) 93%, rgba(0,0,0,0) 100%);
+    mask-image: radial-gradient(ellipse 100% 100% at 50% 100%, #000 0 82%, rgba(0,0,0,0.8) 93%, rgba(0,0,0,0) 100%);
+  }
+}
+
+/* the crest meets the two middle cards, which sit higher on the arc */
+@media (min-width: 901px) {
+  .work__floor {
+    bottom: -99px; height: 330px;
+    -webkit-mask-image: radial-gradient(ellipse 80% 100% at 50% 100%, #000 0 87%, rgba(0,0,0,0.82) 94%, rgba(0,0,0,0) 100%);
+    mask-image: radial-gradient(ellipse 80% 100% at 50% 100%, #000 0 87%, rgba(0,0,0,0.82) 94%, rgba(0,0,0,0) 100%);
+  }
+}
