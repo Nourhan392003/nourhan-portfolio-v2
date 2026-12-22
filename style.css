@@ -1176,3 +1176,45 @@ main > section.rise-sec::before {
 /* a case page has no dark hero behind the bar, so the bar starts solid */
 body.is-case .nav { background: rgba(5, 7, 15, 0.92); border-bottom-color: var(--line); }
 .case__shot img { aspect-ratio: 16 / 10; object-fit: cover; object-position: top center; }
+
+/* ── the projects index, as a stacking sequence ────────────────
+   each card pins under the bar and the next one rises over it */
+.works { display: flex; flex-direction: column; gap: 30px; align-items: stretch; }
+.proj {
+  position: sticky;
+  display: grid;
+  grid-template-columns: minmax(0, 0.86fr) minmax(0, 1fr);
+  align-items: stretch;
+  min-height: 340px;
+  box-shadow: 0 -22px 46px rgba(20, 22, 31, 0.10);
+}
+.proj:hover { transform: none; box-shadow: 0 -22px 46px rgba(20, 22, 31, 0.14); }
+.proj:nth-child(1) { top: 92px; }
+.proj:nth-child(2) { top: 104px; }
+.proj:nth-child(3) { top: 116px; }
+.proj:nth-child(4) { top: 128px; }
+.proj__shot { aspect-ratio: auto; height: 100%; }
+.proj__shot img { height: 100%; }
+.proj__body { justify-content: center; padding: 26px 34px 28px; gap: 9px; }
+.proj__name { font-size: clamp(1.5rem, 2.4vw, 1.95rem); }
+.proj__line { font-size: 15px; max-width: 46ch; }
+
+@media (max-width: 900px) {
+  .works { gap: 18px; }
+  .proj {
+    grid-template-columns: 1fr;
+    min-height: 0;
+    box-shadow: 0 -16px 34px rgba(20, 22, 31, 0.12);
+  }
+  .proj:nth-child(1) { top: 84px; }
+  .proj:nth-child(2) { top: 92px; }
+  .proj:nth-child(3) { top: 100px; }
+  .proj:nth-child(4) { top: 108px; }
+  .proj__shot { aspect-ratio: 16 / 10; height: auto; }
+  .proj__body { padding: 18px 20px 20px; }
+  .proj__name { font-size: 1.3rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .proj { position: static; }
+}
