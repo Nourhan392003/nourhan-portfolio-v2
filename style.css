@@ -2395,3 +2395,17 @@ html[data-theme="light"] .cord__bead {
   .contact__value { font-size: clamp(0.92rem, 4.4vw, 1.05rem); }
   .contact__portrait { display: none; }
 }
+
+/* ── hero meta row: one line at every phone width ────────────
+   EGYPT · AVAILABLE FOR HIRE · LINKEDIN · CV has to stay on a single line from
+   320 up; it used to wrap CV onto its own line. Tighten the gaps and the
+   tracking rather than let it break. */
+@media (max-width: 900px) {
+  .hero__chips { flex-wrap: nowrap; gap: 6px 10px; font-size: 8.6px; letter-spacing: 0.10em; }
+  .hero__chips li { white-space: nowrap; gap: 5px; }
+  .hero__chips li::before { width: 3px; height: 3px; }
+}
+@media (max-width: 380px) {
+  .hero__chips { gap: 5px 7px; font-size: 8px; letter-spacing: 0.07em; }
+  .hero__chips li { gap: 4px; }
+}
