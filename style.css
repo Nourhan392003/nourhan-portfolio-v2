@@ -87,7 +87,10 @@ a { color: inherit; text-decoration: none; }
    than blurring what passes behind it */
 .nav.is-hidden { transform: translateY(-100%); }
 .nav.is-stuck {
-  background: rgba(5, 7, 15, 0.82);
+  /* solid, not translucent: a heading passing under a 0.82 bar showed as a
+     half-visible ghost sliced by the bar's edge. Solid ink hides what is
+     under it cleanly, so nothing reads as cut off. */
+  background: var(--ink);
   border-bottom-color: var(--line);
 }
 .nav__inner {

@@ -256,13 +256,27 @@
      after the jump, so the position is set here and corrected once. */
   (function () {
     var links = [].slice.call(document.querySelectorAll('a[href^="#"]'));
+    /* a section's layout position, read from offsetTop. getBoundingClientRect
+       would be the obvious way, but every section below the numbers panel is
+       still travelling on its rise-in transform when a jump lands, so the rect
+       measures the section part-way up the screen and the jump overshoots by
+       that distance. That is what left the About heading sitting under the bar
+       after a tap. offsetTop ignores transforms, so the landing is the same
+       every time, and it is applied again after the rise settles in case the
+       page above it reflows. */
+    function docTop(el) {
+      var y = 0, n = el;
+      while (n) { y += n.offsetTop || 0; n = n.offsetParent; }
+      return y;
+    }
     function land(t, smooth) {
-      var y = Math.max(0, t.getBoundingClientRect().top + window.scrollY - 88);
-      window.scrollTo({ top: y, behavior: smooth ? 'smooth' : 'auto' });
-      setTimeout(function () {
-        var y2 = Math.max(0, t.getBoundingClientRect().top + window.scrollY - 88);
-        if (Math.abs(y2 - (window.scrollY)) > 4) window.scrollTo({ top: y2, behavior: 'auto' });
-      }, 700);
+      window.scrollTo({ top: Math.max(0, docTop(t) - 88), behavior: smooth ? 'smooth' : 'auto' });
+      [420, 950].forEach(function (ms) {
+        setTimeout(function () {
+          var y2 = Math.max(0, docTop(t) - 88);
+          if (Math.abs(y2 - window.scrollY) > 4) window.scrollTo({ top: y2, behavior: 'auto' });
+        }, ms);
+      });
     }
     links.forEach(function (a) {
       a.addEventListener('click', function (e) {
