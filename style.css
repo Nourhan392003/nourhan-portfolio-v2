@@ -1531,3 +1531,107 @@ body.is-case .nav { background: rgba(5, 7, 15, 0.92); border-bottom-color: var(-
   .proj { position: static; }
   .works { gap: 22px; }
 }
+
+/* ============================================================
+   Work, curved: the four cards sit on an arc instead of a straight
+   column, the outer pair lower and tilted outward, so the row reads
+   as rounded and the cards rest on the dome floor under them.
+   ============================================================ */
+@media (min-width: 1100px) {
+  .works {
+    display: flex; flex-direction: row;
+    align-items: flex-start; justify-content: center;
+    gap: 18px;
+    padding: 16px 0 74px;
+    position: relative;
+  }
+  .proj {
+    position: static;
+    display: flex; flex-direction: column;
+    flex: 0 0 calc((100% - 54px) / 4);
+    height: 432px;
+    border-radius: 26px;
+    transform-origin: 50% 100%;
+    box-shadow: 0 26px 54px rgba(20, 22, 31, 0.14);
+  }
+  .proj:nth-of-type(1) { transform: translateY(60px) rotate(-3.2deg); }
+  .proj:nth-of-type(2) { transform: translateY(10px) rotate(-1deg); }
+  .proj:nth-of-type(3) { transform: translateY(10px) rotate(1deg); }
+  .proj:nth-of-type(4) { transform: translateY(60px) rotate(3.2deg); }
+  .proj:hover { transform: none; }
+  .proj:nth-of-type(1):hover { transform: translateY(60px) rotate(-3.2deg); }
+  .proj:nth-of-type(2):hover { transform: translateY(10px) rotate(-1deg); }
+  .proj:nth-of-type(3):hover { transform: translateY(10px) rotate(1deg); }
+  .proj:nth-of-type(4):hover { transform: translateY(60px) rotate(3.2deg); }
+  .proj:hover .proj__device { transform: none; }
+  .proj__device { display: flex; flex-direction: column; height: auto; border-radius: 26px 26px 0 0; }
+  .proj__shot { flex: 0 0 auto; height: 170px; aspect-ratio: auto; }
+  .proj__body { padding: 18px 20px 20px; gap: 7px; border-radius: 0 0 26px 26px; }
+  .proj__name { font-size: 1.1rem; }
+  .proj__line { font-size: 13.5px; line-height: 1.45; max-width: none; }
+  .proj__link { font-size: 13.5px; }
+  .proj__actions { gap: 14px; }
+  .work__floor { left: -14%; right: -14%; bottom: -16%; height: 64%; }
+}
+
+/* between the fan and the phone: the cards flow, full width, rounded */
+@media (min-width: 901px) and (max-width: 1099px) {
+  .proj { position: static; display: flex; flex-direction: column; height: auto; border-radius: 22px; }
+  .proj__device { display: block; width: 100%; border-radius: 22px 22px 0 0; }
+  .proj__shot { width: 100%; aspect-ratio: 16 / 10; height: auto; }
+  .proj__body { border-radius: 0 0 22px 22px; }
+  .works { gap: 24px; }
+}
+
+@media (max-width: 900px) {
+  .proj { border-radius: 22px; }
+  .proj__device { border-radius: 22px 22px 0 0; }
+  .proj__body { border-radius: 0 0 22px 22px; }
+}
+
+/* the dome moved inside the card field, so its crest can sit exactly under
+   the cards instead of being guessed from the section's height */
+.works { position: relative; }
+.work__floor { z-index: 0; }
+.works > .proj { position: relative; top: auto; z-index: 1; }
+
+@media (min-width: 1100px) {
+  .work__floor {
+    left: -16%; right: -16%; top: auto; bottom: -46px; height: 150px;
+    background:
+      linear-gradient(180deg,
+        rgba(29, 42, 107, 0.24) 0%,
+        rgba(29, 42, 107, 0.13) 40%,
+        rgba(29, 42, 107, 0.05) 72%,
+        rgba(29, 42, 107, 0.01) 100%);
+    box-shadow: inset 0 2px 0 rgba(29, 42, 107, 0.26);
+  }
+}
+
+@media (max-width: 1099px) {
+  .work__floor {
+    left: -45%; right: -45%; top: auto; bottom: -34px; height: 120px;
+    background:
+      linear-gradient(180deg,
+        rgba(29, 42, 107, 0.22) 0%,
+        rgba(29, 42, 107, 0.11) 42%,
+        rgba(29, 42, 107, 0.03) 100%);
+    box-shadow: inset 0 2px 0 rgba(29, 42, 107, 0.24);
+  }
+}
+
+/* the reel row left .works as a horizontal scroller; the curved field must not
+   clip the tilted cards */
+.works { overflow: visible; }
+
+@media (min-width: 1100px) {
+  /* the dome's crest meets the cards' bottom edges instead of floating above them */
+  .work__floor { bottom: -124px; height: 150px; }
+  /* the bar address is long on a narrow card: cut it with an ellipsis, never mid-letter */
+  .proj__bar em { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+}
+
+@media (min-width: 1100px) {
+  /* the crest sits right under the cards' bottom edges */
+  .work__floor { bottom: -84px; }
+}
