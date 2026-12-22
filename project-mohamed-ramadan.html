@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Mohamed Ramadan — case study — Nourhan Ashraf</title>
+<meta name="description" content="Arabic photographer portfolio and gallery, right-to-left, with an admin panel he edits himself." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css?v=55" />
+</head>
+<body class="is-case">
+
+<header class="nav" id="nav">
+  <div class="wrap nav__inner">
+    <a class="brand" href="index.html" aria-label="Nourhan Ashraf, back to the home page">
+      <img class="brand__face" src="assets/cutout.webp" alt="" width="480" height="560" />
+      <span class="brand__name">Nourhan <em>Ashraf</em></span>
+    </a>
+    <nav class="nav__links" aria-label="Sections">
+      <a href="index.html#about">About</a>
+      <a href="index.html#work">Work</a>
+      <a href="index.html#stack">Stack</a>
+      <a href="index.html#journey">Journey</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+    <a class="btn btn--ghost nav__cv" href="assets/cv.pdf" download="Nourhan-Ashraf-CV.pdf">CV</a>
+    <button class="nav__burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+      <span></span><span></span>
+    </button>
+  </div>
+  <div class="mobile-menu" id="mobile-menu" hidden>
+    <a href="index.html#about">About</a>
+    <a href="index.html#work">Work</a>
+    <a href="index.html#stack">Stack</a>
+    <a href="index.html#journey">Journey</a>
+    <a href="index.html#contact">Contact</a>
+    <a href="assets/cv.pdf" download="Nourhan-Ashraf-CV.pdf">Download CV</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="work case" id="case">
+    <div class="wrap">
+      <a class="case__back" href="index.html#work"><span aria-hidden="true">&larr;</span> All work</a>
+
+      <header class="case__head">
+        <p class="eyebrow eyebrow--dark">Case study &middot; 02 &middot; Client site</p>
+        <h1 class="case__title">Mohamed Ramadan</h1>
+        <p class="case__lede">Arabic photographer portfolio and gallery, right-to-left, with an admin panel he edits himself.</p>
+        <div class="case__actions">
+          <a class="case__live" href="https://mohamedramdanph.pages.dev" target="_blank" rel="noopener">Open the live site <span aria-hidden="true">&#8599;</span></a>
+        </div>
+        <dl class="case__meta">
+          <div><dt>Role</dt><dd>Front-end and admin, built solo</dd></div>
+          <div><dt>Kind</dt><dd>Client site with a CMS</dd></div>
+          <div><dt>Stack</dt><dd>Supabase, Cloudflare Pages</dd></div>
+          <div><dt>Status</dt><dd>Live</dd></div>
+        </dl>
+      </header>
+
+      <figure class="case__shot">
+        <img src="assets/work-photographer.jpg" alt="Mohamed Ramadan photography site on the live site" loading="lazy" />
+      </figure>
+
+      <div class="case__blocks">
+        <section class="case__block">
+          <p class="case__num">01</p>
+          <div>
+            <h2>The problem</h2>
+            <p>A working photographer needed an Arabic, right-to-left portfolio he could keep current himself: new photos, new reels, new packages and prices, without sending every change to me and waiting for a deploy.</p>
+          </div>
+        </section>
+        <section class="case__block">
+          <p class="case__num">02</p>
+          <div>
+            <h2>What I built</h2>
+            <ul>
+            <li>The archive turns with the scroll and every frame opens its own album.</li>
+            <li>Reels sit in a cinema strip that swipes sideways, each one kept at 9:16 exactly, the centre reel playing muted as it comes in.</li>
+            <li>Packages are cinema tickets with the price as the headline; he sets the prices in the panel, and until he does the site says to ask for a quote instead of showing an invented number.</li>
+            <li>A before-and-after slider shows RAW next to the graded frame, so the retouching is visible.</li>
+            <li>The booking form composes the brief into one WhatsApp message, so nothing gets lost in a half-filled email.</li>
+            <li>Behind it sits an Arabic admin panel: password login, optional two-factor, uploads that compress themselves, and a version history where any earlier save can be restored in one click.</li>
+            <li>Static front end on Cloudflare Pages with the content and media in Supabase, so a content change never needs a redeploy.</li>
+            <li>I also rebuilt the scroll animation after the client reported stutter on his phone: it was measuring page layout every frame. That cut the layout work by 77% and dropped frames by 42%, with the look unchanged.</li>
+            </ul>
+          </div>
+        </section>
+        <section class="case__block">
+          <p class="case__num">03</p>
+          <div>
+            <h2>The stack</h2>
+            <ul class="case__stack"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Supabase</li><li>Cloudflare Pages</li></ul>
+          </div>
+        </section>
+      </div>
+
+      <a class="case__next" href="project-bon-abdo-basha.html">
+        <span>
+          <span class="case__next-label">Next &middot; 03</span>
+          <span class="case__next-name">Bon Abdo Basha</span>
+        </span>
+        <span aria-hidden="true">&#8594;</span>
+      </a>
+    </div>
+    <footer class="foot wrap">
+      <span>&copy; <span id="year">2026</span> Nourhan Ashraf</span>
+      <button class="copy" id="copy-email" data-copy="nourhanagag392003@gmail.com" type="button">Copy email</button>
+    </footer>
+  </section>
+</main>
+
+<script src="script.js?v=55"></script>
+</body>
+</html>
