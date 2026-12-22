@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="style.css?v=51" />
+<link rel="stylesheet" href="style.css?v=52" />
 </head>
 <body>
 
@@ -150,99 +150,75 @@
     </div>
   </section>
 
-  <!-- ── the deck: the projects lying in one plane on a dark floor ── -->
-  <section class="deck" id="deck" aria-label="Selected work, card deck">
-    <div class="deck__floor" aria-hidden="true"></div>
-    <p class="deck__label">Selected work</p>
-    <div class="deck__stage">
-      <a class="deck__card" href="https://tcg-web-nuhh-nourhan392003s-projects.vercel.app/en/" target="_blank" rel="noopener">
-        <span class="deck__shot"><img src="assets/work-khazana.jpg" alt="Khazana TCG storefront" loading="lazy" /></span>
-        <span class="deck__meta"><strong>Khazana TCG</strong><em>Bilingual trading-card store with a Paymob checkout.</em></span>
-      </a>
-      <a class="deck__card" href="https://mohamedramdanph.pages.dev" target="_blank" rel="noopener">
-        <span class="deck__shot"><img src="assets/work-photographer.jpg" alt="Mohamed Ramadan photography site" loading="lazy" /></span>
-        <span class="deck__meta"><strong>Mohamed Ramadan</strong><em>Arabic photographer portfolio and gallery, right-to-left.</em></span>
-      </a>
-      <a class="deck__card" href="https://nourhan392003.github.io/abdo-basha-website/" target="_blank" rel="noopener">
-        <span class="deck__shot"><img src="assets/work-cafe.jpg" alt="Bon Abdo Basha cafe site" loading="lazy" /></span>
-        <span class="deck__meta"><strong>Bon Abdo Basha</strong><em>Cafe site with a menu, hours and a WhatsApp order path.</em></span>
-      </a>
-      <a class="deck__card" href="https://nourhan-portfolio-two.vercel.app/" target="_blank" rel="noopener">
-        <span class="deck__shot"><img src="assets/work-portfolio.jpg" alt="Earlier portfolio site" loading="lazy" /></span>
-        <span class="deck__meta"><strong>The portfolio before this one</strong><em>Hand-written HTML, CSS and JavaScript, with an AI chat backend.</em></span>
-      </a>
-    </div>
-  </section>
-
   <!-- ── work ────────────────────────────────────────────── -->
   <section class="work" id="work">
     <div class="wrap">
       <header class="work__head">
         <p class="eyebrow eyebrow--dark" data-reveal>Selected work</p>
         <h2 class="h2 h2--dark" data-reveal>Things I've shipped</h2>
-        <p class="work__lede" data-reveal>Every card opens the live site. No mockups.</p>
+        <p class="work__lede" data-reveal>Four live sites, all of them open to click. No mockups.</p>
       </header>
 
-      <div class="gallery" id="gallery">
-        <div class="gallery__sticky">
-          <div class="work__grid" id="work-row">
-        <article class="card" data-reveal>
-          <a class="card__shot" href="https://tcg-web-nuhh-nourhan392003s-projects.vercel.app/en/" target="_blank" rel="noopener">
+      <div class="works">
+        <article class="proj" data-reveal>
+          <a class="proj__shot" href="https://tcg-web-nuhh-nourhan392003s-projects.vercel.app/en/" target="_blank" rel="noopener" aria-label="Khazana TCG, open the live site">
             <img src="assets/work-khazana.jpg" alt="Khazana TCG storefront" loading="lazy" />
           </a>
-          <div class="card__body">
-            <h3>Khazana TCG</h3>
-            <p>Trading-card store, bilingual, with a Paymob checkout and a Convex backend.</p>
+          <div class="proj__body">
+            <p class="proj__meta"><span class="proj__num">01</span><span class="proj__kind">Store</span></p>
+            <h3 class="proj__name">Khazana TCG</h3>
+            <p class="proj__line">Bilingual trading-card store with a Paymob checkout and a Convex backend.</p>
             <ul class="chips">
               <li>Next.js</li><li>TypeScript</li><li>Convex</li><li>Paymob</li>
             </ul>
-            <a class="card__link" href="https://tcg-web-nuhh-nourhan392003s-projects.vercel.app/en/" target="_blank" rel="noopener">Open live site <span aria-hidden="true">↗</span></a>
+            <a class="proj__link" href="https://tcg-web-nuhh-nourhan392003s-projects.vercel.app/en/" target="_blank" rel="noopener">Open live site <span aria-hidden="true">&#8599;</span></a>
           </div>
         </article>
 
-        <article class="card" data-reveal>
-          <a class="card__shot" href="https://mohamedramdanph.pages.dev" target="_blank" rel="noopener">
+        <article class="proj" data-reveal>
+          <a class="proj__shot" href="https://mohamedramdanph.pages.dev" target="_blank" rel="noopener" aria-label="Mohamed Ramadan photography site, open the live site">
             <img src="assets/work-photographer.jpg" alt="Mohamed Ramadan photography site" loading="lazy" />
           </a>
-          <div class="card__body">
-            <h3>Mohamed Ramadan</h3>
-            <p>Arabic photographer portfolio and gallery, right-to-left, with an admin panel.</p>
+          <div class="proj__body">
+            <p class="proj__meta"><span class="proj__num">02</span><span class="proj__kind">Client site</span></p>
+            <h3 class="proj__name">Mohamed Ramadan</h3>
+            <p class="proj__line">Arabic photographer portfolio and gallery, right-to-left, with an admin panel he edits himself.</p>
             <ul class="chips">
-              <li>HTML/CSS</li><li>JavaScript</li><li>RTL</li><li>Cloudflare</li>
+              <li>HTML/CSS</li><li>JavaScript</li><li>Supabase</li><li>Cloudflare</li>
             </ul>
-            <a class="card__link" href="https://mohamedramdanph.pages.dev" target="_blank" rel="noopener">Open live site <span aria-hidden="true">↗</span></a>
+            <a class="proj__link" href="https://mohamedramdanph.pages.dev" target="_blank" rel="noopener">Open live site <span aria-hidden="true">&#8599;</span></a>
           </div>
         </article>
 
-        <article class="card" data-reveal>
-          <a class="card__shot" href="https://nourhan392003.github.io/abdo-basha-website/" target="_blank" rel="noopener">
+        <article class="proj" data-reveal>
+          <a class="proj__shot" href="https://nourhan392003.github.io/abdo-basha-website/" target="_blank" rel="noopener" aria-label="Bon Abdo Basha cafe site, open the live site">
             <img src="assets/work-cafe.jpg" alt="Bon Abdo Basha cafe site" loading="lazy" />
           </a>
-          <div class="card__body">
-            <h3>Bon Abdo Basha</h3>
-            <p>Cafe site with a menu, opening hours and a WhatsApp order path.</p>
+          <div class="proj__body">
+            <p class="proj__meta"><span class="proj__num">03</span><span class="proj__kind">Cafe site</span></p>
+            <h3 class="proj__name">Bon Abdo Basha</h3>
+            <p class="proj__line">Cafe site with a searchable menu, opening hours and a WhatsApp order path.</p>
             <ul class="chips">
-              <li>HTML/CSS</li><li>JavaScript</li><li>Responsive</li>
+              <li>HTML/CSS</li><li>JavaScript</li><li>GSAP</li><li>Responsive</li>
             </ul>
-            <a class="card__link" href="https://nourhan392003.github.io/abdo-basha-website/" target="_blank" rel="noopener">Open live site <span aria-hidden="true">↗</span></a>
+            <a class="proj__link" href="https://nourhan392003.github.io/abdo-basha-website/" target="_blank" rel="noopener">Open live site <span aria-hidden="true">&#8599;</span></a>
           </div>
         </article>
 
-        <article class="card" data-reveal>
-          <a class="card__shot" href="https://nourhan-portfolio-two.vercel.app/" target="_blank" rel="noopener">
+        <article class="proj" data-reveal>
+          <a class="proj__shot" href="https://nourhan-portfolio-two.vercel.app/" target="_blank" rel="noopener" aria-label="The portfolio before this one, open the live site">
             <img src="assets/work-portfolio.jpg" alt="Earlier portfolio site" loading="lazy" />
           </a>
-          <div class="card__body">
-            <h3>The portfolio before this one</h3>
-            <p>Hand-written HTML, CSS and JavaScript, with an AI chat backend on Vercel.</p>
+          <div class="proj__body">
+            <p class="proj__meta"><span class="proj__num">04</span><span class="proj__kind">Own site</span></p>
+            <h3 class="proj__name">The portfolio before this one</h3>
+            <p class="proj__line">Hand-written HTML, CSS and JavaScript, with an AI chat backend on Vercel.</p>
             <ul class="chips">
               <li>Vanilla JS</li><li>Vercel</li><li>Gemini API</li>
             </ul>
-            <a class="card__link" href="https://nourhan-portfolio-two.vercel.app/" target="_blank" rel="noopener">Open live site <span aria-hidden="true">↗</span></a>
+            <a class="proj__link" href="https://nourhan-portfolio-two.vercel.app/" target="_blank" rel="noopener">Open live site <span aria-hidden="true">&#8599;</span></a>
           </div>
         </article>
-          </div>
-        </div>
       </div>
     </div>
   </section>
@@ -278,22 +254,36 @@
         <p class="eyebrow" data-reveal>Tools</p>
         <h2 class="h2" data-reveal>The stack, in your hands</h2>
       </header>
-      <ul class="stack__field" data-reveal>
-        <li class="pill pill--lg">Next.js</li>
-        <li class="pill">React</li>
-        <li class="pill pill--lg">TypeScript</li>
-        <li class="pill">Tailwind</li>
-        <li class="pill pill--lg">Convex</li>
-        <li class="pill">Supabase</li>
-        <li class="pill pill--lg">Node.js</li>
-        <li class="pill">JavaScript</li>
-        <li class="pill pill--lg">Git</li>
-        <li class="pill">Clerk</li>
-        <li class="pill pill--lg">Paymob</li>
-        <li class="pill">Figma</li>
-        <li class="pill">Vercel</li>
-        <li class="pill">REST APIs</li>
-      </ul>
+      <div class="skillgrid">
+        <section class="skillgrp" data-reveal>
+          <h3 class="skillgrp__name">Front-end</h3>
+          <p class="skillgrp__line">Bilingual interfaces, right-to-left included.</p>
+          <ul class="skillgrp__list">
+            <li>React</li><li>Next.js</li><li>TypeScript</li><li>JavaScript</li><li>Tailwind</li><li>HTML &amp; CSS</li>
+          </ul>
+        </section>
+        <section class="skillgrp" data-reveal>
+          <h3 class="skillgrp__name">Back end &amp; data</h3>
+          <p class="skillgrp__line">The APIs, auth and database behind the screens.</p>
+          <ul class="skillgrp__list">
+            <li>Node.js</li><li>Convex</li><li>Supabase</li><li>Clerk</li><li>REST APIs</li>
+          </ul>
+        </section>
+        <section class="skillgrp" data-reveal>
+          <h3 class="skillgrp__name">Commerce</h3>
+          <p class="skillgrp__line">Cart, checkout and payment, end to end.</p>
+          <ul class="skillgrp__list">
+            <li>Paymob</li><li>Checkout flows</li><li>Cart state</li><li>Order handoff</li>
+          </ul>
+        </section>
+        <section class="skillgrp" data-reveal>
+          <h3 class="skillgrp__name">Ship &amp; design</h3>
+          <p class="skillgrp__line">From the Figma file to a deploy that stays up.</p>
+          <ul class="skillgrp__list">
+            <li>Git</li><li>Vercel</li><li>Cloudflare</li><li>Figma</li>
+          </ul>
+        </section>
+      </div>
     </div>
   </section>
 
@@ -392,6 +382,6 @@
   <span class="toast__dot" aria-hidden="true"></span><span id="toast-msg">Copied</span>
 </div>
 
-<script src="script.js?v=50"></script>
+<script src="script.js?v=52"></script>
 </body>
 </html>

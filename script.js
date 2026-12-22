@@ -184,6 +184,7 @@
   (function () {
     var fixed = document.getElementById('guide-fixed');
     var seq = document.querySelector('.panelseq');
+    var workSec = document.querySelector('.work');
     var secs = [].slice.call(document.querySelectorAll('main > section')).filter(function (s) {
       return !s.classList.contains('hero') && !s.classList.contains('panelseq') && !s.classList.contains('deck');
     });
@@ -231,6 +232,12 @@
       if (seq) {
         var sr = seq.getBoundingClientRect();
         if (sr.top < vh * 0.5 && sr.bottom > vh * 0.5) on = false;
+      }
+      /* the work grid runs the full width of the page, so the floating copy
+         would stand on the first card; it steps aside for that section only */
+      if (workSec) {
+        var wr = workSec.getBoundingClientRect();
+        if (wr.top < vh * 0.82 && wr.bottom > vh * 0.18) on = false;
       }
       fixed.classList.toggle('is-on', on);
     }

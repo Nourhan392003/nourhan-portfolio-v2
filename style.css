@@ -683,80 +683,6 @@ main > section.rise-sec::before {
    the projects lie in one shared perspective plane; the active card
    comes forward and flattens, the ones behind it recede up-left and dim.
    The cream work card then rises over this floor — the closing beat. */
-.deck {
-  position: relative;
-  min-height: 100vh;
-  overflow-x: clip;
-  background:
-    radial-gradient(120% 70% at 50% 4%, #0b1020 0%, #06080f 52%, #03040a 100%);
-  color: #e9eaf3;
-  padding: 0;
-}
-.deck__label {
-  position: absolute; left: 34px; top: 30px; z-index: 6;
-  margin: 0; font-size: 10.5px; letter-spacing: 0.24em; text-transform: uppercase;
-  color: rgba(233, 234, 243, 0.4);
-}
-.deck__stage {
-  position: sticky; top: 0; height: 100vh; height: 100svh;
-  overflow: hidden; overflow: clip;
-  perspective: 1500px; perspective-origin: 50% 46%;
-}
-/* a light pool on the floor under the cards, so the space around them reads
-   as a floor rather than as emptiness */
-.deck__stage::after {
-  content: ""; position: absolute; left: 50%; top: 52%;
-  width: 140%; aspect-ratio: 2 / 1; transform: translate(-50%, 0);
-  background: radial-gradient(50% 50% at 50% 50%, rgba(150, 165, 255, 0.17), rgba(150, 165, 255, 0.06) 45%, transparent 72%);
-  pointer-events: none; z-index: 0;
-}
-.deck__card {
-  position: absolute; left: 50%; top: 50%;
-  width: min(54vw, 780px);
-  display: block;
-  transform-style: preserve-3d; backface-visibility: hidden;
-  will-change: transform, opacity;
-}
-/* the screenshot is the card; the name and description sit on the floor
-   below it, in the same plane, aligned to the card's left edge */
-.deck__shot {
-  display: block; aspect-ratio: 16 / 10;
-  border-radius: 16px; overflow: hidden;
-  background: #0b0e1c;
-  box-shadow: 0 46px 90px rgba(0, 0, 0, 0.66), 0 0 0 1px rgba(255, 255, 255, 0.07);
-}
-.deck__shot img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
-.deck__meta {
-  position: relative; z-index: 3;
-  display: flex; flex-direction: column; gap: 5px;
-  margin: 18px 0 0; padding: 8px 10px 10px;
-  border-radius: 10px;
-  background: linear-gradient(180deg, rgba(4, 6, 14, 0) 0%, rgba(4, 6, 14, 0.86) 26%, rgba(4, 6, 14, 0.96) 100%);
-}
-.deck__meta strong {
-  font-size: 12px; font-weight: 600; letter-spacing: 0.15em;
-  text-transform: uppercase; color: #f2f3f8;
-}
-.deck__meta em {
-  font-style: normal; font-size: 12.5px; color: rgba(233, 234, 243, 0.6);
-  max-width: 34ch; overflow-wrap: anywhere;
-}
-@media (max-width: 759px) {
-  .deck__card { width: 80vw; }
-  .deck__shot { aspect-ratio: 16 / 11; border-radius: 14px; }
-  .deck__label { left: 20px; top: 18px; font-size: 9.5px; letter-spacing: 0.2em; }
-  .deck__stage { perspective: 1100px; perspective-origin: 50% 40%; }
-  .deck__stage::after { top: 62%; width: 190%; }
-  .deck__meta { margin-top: 10px; padding: 9px 12px 11px; border-radius: 12px; }
-  .deck__meta strong { font-size: 11.5px; letter-spacing: 0.13em; }
-  .deck__meta em { font-size: 11.5px; max-width: 26ch; line-height: 1.35; }
-}
-
-/* the cream card has to start rising while the deck's last card is still on
-   screen, the way the reference does. Without this the last beat scrolls
-   away and leaves a stretch of empty floor before the cream card arrives. */
-.deck + .work { margin-top: -25vh; }
-
 /* ── work (light) ─────────────────────────────────────────── */
 .work {
   background: var(--paper);
@@ -768,32 +694,15 @@ main > section.rise-sec::before {
 .work__head { max-width: 60ch; margin-bottom: 46px; }
 .work__lede { color: #5b5f70; margin: 0; }
 
-.gallery { position: relative; overflow: clip; }
-.gallery__sticky { position: sticky; top: 0; }
-/* curved stage: cards sit on an arc in 3D and swing through it as you scroll */
-.gallery--arc .work__grid {
-  display: block;
-  width: 100%;
-  padding: 0;
-  perspective: 1100px;
-  perspective-origin: 50% 50%;
+/* one card system for all four projects: same frame, same ratio, same gap,
+   so the eye reads a grid instead of a scatter of tilted screenshots */
+.works {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 30px;
+  align-items: stretch;
 }
-.gallery--arc .work__grid > .card {
-  position: absolute;
-  left: 50%; top: 50%;
-  margin: 0;
-  transform: translate(-50%, -50%);
-  will-change: transform, opacity;
-  backface-visibility: hidden;
-}
-.work__grid {
-  display: flex; gap: 26px;
-  width: max-content;
-  padding: 12px 0 28px;
-  will-change: transform;
-}
-.work__grid > .card { width: min(46vw, 520px); flex: 0 0 auto; }
-.card {
+.proj {
   background: #fffdf8;
   border: 1px solid rgba(20, 22, 31, 0.1);
   border-radius: var(--r);
@@ -801,49 +710,70 @@ main > section.rise-sec::before {
   display: flex; flex-direction: column;
   transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
-.card:hover { transform: translateY(-4px); box-shadow: 0 24px 50px rgba(20, 22, 31, 0.12); }
-.card__shot { display: block; aspect-ratio: 16 / 10; overflow: hidden; background: #0d1024; }
-.card__shot img { width: 100%; height: 100%; object-fit: cover; object-position: top center; transition: transform 0.5s ease; }
-.card:hover .card__shot img { transform: scale(1.03); }
-.card__body { padding: 22px 24px 24px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
-.card__body h3 {
-  margin: 0; font-family: var(--serif); font-weight: 500; font-size: 1.32rem;
-  letter-spacing: -0.01em;
+.proj:hover { transform: translateY(-4px); box-shadow: 0 24px 50px rgba(20, 22, 31, 0.12); }
+.proj__shot { display: block; aspect-ratio: 16 / 10; overflow: hidden; background: #0d1024; }
+.proj__shot img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; transition: transform 0.5s ease; }
+.proj:hover .proj__shot img { transform: scale(1.03); }
+.proj__body { padding: 20px 24px 22px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.proj__meta {
+  margin: 0; display: flex; align-items: baseline; gap: 10px;
+  font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase;
+  color: #8b8fa3;
 }
-.card__body p { margin: 0; color: #55596a; font-size: 14.5px; }
-.chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 0; padding: 0; list-style: none; }
+.proj__num { color: #1d2a6b; font-weight: 600; font-variant-numeric: tabular-nums; }
+.proj__kind { position: relative; padding-left: 10px; }
+.proj__kind::before { content: ""; position: absolute; left: 0; top: 50%; width: 4px; height: 1px; background: #c2c5d2; }
+.proj__name {
+  margin: 0; font-family: var(--serif); font-weight: 500; font-size: 1.42rem;
+  letter-spacing: -0.01em; line-height: 1.1;
+}
+.proj__line { margin: 0; color: #55596a; font-size: 14.5px; line-height: 1.5; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 0; padding: 0; list-style: none; }
 .chips li {
   font-size: 11px; letter-spacing: 0.04em; padding: 4px 9px; border-radius: 999px;
   background: rgba(20, 22, 31, 0.06); color: #3d4152;
 }
-.card__link {
-  margin-top: auto; padding-top: 8px;
+.proj__link {
+  margin-top: auto; padding-top: 14px;
   font-size: 13px; font-weight: 500; color: #1d2a6b;
   display: inline-flex; gap: 6px; align-items: center;
 }
-.card__link:hover { color: var(--accent); }
+.proj__link:hover { color: var(--accent); }
 
 /* ── stack ────────────────────────────────────────────────── */
 .stack { padding: 110px 0; background: linear-gradient(180deg, #05070f, #080c1d 60%, #05070f); }
 .stack__head { max-width: 40ch; margin-bottom: 54px; }
-.stack__field {
+/* four named groups: each one says what she does with the tools, so the
+   section reads as a skill set and not as a cloud of tags */
+.skillgrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 30px;
+}
+.skillgrp {
+  border-top: 1px solid rgba(233, 234, 243, 0.18);
+  padding-top: 18px;
+}
+.skillgrp__name {
+  margin: 0; font-family: var(--serif); font-weight: 500;
+  font-size: 1.22rem; letter-spacing: -0.01em; color: #f4f2ff;
+}
+.skillgrp__line {
+  margin: 8px 0 16px; font-size: 13.5px; line-height: 1.5;
+  color: rgba(233, 234, 243, 0.62);
+}
+.skillgrp__list {
   list-style: none; margin: 0; padding: 0;
-  display: flex; flex-wrap: wrap; gap: 14px;
+  display: flex; flex-wrap: wrap; gap: 7px 14px;
 }
-.pill {
-  display: inline-flex; align-items: center; justify-content: center;
-  padding: 14px 22px; border-radius: 999px;
-  border: 1px solid rgba(233, 234, 243, 0.16);
-  background: rgba(124, 140, 255, 0.07);
-  font-size: 14px; color: #dfe2f2;
-  transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+.skillgrp__list li {
+  font-size: 12.5px; letter-spacing: 0.02em; color: #dfe2f2;
+  position: relative;
 }
-.pill--lg {
-  padding: 20px 30px; font-family: var(--serif); font-size: 1.1rem;
-  background: rgba(124, 140, 255, 0.13);
-  border-color: rgba(124, 140, 255, 0.32);
+.skillgrp__list li::before {
+  content: ""; display: inline-block; width: 3px; height: 3px; border-radius: 50%;
+  background: rgba(124, 140, 255, 0.75); margin-right: 7px; vertical-align: middle;
 }
-.pill:hover { transform: translateY(-4px) rotate(-1deg); background: rgba(124, 140, 255, 0.2); }
 
 /* ── journey ──────────────────────────────────────────────── */
 .journey { padding: 100px 0 110px; background: var(--ink); }
@@ -939,11 +869,14 @@ main > section.rise-sec::before {
   .hero__floor { height: 22%; }
   /* the hero copy must be readable on first paint, not waiting on a scroll-triggered reveal */
   .hero [data-reveal] { opacity: 1; transform: none; transition: none; }
-  .work__grid > .card { width: min(80vw, 420px); }
   .about__grid { grid-template-columns: 1fr; gap: 34px; }
   .about__accent { justify-content: flex-start; }
   .about__accent img { width: 150px; }
-  .work__grid { grid-template-columns: 1fr; }
+  .works { grid-template-columns: 1fr; gap: 20px; }
+  .proj__body { padding: 18px 20px 20px; }
+  .proj__name { font-size: 1.3rem; }
+  .skillgrid { grid-template-columns: 1fr 1fr; gap: 24px 20px; }
+  .skillgrp__line { font-size: 13px; margin: 6px 0 12px; }
   .journey__grid { grid-template-columns: 1fr; gap: 30px; }
   /* phone: the card keeps its arch, the cap is a share of the panel width
      rather than a semicircle, so it never eats a fifth of the screen */
@@ -1008,7 +941,6 @@ main > section.rise-sec::before {
   .about, .journey { padding: 74px 0; }
   .work { padding: 74px 0 84px; border-radius: 24px 24px 0 0; }
   .stack { padding: 80px 0; }
-  .pill--lg { padding: 16px 22px; font-size: 1rem; }
   .contact { padding-top: 80px; }
   .contact__row { grid-template-columns: 1fr auto; gap: 4px 12px; padding: 18px 0; }
   .contact__label { grid-column: 1 / -1; }
@@ -1125,70 +1057,5 @@ main > section.rise-sec::before {
   }
 }
 
-/* ── the floor ───────────────────────────────────────────────
-   The deck stands on a ground plane: a dark surface with the
-   horizon high in the frame, so the cards read as standing on
-   something rather than floating. It is a sibling of the 3D
-   stage, painted behind it, never inside it. */
-.deck__floor {
-  position: sticky;
-  top: 0;
-  overflow: hidden;
-  height: 100vh; height: 100svh;
-  margin-bottom: -100vh; margin-bottom: -100svh;
-  pointer-events: none;
-  z-index: 0;
-  background:
-    radial-gradient(60% 20% at 50% 27%, rgba(150, 170, 245, 0.22), rgba(150, 170, 245, 0) 74%),
-    radial-gradient(120% 34% at 50% 30%, rgba(96, 116, 186, 0.14), rgba(96, 116, 186, 0) 76%),
-    linear-gradient(180deg,
-      rgba(3, 4, 10, 0) 0%,
-      rgba(4, 5, 12, 0.72) 24%,
-      rgba(10, 13, 24, 0.96) 27.6%,
-      #0d1322 30%,
-      #0b101d 46%,
-      #070a13 68%,
-      #03040a 100%);
-}
-.deck__floor::before {
-  content: "";
-  position: absolute;
-  left: 50%;
-  top: 28%;
-  width: 260vw;
-  height: 2px;
-  transform: translateX(-50%);
-  background: linear-gradient(90deg, rgba(185, 200, 255, 0) 0%, rgba(185, 200, 255, 0.55) 26%, rgba(200, 214, 255, 0.72) 50%, rgba(185, 200, 255, 0.55) 74%, rgba(185, 200, 255, 0) 100%);
-  box-shadow: 0 0 18px 4px rgba(120, 150, 235, 0.28);
-}
-.deck__floor::after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  top: 28%;
-  width: 150vw;
-  height: 46vh;
-  transform: translateX(-50%);
-  background: radial-gradient(50% 60% at 50% 0%, rgba(120, 140, 210, 0.1), rgba(120, 140, 210, 0) 70%);
-}
-.deck__stage { z-index: 1; }
-
-/* the floor reflection: a flipped copy of each card under it */
-.deck__mirror {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: min(54vw, 780px);
-  display: block;
-  pointer-events: none;
-  transform-style: preserve-3d;
-  will-change: transform, opacity;
-  filter: saturate(0.85) brightness(0.85);
-  z-index: 0;
-  -webkit-mask-image: linear-gradient(to top, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0) 62%);
-  mask-image: linear-gradient(to top, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0) 62%);
-}
-@media (max-width: 759px) {
-  .deck__mirror { width: 80vw; }
 }
 
