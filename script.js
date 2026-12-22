@@ -952,10 +952,12 @@
 
 
   /* ── the journey dial ─────────────────────────────────────
-     The ring turns to the year of the entry nearest the middle of the
-     screen, and the big year changes with it. Decoration only: the list
-     beside it carries the content, and with reduced motion the ring does
-     not turn at all. */
+     The ring turns with the scroll: its angle is the section's progress
+     through the screen, so the ticks, the dot and the year labels travel all
+     the way round instead of snapping between two positions. The face shows
+     the year and caption of whichever entry is nearest the middle of the
+     screen. Decoration only: the list beside it carries the content, and with
+     reduced motion the ring stays still. */
   (function () {
     var sec = document.querySelector('.journey');
     if (!sec) return;
@@ -964,13 +966,9 @@
     if (!dial || !entries.length) return;
     var yearEl = dial.querySelector('.dial__year');
     var capEl = dial.querySelector('.dial__cap');
-    var labels = [].slice.call(sec.querySelectorAll('.dial__years li'));
-    var index = {};
-    labels.forEach(function (li, i) {
-      index[li.textContent.trim()] = i;
-    });
-    var step = labels.length ? 360 / labels.length : 0;
     var current = -1;
+    var TURN = 300;          /* degrees of travel across the whole section */
+    var lastTurn = null;
 
     function show(i) {
       if (i === current) return;
@@ -978,19 +976,25 @@
       entries.forEach(function (e, j) { e.classList.toggle('is-active', j === i); });
       var y = entries[i].getAttribute('data-year');
       var cap = entries[i].getAttribute('data-cap');
-      if (y && index[y] !== undefined && !reduced) {
-        dial.style.setProperty('--turn', (-index[y] * step) + 'deg');
-      }
-      if (y) { if (yearEl.textContent !== y) yearEl.textContent = y; }
-      else if (yearEl.textContent !== '\u2014') yearEl.textContent = '\u2014';
+      if (y && yearEl.textContent !== y) yearEl.textContent = y;
       if (cap && capEl.textContent !== cap) capEl.textContent = cap;
     }
 
     function measure() {
-      var mid = window.innerHeight * 0.5, best = 0, bestGap = Infinity;
+      var r = sec.getBoundingClientRect();
+      var vh = window.innerHeight || 800;
+      /* 0 when the section's top reaches the middle of the screen, 1 when its
+         bottom leaves it: the ring turns the whole way as you read past it */
+      var p = (vh * 0.5 - r.top) / Math.max(1, r.height);
+      p = Math.max(0, Math.min(1, p));
+      if (!reduced) {
+        var turn = (-TURN * p).toFixed(1) + 'deg';
+        if (turn !== lastTurn) { dial.style.setProperty('--turn', turn); lastTurn = turn; }
+      }
+      var mid = vh * 0.5, best = 0, bestGap = Infinity;
       entries.forEach(function (e, i) {
-        var r = e.getBoundingClientRect();
-        var d = Math.abs((r.top + r.bottom) / 2 - mid);
+        var b = e.getBoundingClientRect();
+        var d = Math.abs((b.top + b.bottom) / 2 - mid);
         if (d < bestGap) { bestGap = d; best = i; }
       });
       show(best);

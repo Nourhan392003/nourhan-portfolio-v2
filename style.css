@@ -2105,7 +2105,6 @@ body.is-case .nav { background: rgba(5, 7, 15, 0.92); border-bottom-color: var(-
   -webkit-mask: radial-gradient(closest-side, transparent 92%, #000 93%);
           mask: radial-gradient(closest-side, transparent 92%, #000 93%);
   transform: rotate(var(--turn));
-  transition: transform 0.75s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 .dial__marker {
   position: absolute; left: 50%; top: -7px; width: 2px; height: 18px; margin-left: -1px;
@@ -2114,7 +2113,6 @@ body.is-case .nav { background: rgba(5, 7, 15, 0.92); border-bottom-color: var(-
 .dial__years {
   position: absolute; inset: 22px; margin: 0; padding: 0; list-style: none;
   transform: rotate(var(--turn));
-  transition: transform 0.75s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 .dial__years li {
   position: absolute; inset: 0;
@@ -2125,6 +2123,12 @@ body.is-case .nav { background: rgba(5, 7, 15, 0.92); border-bottom-color: var(-
 .dial__years li span {
   padding-top: 12px;
   transform: rotate(calc(-1 * var(--a, 0deg) - var(--turn, 0deg)));
+}
+.dial__dot { position: absolute; inset: 0; transform: rotate(var(--turn)); }
+.dial__dot::before {
+  content: ""; position: absolute; left: 50%; top: 24px;
+  width: 9px; height: 9px; margin-left: -4.5px; border-radius: 50%;
+  background: var(--accent-3);
 }
 .dial__face {
   position: absolute; inset: 27%; border-radius: 50%;
