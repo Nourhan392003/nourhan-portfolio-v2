@@ -2306,18 +2306,23 @@ html[data-theme="light"] .nav.is-warm .brand__face { border-color: rgba(20, 22, 
 }
 .cord:active { cursor: grabbing; }
 .cord__line {
-  display: block; width: 1px; height: 74px;
-  background: linear-gradient(180deg, rgba(var(--fg-rgb), 0.04), rgba(var(--fg-rgb), 0.55));
+  display: block; width: 5px; height: 74px; border-radius: 3px;
+  /* a rope, not a hairline: a bright core with a twist running down it */
+  background:
+    repeating-linear-gradient(26deg, rgba(255, 255, 255, 0.16) 0 2px, rgba(255, 255, 255, 0) 2px 7px),
+    linear-gradient(90deg, rgba(var(--fg-rgb), 0.20), rgba(var(--fg-rgb), 0.88) 45%, rgba(var(--fg-rgb), 0.30));
+  box-shadow: 0 0 12px rgba(var(--fg-rgb), 0.18);
   transform-origin: top center;
   transition: transform 0.5s cubic-bezier(0.2, 1.5, 0.4, 1);
 }
 .cord__bead {
-  display: block; width: 17px; height: 17px; margin-top: -1px; border-radius: 50%;
-  background:
-    radial-gradient(circle at 34% 30%, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0) 46%),
-    radial-gradient(circle at 50% 50%, #f6efdc 0%, #d9cdb2 58%, #b9ab8c 100%);
-  box-shadow: 0 0 0 1px rgba(var(--fg-rgb), 0.18), 0 6px 16px rgba(246, 239, 220, 0.35), 0 0 22px rgba(246, 239, 220, 0.45);
-  transition: transform 0.5s cubic-bezier(0.2, 1.5, 0.4, 1), background 0.3s ease, box-shadow 0.3s ease;
+  /* the handle: a warm ring on the end of the rope, the way a pull cord ends */
+  display: block; width: 26px; height: 26px; margin-top: 2px; border-radius: 50%;
+  border: 5px solid #efe4c8;
+  background: radial-gradient(circle at 50% 50%, rgba(246, 239, 220, 0.30), rgba(246, 239, 220, 0) 72%);
+  box-shadow: 0 0 0 1px rgba(20, 18, 30, 0.35), inset 0 -2px 3px rgba(150, 132, 96, 0.5),
+              0 5px 14px rgba(0, 0, 0, 0.45), 0 0 20px rgba(246, 239, 220, 0.40);
+  transition: transform 0.5s cubic-bezier(0.2, 1.5, 0.4, 1), border-color 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
 }
 /* while it is being pulled the cord follows the finger with no easing */
 .cord.is-pulling .cord__line { transform: scaleY(var(--stretch, 1)); transition: none; }
@@ -2325,13 +2330,16 @@ html[data-theme="light"] .nav.is-warm .brand__face { border-color: rgba(20, 22, 
 
 /* in the light theme the bead is dark smoked glass */
 html[data-theme="light"] .cord__line {
-  background: linear-gradient(180deg, rgba(20, 22, 31, 0.05), rgba(20, 22, 31, 0.45));
+  background:
+    repeating-linear-gradient(26deg, rgba(255, 255, 255, 0.30) 0 2px, rgba(255, 255, 255, 0) 2px 7px),
+    linear-gradient(90deg, rgba(20, 22, 31, 0.12), rgba(20, 22, 31, 0.62) 42%, rgba(20, 22, 31, 0.22));
+  box-shadow: 0 0 10px rgba(20, 22, 31, 0.10);
 }
 html[data-theme="light"] .cord__bead {
-  background:
-    radial-gradient(circle at 34% 30%, rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0) 46%),
-    radial-gradient(circle at 50% 50%, #3b3f52 0%, #22263a 58%, #12141f 100%);
-  box-shadow: 0 0 0 1px rgba(20, 22, 31, 0.22), 0 6px 16px rgba(18, 20, 31, 0.3), 0 0 18px rgba(18, 20, 31, 0.25);
+  border-color: #3b3f52;
+  background: radial-gradient(circle at 50% 50%, rgba(20, 22, 31, 0.22), rgba(20, 22, 31, 0) 72%);
+  box-shadow: 0 0 0 1px rgba(20, 22, 31, 0.28), inset 0 -2px 3px rgba(8, 10, 18, 0.6),
+              0 5px 12px rgba(20, 22, 31, 0.28), 0 0 16px rgba(20, 22, 31, 0.20);
 }
 
 /* the disc that floods the page */
@@ -2353,10 +2361,19 @@ html[data-theme="light"] .cord__bead {
   .theme-wipe.is-on { animation-duration: 0.01s; }
   .cord__line, .cord__bead { transition-duration: 0.01s; }
 }
+/* a slow sway, so the eye finds it at rest */
+@keyframes cordSway {
+  0%, 100% { transform: rotate(-1.7deg); }
+  50%      { transform: rotate(1.7deg); }
+}
+.cord { animation: cordSway 6.5s ease-in-out infinite; transform-origin: 50% 0; }
+.cord.is-pulling { animation: none; }
+@media (prefers-reduced-motion: reduce) { .cord { animation: none; } }
+
 @media (max-width: 900px) {
   .cord { top: 72px; right: 2px; width: 56px; height: 92px; }
-  .cord__line { height: 58px; }
-  .cord__bead { width: 16px; height: 16px; }
+  .cord__line { height: 56px; width: 4px; }
+  .cord__bead { width: 24px; height: 24px; border-width: 4.5px; }
 }
 
 /* ── contact rows: nothing clipped, at any width ─────────────
