@@ -950,6 +950,64 @@
     io.observe(field);
   })();
 
+
+  /* ── the journey dial ─────────────────────────────────────
+     The ring turns to the year of the entry nearest the middle of the
+     screen, and the big year changes with it. Decoration only: the list
+     beside it carries the content, and with reduced motion the ring does
+     not turn at all. */
+  (function () {
+    var sec = document.querySelector('.journey');
+    if (!sec) return;
+    var dial = sec.querySelector('.dial');
+    var entries = [].slice.call(sec.querySelectorAll('.jentry'));
+    if (!dial || !entries.length) return;
+    var yearEl = dial.querySelector('.dial__year');
+    var capEl = dial.querySelector('.dial__cap');
+    var labels = [].slice.call(sec.querySelectorAll('.dial__years li'));
+    var index = {};
+    labels.forEach(function (li, i) {
+      index[li.textContent.trim()] = i;
+    });
+    var step = labels.length ? 360 / labels.length : 0;
+    var current = -1;
+
+    function show(i) {
+      if (i === current) return;
+      current = i;
+      entries.forEach(function (e, j) { e.classList.toggle('is-active', j === i); });
+      var y = entries[i].getAttribute('data-year');
+      var cap = entries[i].getAttribute('data-cap');
+      if (y && index[y] !== undefined && !reduced) {
+        dial.style.setProperty('--turn', (-index[y] * step) + 'deg');
+      }
+      if (y) { if (yearEl.textContent !== y) yearEl.textContent = y; }
+      else if (yearEl.textContent !== '\u2014') yearEl.textContent = '\u2014';
+      if (cap && capEl.textContent !== cap) capEl.textContent = cap;
+    }
+
+    function measure() {
+      var mid = window.innerHeight * 0.5, best = 0, bestGap = Infinity;
+      entries.forEach(function (e, i) {
+        var r = e.getBoundingClientRect();
+        var d = Math.abs((r.top + r.bottom) / 2 - mid);
+        if (d < bestGap) { bestGap = d; best = i; }
+      });
+      show(best);
+    }
+
+    var queued = false;
+    function onScroll() {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(function () { queued = false; measure(); });
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    show(0);
+    measure();
+  })();
+
   /* ── year ───────────────────────────────────────────────── */
   var year = document.getElementById('year');
   if (year) year.textContent = String(new Date().getFullYear());
