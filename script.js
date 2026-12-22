@@ -1069,9 +1069,17 @@
         var vr = v.getBoundingClientRect();
         if (vr.width) x = vr.left + vr.width * 0.88;
       }
-      var clearRight = vw <= 900 ? 88 : 10;   /* keep off the menu button */
-      x = Math.min(x - w / 2, vw - w - clearRight);
-      x = Math.max(6, x);
+      x = x - w / 2;
+      /* never let it hang over the nav's own controls: if the column would
+         touch the CV pill or the menu button, step it to their left */
+      var ctrls = [document.querySelector('.nav__cv'), document.getElementById('burger')];
+      for (var i = 0; i < ctrls.length; i++) {
+        var c = ctrls[i];
+        if (!c || c.offsetParent === null || !c.getBoundingClientRect().width) continue;
+        var cr = c.getBoundingClientRect();
+        if (x + w > cr.left - 8 && x < cr.right + 8) x = cr.left - w - 10;
+      }
+      x = Math.max(6, Math.min(x, vw - w - 6));
       btn.style.left = Math.round(x) + 'px';
       btn.style.top = '0px';
     }
@@ -1080,6 +1088,8 @@
     window.addEventListener('orientationchange', place, { passive: true });
     var hv = document.getElementById('hero-video');
     if (hv) { hv.addEventListener('loadedmetadata', place); window.addEventListener('load', place); }
+    window.setTimeout(place, 500);
+    window.setTimeout(place, 1600);
 
     btn.setAttribute('aria-pressed', current() === 'light' ? 'true' : 'false');
   })();
