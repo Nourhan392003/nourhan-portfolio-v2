@@ -932,6 +932,24 @@
     });
   })();
 
+
+  /* ── the skill bubbles drop onto the dome ─────────────────
+     They fall into place when the field first comes into view, once.
+     With reduced motion (or no observer) they are simply already there. */
+  (function () {
+    var field = document.querySelector('.bubfield');
+    if (!field) return;
+    if (reduced || !('IntersectionObserver' in window)) return;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        field.classList.add('is-dropping');
+        io.disconnect();
+      });
+    }, { rootMargin: '0px 0px -12% 0px', threshold: 0.2 });
+    io.observe(field);
+  })();
+
   /* ── year ───────────────────────────────────────────────── */
   var year = document.getElementById('year');
   if (year) year.textContent = String(new Date().getFullYear());
