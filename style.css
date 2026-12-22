@@ -789,11 +789,28 @@ main > section.rise-sec::before {
    drifts a little, and the whole field scales with the page width */
 .bubfield {
   position: relative; container-type: inline-size;
-  width: 100%; aspect-ratio: 100 / 42;
+  width: 100%; aspect-ratio: 100 / 40;
   margin: 0; padding: 0; list-style: none;
+}
+/* the curved floor the bubbles rest on: a wide dome rising out of the
+   bottom of the field, its crest running under the bubble band */
+.stack__dome {
+  position: absolute;
+  left: -22%; right: -22%; bottom: -8%; height: 66%;
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+  background:
+    linear-gradient(180deg,
+      rgba(200, 208, 255, 0.34) 0%,
+      rgba(200, 208, 255, 0.20) 34%,
+      rgba(200, 208, 255, 0.10) 66%,
+      rgba(200, 208, 255, 0.03) 100%);
+  box-shadow: inset 0 1.5px 0 rgba(233, 234, 243, 0.34);
+  pointer-events: none;
+  list-style: none;
 }
 .bub {
   position: absolute;
+  z-index: 1;
   left: calc(var(--x) * 1%);
   top: calc(var(--y) * 1%);
   width: calc(var(--d) * 1%);
@@ -1011,6 +1028,8 @@ main > section.rise-sec::before {
   .proj__name { font-size: 1.3rem; }
   /* on a phone the field becomes a wrapped cluster so every name stays readable */
   .bubfield { aspect-ratio: auto; display: flex; flex-wrap: wrap; gap: 9px; justify-content: center; }
+  /* phone: the cluster wraps, so the dome goes shallower and sits behind it */
+  .stack__dome { left: -38%; right: -38%; bottom: -3%; height: 30%; }
   .bub { position: static; width: calc(46px + var(--d) * 2.6px); padding: 0; font-size: 10.5px; }
   .journey__grid { grid-template-columns: 1fr; gap: 30px; }
   /* phone: the card keeps its arch, the cap is a share of the panel width
