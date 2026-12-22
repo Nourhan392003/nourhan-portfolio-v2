@@ -2312,14 +2312,19 @@ html[data-theme="light"] .nav.is-warm .brand__face { border-color: rgba(20, 22, 
      target: a thumb on a phone has to be able to grab it without aiming.
      56px wide, 112px tall. Left is set by script so it lines up with the light
      in the film at every width. */
-  position: fixed; left: 0; top: 0; z-index: 41;
+  position: fixed; right: 6px; top: 0; z-index: 41;
   width: 56px; height: 112px;
+  /* it is placed by script on the film; until that runs it waits out of the way
+     rather than flashing in the corner */
+  opacity: 0;
+  transition: opacity 0.25s ease;
   display: flex; flex-direction: column; align-items: center;
   padding: 0; background: none; border: 0; cursor: grab;
   touch-action: none; -webkit-tap-highlight-color: transparent;
   -webkit-user-select: none; user-select: none;
   transform-origin: 50% 0;
 }
+.cord.is-placed { opacity: 1; }
 .cord:active { cursor: grabbing; }
 /* a fine ball chain: hairline thin, one tiny metal bead after another, so it
    reads as a chain and never as a rope */

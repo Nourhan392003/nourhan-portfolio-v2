@@ -1077,11 +1077,14 @@
         var c = ctrls[i];
         if (!c || c.offsetParent === null || !c.getBoundingClientRect().width) continue;
         var cr = c.getBoundingClientRect();
+        if (cr.left < w + 24) continue;          /* not laid out yet */
         if (x + w > cr.left - 8 && x < cr.right + 8) x = cr.left - w - 10;
       }
       x = Math.max(6, Math.min(x, vw - w - 6));
       btn.style.left = Math.round(x) + 'px';
+      btn.style.right = 'auto';
       btn.style.top = '0px';
+      btn.classList.add('is-placed');
     }
     place();
     window.addEventListener('resize', place, { passive: true });
