@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="style.css?v=62" />
+<link rel="stylesheet" href="style.css?v=86" />
 </head>
 <body class="is-case">
 
@@ -43,26 +43,30 @@
 <main id="top">
   <section class="work case" id="case">
     <div class="wrap">
-      <a class="case__back" href="index.html#work"><span aria-hidden="true">&larr;</span> All work</a>
-
-      <header class="case__head">
-        <p class="eyebrow eyebrow--dark">Case study &middot; 02 &middot; Client site</p>
-        <h1 class="case__title">Mohamed Ramadan</h1>
-        <p class="case__lede">Arabic photographer portfolio and gallery, right-to-left, with an admin panel he edits himself.</p>
-        <div class="case__actions">
-          <a class="case__live" href="https://mohamedramdanph.pages.dev" target="_blank" rel="noopener">Open the live site <span aria-hidden="true">&#8599;</span></a>
+            <div class="case__hero">
+        <div class="work__floor" aria-hidden="true"></div>
+        <div class="case__copy">
+          <p class="eyebrow">Case study &middot; 02 &middot; Client site</p>
+          <h1 class="case__title">Mohamed Ramadan</h1>
+          <p class="case__lede">Arabic photographer portfolio and gallery, right-to-left, with an admin panel he edits himself.</p>
+          <ul class="case__chips"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Supabase</li><li>Cloudflare Pages</li></ul>
+          <div class="case__actions">
+            <a class="case__live" href="https://mohamedramdanph.pages.dev" target="_blank" rel="noopener">Live site <span aria-hidden="true">&#8599;</span></a>
+            <a class="case__work" href="index.html#work"><span aria-hidden="true">&larr;</span> All work</a>
+          </div>
         </div>
-        <dl class="case__meta">
+        <figure class="case__device">
+          <span class="proj__bar" aria-hidden="true"><span></span><span></span><span></span><em>mohamedramdanph.pages.dev</em></span>
+          <span class="proj__shot"><img src="assets/work-photographer.jpg" alt="Mohamed Ramadan photography site on the live site" loading="lazy" /></span>
+        </figure>
+      </div>
+
+      <dl class="case__meta">
           <div><dt>Role</dt><dd>Front-end and admin, built solo</dd></div>
           <div><dt>Kind</dt><dd>Client site with a CMS</dd></div>
           <div><dt>Stack</dt><dd>Supabase, Cloudflare Pages</dd></div>
           <div><dt>Status</dt><dd>Live</dd></div>
         </dl>
-      </header>
-
-      <figure class="case__shot">
-        <img src="assets/work-photographer.jpg" alt="Mohamed Ramadan photography site on the live site" loading="lazy" />
-      </figure>
 
       <div class="case__blocks">
         <section class="case__block">
@@ -112,6 +116,6 @@
   </section>
 </main>
 
-<script src="script.js?v=62"></script>
+<script src="script.js?v=86"></script>
 </body>
 </html>

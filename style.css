@@ -1935,3 +1935,99 @@ body.is-case .nav { background: rgba(5, 7, 15, 0.92); border-bottom-color: var(-
 @media (prefers-reduced-motion: reduce) {
   .bubfield.is-dropping .bub { animation: none; translate: none; scale: none; opacity: 1; }
 }
+
+/* ── case study pages: the project slide from the reel ────────
+   dark ground, a big serif title, a couple of lines, the stack as chips,
+   two buttons, and the project's own screenshot in a browser mockup
+   beside it, standing on the same night ground as the Work section. */
+.is-case { background: var(--ink); }
+.is-case .case {
+  background: transparent; border-radius: 0; overflow: visible;
+  padding: 116px 0 40px;
+}
+.case__hero {
+  position: relative;
+  display: grid; grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
+  gap: 54px; align-items: center;
+  padding: 6px 0 128px;
+}
+.case__hero .work__floor { z-index: 0; }
+.case__copy { position: relative; z-index: 2; }
+.case__title {
+  color: #f4f5fb; margin: 16px 0 0;
+  font-size: clamp(2.6rem, 5.2vw, 4.5rem); line-height: 1.02; letter-spacing: -0.02em;
+}
+.case__lede {
+  color: rgba(233, 234, 243, 0.72); margin: 20px 0 0;
+  font-size: clamp(1.02rem, 1.4vw, 1.18rem); line-height: 1.5; max-width: 40ch;
+}
+.case__chips {
+  display: flex; flex-wrap: wrap; gap: 8px;
+  margin: 26px 0 0; padding: 0; list-style: none;
+}
+.case__chips li {
+  padding: 7px 14px; border-radius: 999px;
+  border: 1px solid rgba(233, 234, 243, 0.16);
+  background: rgba(233, 234, 243, 0.05);
+  color: rgba(233, 234, 243, 0.82); font-size: 12.5px; letter-spacing: 0.01em;
+}
+.case__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+.case__live {
+  background: var(--accent); color: #070a16; border-color: transparent;
+}
+.case__live:hover { background: var(--accent-3); color: #070a16; }
+.case__work {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 13px 22px; border-radius: 999px; text-decoration: none;
+  border: 1px solid rgba(233, 234, 243, 0.22); color: #e9eaf3;
+  font-size: 14px; font-weight: 500;
+  transition: border-color 0.25s ease, transform 0.25s ease;
+}
+.case__work:hover { border-color: rgba(233, 234, 243, 0.5); transform: translateY(-2px); }
+.case__device {
+  position: relative; z-index: 2; margin: 0;
+  border-radius: 22px; overflow: hidden;
+  background: #0d1024; border: 1px solid rgba(233, 234, 243, 0.12);
+  box-shadow: 0 40px 80px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(0, 0, 0, 0.4);
+  transform: rotate(-1.2deg);
+}
+.case__device .proj__bar { height: 34px; padding: 0 14px; gap: 7px; background: #141830; }
+.case__device .proj__bar span { width: 9px; height: 9px; }
+.case__device .proj__bar em { font-size: 11px; }
+.case__device .proj__shot { aspect-ratio: 16 / 11; }
+/* the rest of the page keeps the same dark ground */
+.case__meta { border-top-color: rgba(233, 234, 243, 0.14); }
+.case__meta dt { color: rgba(233, 234, 243, 0.45); }
+.case__meta dd { color: #e9eaf3; }
+.case__block { border-top-color: rgba(233, 234, 243, 0.12); }
+.case__block h2 { color: #f2f3f8; }
+.case__block p, .case__block li { color: rgba(233, 234, 243, 0.68); }
+.case__num { color: rgba(233, 234, 243, 0.35); }
+.case__stack li { background: rgba(233, 234, 243, 0.08); color: rgba(233, 234, 243, 0.8); }
+.case__next { border-top-color: rgba(233, 234, 243, 0.14); color: #f2f3f8; }
+.case__next-label { color: rgba(233, 234, 243, 0.45); }
+.case .foot { border-top-color: rgba(233, 234, 243, 0.12); }
+@media (max-width: 900px) {
+  .is-case .case { padding: 96px 0 30px; }
+  .case__hero { grid-template-columns: 1fr; gap: 34px; padding: 4px 0 92px; }
+  .case__device { transform: none; border-radius: 16px; }
+  .case__device .proj__shot { aspect-ratio: 16 / 12; }
+  .case__title { font-size: clamp(2.2rem, 9vw, 3rem); }
+  .case__lede { font-size: 1rem; }
+  .case__hero .work__floor { bottom: -110px; height: 260px; }
+}
+
+/* the case hero: the device is sized by its own frame, not by the card row,
+   and the night ground is a band under it, not the whole lower screen */
+.case__hero { padding: 6px 0 96px; }
+.case__device .proj__shot { height: auto; width: 100%; aspect-ratio: 16 / 11; }
+.case__hero .work__floor {
+  left: -10%; right: -10%; bottom: -30px; height: 190px;
+  -webkit-mask-image: radial-gradient(ellipse 88% 100% at 50% 100%, #000 0 88%, rgba(0,0,0,0.8) 95%, rgba(0,0,0,0) 100%);
+  mask-image: radial-gradient(ellipse 88% 100% at 50% 100%, #000 0 88%, rgba(0,0,0,0.8) 95%, rgba(0,0,0,0) 100%);
+}
+@media (max-width: 900px) {
+  .case__hero { padding: 4px 0 76px; }
+  .case__device .proj__shot { height: auto; width: 100%; aspect-ratio: 16 / 12; }
+  .case__hero .work__floor { left: -22%; right: -22%; bottom: -24px; height: 170px; }
+}
