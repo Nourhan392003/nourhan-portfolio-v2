@@ -269,25 +269,48 @@
      The clip starts on its own when the page opens, muted (every browser
      blocks sound until the reader touches the page). The button is then the
      unmute: one tap brings the sound in, a second one mutes it again, and the
-     line she is saying is written under the frame the whole time. Nothing
-     starts on its own for a reader who asked for less motion, and the clip is
-     never restarted by scrolling. */
+     line she speaks is not written on the page. Nothing starts on its own for
+     a reader who asked for less motion, and the clip is never restarted by
+     scrolling. */
   (function () {
     var video = document.getElementById('hero-video');
     var btn = document.getElementById('hero-play');
     var label = document.getElementById('hero-play-text');
-    var sub = document.getElementById('hero-sub');
-    if (!video || !btn || !sub) return;
+    if (!video || !btn) return;
 
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    /* the whole line stays written under the frame, not swapped per cue:
-       a caption that rewrites itself mid-sentence repaints under her face and
-       reads as a glitch on a phone. it is the same sentence she says. */
     var L_PLAY = 'Play with sound';
     var L_SOUND = 'Turn the sound on';
     var L_MUTE = 'Mute the sound';
     var started = false;
+
+    /* she asked why the visitor has to find the button: the first touch,
+       scroll, click or key anywhere on the page brings the sound in by
+       itself. the button still works and still owns its own toggle, so a tap
+       on it is never fought by this. nothing here runs for a reader who asked
+       for less motion: the clip does not start for them at all. */
+    var interacted = false;
+    var GESTURES = ['pointerdown', 'touchstart', 'wheel', 'scroll', 'keydown'];
+
+    function detachGestures() {
+      GESTURES.forEach(function (n) {
+        window.removeEventListener(n, onGesture, true);
+        document.removeEventListener(n, onGesture, true);
+      });
+    }
+
+    function onGesture(e) {
+      if (e.target && btn.contains(e.target)) return; /* the button toggles itself */
+      interacted = true;
+      detachGestures();
+      if (reduce) return;
+      if (!video.paused && video.muted) { video.muted = false; paint(); }
+    }
+
+    GESTURES.forEach(function (n) {
+      window.addEventListener(n, onGesture, { capture: true, passive: true });
+    });
 
     function paint() {
       var playing = !video.paused && !video.ended;
@@ -328,9 +351,20 @@
     function autoStart() {
       if (reduce || started) return;
       started = true;
-      video.muted = true;
+      /* a visitor who already touched the page gave the browser its gesture
+         before the clip started, so the clip may come in with the sound on.
+         everyone else still gets the quiet start the browsers require. */
+      video.muted = !interacted;
       var p = video.play();
-      if (p && p.catch) p.catch(function () { paint(); });
+      if (p && p.catch) p.catch(function () {
+        if (!video.muted) {
+          video.muted = true;
+          var q = video.play();
+          if (q && q.catch) q.catch(function () { paint(); });
+        } else {
+          paint();
+        }
+      });
     }
     if (document.readyState === 'complete') autoStart();
     else window.addEventListener('load', autoStart, { once: true });

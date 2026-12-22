@@ -388,31 +388,6 @@ a { color: inherit; text-decoration: none; }
   animation: soundDot 1.6s ease-in-out infinite;
 }
 @keyframes soundDot { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
-/* the line she speaks, written under the frame so it is readable without
-   the sound. it sits in the band between the arch and the floor. */
-.hero__sub {
-  position: absolute; right: 4vw; bottom: 14px; z-index: 6;
-  width: min(31vw, 352px); margin: 0;
-  padding: 10px 14px; border-radius: 12px;
-  background: rgba(19, 11, 42, 0.82);
-  border: 1px solid rgba(200, 182, 255, 0.28);
-  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
-  font-size: clamp(12.5px, 1.05vw, 14px); line-height: 1.55;
-  color: #f2ecff; text-align: right;
-}
-/* one sentence per line: a single wrapped Arabic sentence in a narrow box
-   painted its own first words on top of the rest in Chrome */
-.hero__sub span { display: block; }
-.hero__script {
-  margin: 12px 0 0; max-width: 46ch;
-  font-size: 12.5px; line-height: 1.6; color: rgba(233, 227, 255, 0.74);
-}
-.hero__script summary {
-  cursor: pointer; font-size: 10px; letter-spacing: 0.18em;
-  text-transform: uppercase; color: rgba(233, 227, 255, 0.66);
-}
-.hero__script p { margin: 10px 0 0; }
-.hero__script [dir="rtl"] { text-align: right; font-size: 13.5px; }
 
 .hero__scroll {
   display: none; /* the caption took this corner; the old flex here repainted SCROLL on top of it */
@@ -956,13 +931,7 @@ main > section.rise-sec::before {
   .hero__figure { left: 40%; bottom: 10%; height: 84%; }
   .hero__voice { margin-top: 14px; }
   .hero__copy { order: 1; }
-  .hero__sub { order: 2; }
   .hero__scene { order: 3; }
-  .hero__sub {
-    position: static; width: auto; margin: 12px 20px 4px;
-    text-align: center; font-size: 13.5px;
-  }
-  .hero__script { margin-top: 8px; }
   .hero__desk { left: 4%; right: 4%; bottom: 10%; height: 20%; }
   .hero__monitor--a { left: 1.5%; width: 30%; }
   .hero__monitor--b { left: 33%; width: 24%; }
@@ -1070,7 +1039,7 @@ main > section.rise-sec::before {
     flex: none;
     justify-content: flex-start;
     padding: 0 20px;
-    margin-top: 29svh;
+    margin-top: 33svh;
     order: 1;
   }
   .hero--film .hero__name { font-size: clamp(2.75rem, 14.6vw, 3.8rem); }
@@ -1079,13 +1048,7 @@ main > section.rise-sec::before {
   .brand__face { box-shadow: 0 2px 12px rgba(10, 5, 25, 0.6); }
   .hero--film .hero__tagline { font-size: clamp(1.08rem, 5.1vw, 1.45rem); line-height: 1.2; }
   .hero--film .hero__lede { font-size: 12.4px; line-height: 1.45; }
-  .hero__voice { margin-top: 12px; }
-  .hero__script { margin-top: 6px; }
-  .hero__sub {
-    order: 2; align-self: stretch;
-    margin: 8px 20px 10px; padding: 9px 12px;
-    font-size: 12.8px; line-height: 1.45;
-  }
+  .hero__voice { margin-top: 14px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
