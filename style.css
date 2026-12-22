@@ -2167,3 +2167,8 @@ body.is-case .nav { background: rgba(5, 7, 15, 0.92); border-bottom-color: var(-
   .dial { max-width: 264px; margin: 0 auto; }
   .jentry__text { font-size: 14.5px; }
 }
+
+.jentry__text--ar {
+  margin-top: 6px; font-size: 13.5px; color: rgba(233, 234, 243, 0.46);
+  font-family: var(--sans); text-align: left;
+}
