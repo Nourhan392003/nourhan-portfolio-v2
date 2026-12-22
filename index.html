@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="style.css?v=47" />
+<link rel="stylesheet" href="style.css?v=49" />
 </head>
 <body>
 
@@ -46,8 +46,15 @@
 <main id="top">
 
   <!-- ── hero ─────────────────────────────────────────────── -->
-  <section class="hero" id="hero">
-    <div class="hero__floor" aria-hidden="true"></div>
+  <section class="hero hero--film" id="hero">
+    <div class="hero__film">
+      <video class="hero__bgvid" id="hero-video" playsinline webkit-playsinline preload="metadata" muted loop
+             poster="assets/hero-gemini-poster.jpg"
+             aria-label="Nourhan Ashraf introducing herself">
+        <source src="assets/hero-gemini.mp4" type="video/mp4" />
+      </video>
+      <span class="hero__veil" aria-hidden="true"></span>
+    </div>
 
     <div class="hero__copy">
       <p class="hero__eyebrow" data-reveal>// Front-end developer</p>
@@ -76,21 +83,6 @@
         <p lang="ar" dir="rtl">أهلاً بيك في البورتفوليو بتاعي. أنا نورهان، وخليني أعرّفك على شغلي ومشاريعي في تطوير الويب.</p>
         <p>Welcome to my portfolio. I am Nourhan, let me show you my work and my projects in web development.</p>
       </details>
-    </div>
-
-    <div class="hero__scene">
-      <div class="hero__figure" id="hero-figure">
-        <video class="hero__talk" id="hero-video" playsinline webkit-playsinline preload="metadata" muted
-               poster="assets/hero-gemini-poster.jpg"
-               aria-label="Nourhan Ashraf introducing herself">
-          <source src="assets/hero-gemini.mp4" type="video/mp4" />
-        </video>
-      </div>
-      <div class="hero__desk" aria-hidden="true">
-        <div class="hero__monitor hero__monitor--a"><img src="assets/work-khazana.jpg" alt="" width="1280" height="800" /></div>
-        <div class="hero__monitor hero__monitor--b"><img src="assets/work-portfolio.jpg" alt="" width="1280" height="800" /></div>
-
-      </div>
     </div>
 
       <p class="hero__sub" id="hero-sub" lang="ar" dir="rtl"><span>أهلاً بيك في البورتفوليو بتاعي.</span><span>أنا نورهان، وخليني أعرّفك على شغلي</span><span>ومشاريعي في تطوير الويب.</span></p>
@@ -407,6 +399,6 @@
   <span class="toast__dot" aria-hidden="true"></span><span id="toast-msg">Copied</span>
 </div>
 
-<script src="script.js?v=46"></script>
+<script src="script.js?v=47"></script>
 </body>
 </html>

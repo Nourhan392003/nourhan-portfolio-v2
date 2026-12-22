@@ -309,6 +309,45 @@ a { color: inherit; text-decoration: none; }
   .hero__desk { display: none; }
 }
 
+/* ── hero, take three: the clip is the page ─────────────────
+   the reel she sent runs the person's video edge to edge and sets the type on
+   top of it, so the arch and the drawn room are gone: the film fills the hero.
+   her clip is 720x1200 and already lit in violet, so the page violet and the
+   studio violet are the same colour and no seam shows where the page begins. */
+.hero--film { display: block; padding: 0; background: #241847; }
+.hero__film { position: absolute; inset: 0; z-index: 0; overflow: hidden; }
+.hero__bgvid {
+  position: absolute; right: 0; top: 0;
+  height: 122%; width: auto; max-width: none;
+  filter: saturate(1.03) contrast(1.02);
+  /* her panel dissolves into the page instead of ending on a hard edge: the
+     clip's own backdrop is the same violet the page is built from */
+  -webkit-mask-image:
+    linear-gradient(90deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.55) 15%, #000 40%),
+    linear-gradient(0deg, rgba(0, 0, 0, 0) 0%, #000 15%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(90deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.55) 15%, #000 40%),
+    linear-gradient(0deg, rgba(0, 0, 0, 0) 0%, #000 15%);
+  mask-composite: intersect;
+}
+/* the scrim: solid violet under the type on the left, thinning to nothing
+   where she stands, a shade under the nav and another under the caption */
+.hero__veil {
+  position: absolute; inset: 0; display: block;
+  background:
+    linear-gradient(92deg, rgba(19, 11, 44, 0.9) 0%, rgba(23, 14, 52, 0.74) 28%, rgba(29, 18, 64, 0.3) 54%, rgba(29, 18, 64, 0) 80%),
+    linear-gradient(180deg, rgba(15, 8, 36, 0.62) 0%, rgba(15, 8, 36, 0) 20%),
+    linear-gradient(0deg, rgba(12, 6, 30, 0.92) 0%, rgba(12, 6, 30, 0.22) 22%, rgba(12, 6, 30, 0) 40%);
+}
+.hero--film { height: 100svh; min-height: 620px; }
+.hero--film .hero__copy {
+  height: 100%;
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 78px 3vw 74px 5.4vw;
+  max-width: 720px;
+}
+
 /* the introduction: a labelled play control, the line she is saying, and
    the whole text reachable without the sound */
 .hero__voice {
@@ -355,8 +394,8 @@ a { color: inherit; text-decoration: none; }
   position: absolute; right: 4vw; bottom: 14px; z-index: 6;
   width: min(31vw, 352px); margin: 0;
   padding: 10px 14px; border-radius: 12px;
-  background: rgba(22, 13, 50, 0.55);
-  border: 1px solid rgba(200, 182, 255, 0.22);
+  background: rgba(19, 11, 42, 0.82);
+  border: 1px solid rgba(200, 182, 255, 0.28);
   -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
   font-size: clamp(12.5px, 1.05vw, 14px); line-height: 1.55;
   color: #f2ecff; text-align: right;
@@ -385,7 +424,12 @@ a { color: inherit; text-decoration: none; }
 .hero__scroll span { display: block; width: 1px; height: 26px; background: currentColor; opacity: 0.6; }
 
 /* the nav reads dark while it sits on the warm hero, light once it leaves */
-.nav.is-warm { background: transparent; border-bottom-color: transparent; }
+.nav.is-warm {
+  background: transparent; border-bottom-color: transparent;
+  /* no blur over the hero: a frosted bar across the top of the film shows as a
+     smeared band over her head */
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+}
 .nav.is-warm .brand__name { color: #f5f1ff; }
 .nav.is-warm .brand__name em { color: #d3c4ff; }
 .nav.is-warm .brand__face { border-color: rgba(226, 216, 255, 0.32); background: rgba(255, 255, 255, 0.12); }
@@ -1002,6 +1046,46 @@ main > section.rise-sec::before {
   .contact__value { font-size: 1.05rem; }
   .foot { flex-direction: column; align-items: flex-start; gap: 14px; padding-bottom: 30px; }
   .timeline li { grid-template-columns: 1fr; gap: 6px; }
+}
+
+/* phone: the film fills the top of the hero and the copy runs over its lower
+   edge, so the name sits on the picture while her face stays clear */
+@media (max-width: 900px) {
+  .hero--film { display: flex; flex-direction: column; min-height: 100svh; }
+  .hero__film { inset: 0 0 auto; height: 76svh; }
+  .hero__bgvid {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: cover; object-position: 44% 0%;
+    -webkit-mask-image: none; mask-image: none;
+  }
+  .hero__veil {
+    background:
+      linear-gradient(180deg, rgba(15, 8, 36, 0.9) 0%, rgba(15, 8, 36, 0.1) 22%, rgba(15, 8, 36, 0) 34%),
+      linear-gradient(180deg, rgba(36, 24, 71, 0) 34%, rgba(36, 24, 71, 0.42) 46%, rgba(36, 24, 71, 0.8) 62%, rgba(36, 24, 71, 0.97) 76%, #241847 86%);
+  }
+  /* the copy must size to its content here: with a 100% height it clipped its
+     own children and the caption card landed on top of the sound button */
+  .hero--film .hero__copy {
+    height: auto; min-height: 0; max-width: none;
+    flex: none;
+    justify-content: flex-start;
+    padding: 0 20px;
+    margin-top: 29svh;
+    order: 1;
+  }
+  .hero--film .hero__name { font-size: clamp(2.75rem, 14.6vw, 3.8rem); }
+  /* she leans toward the lens mid-clip and her hijab passes under the wordmark */
+  .brand__name { text-shadow: 0 1px 10px rgba(10, 5, 25, 0.85); }
+  .brand__face { box-shadow: 0 2px 12px rgba(10, 5, 25, 0.6); }
+  .hero--film .hero__tagline { font-size: clamp(1.08rem, 5.1vw, 1.45rem); line-height: 1.2; }
+  .hero--film .hero__lede { font-size: 12.4px; line-height: 1.45; }
+  .hero__voice { margin-top: 12px; }
+  .hero__script { margin-top: 6px; }
+  .hero__sub {
+    order: 2; align-self: stretch;
+    margin: 8px 20px 10px; padding: 9px 12px;
+    font-size: 12.8px; line-height: 1.45;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
