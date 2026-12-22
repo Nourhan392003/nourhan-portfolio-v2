@@ -250,6 +250,33 @@
     paint();
   })();
 
+  /* ── nav jumps ──────────────────────────────────────────────
+     an anchor click should land the section head below the sticky bar; the
+     CSS scroll-margin alone lands short because the sections above settle
+     after the jump, so the position is set here and corrected once. */
+  (function () {
+    var links = [].slice.call(document.querySelectorAll('a[href^="#"]'));
+    function land(t, smooth) {
+      var y = Math.max(0, t.getBoundingClientRect().top + window.scrollY - 88);
+      window.scrollTo({ top: y, behavior: smooth ? 'smooth' : 'auto' });
+      setTimeout(function () {
+        var y2 = Math.max(0, t.getBoundingClientRect().top + window.scrollY - 88);
+        if (Math.abs(y2 - (window.scrollY)) > 4) window.scrollTo({ top: y2, behavior: 'auto' });
+      }, 700);
+    }
+    links.forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        var id = a.getAttribute('href');
+        if (!id || id === '#') return;
+        var t = document.querySelector(id);
+        if (!t) return;
+        e.preventDefault();
+        land(t, !reduced);
+        if (history.replaceState) history.replaceState(null, '', id);
+      });
+    });
+  })();
+
   /* ── sticky nav ─────────────────────────────────────────── */
   var nav = document.getElementById('nav');
   var hero = document.getElementById('hero');
