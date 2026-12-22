@@ -900,6 +900,38 @@
     });
   }
 
+  /* ── the work clips ──────────────────────────────────────
+     a short silent scroll-through of each live site plays over its still
+     when the card is on screen. The still stays underneath, so nothing
+     jumps while the clip loads, and it is what shows if the clip cannot
+     play or the visitor asked for reduced motion. */
+  (function () {
+    var clips = [].slice.call(document.querySelectorAll('.proj__loop'));
+    if (!clips.length) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!('IntersectionObserver' in window)) return;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        var v = en.target;
+        if (en.isIntersecting) {
+          if (!v.getAttribute('src')) {
+            var src = v.getAttribute('data-src');
+            if (src) v.setAttribute('src', src);
+          }
+          var p = v.play();
+          if (p && p.catch) p.catch(function () {});
+        } else if (!v.paused) {
+          v.pause();
+        }
+      });
+    }, { rootMargin: '200px', threshold: 0.15 });
+    clips.forEach(function (v) {
+      v.addEventListener('playing', function () { v.classList.add('is-playing'); });
+      v.addEventListener('error', function () { v.classList.remove('is-playing'); });
+      io.observe(v);
+    });
+  })();
+
   /* ── year ───────────────────────────────────────────────── */
   var year = document.getElementById('year');
   if (year) year.textContent = String(new Date().getFullYear());

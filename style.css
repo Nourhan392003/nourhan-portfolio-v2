@@ -1385,3 +1385,140 @@ body.is-case .nav { background: rgba(5, 7, 15, 0.92); border-bottom-color: var(-
      .proj { position: static; }
    }
    ============================================================ */
+
+/* the rebuilt stacking card: the device panel is the left column, the
+   writing sits in .proj__body as the right one */
+.proj__device { display: block; height: 100%; text-decoration: none; }
+.proj__shot { display: block; height: 100%; overflow: hidden; }
+.proj__shot img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+.proj__body { display: flex; flex-direction: column; }
+@media (max-width: 900px) {
+  .proj__device { height: auto; }
+  .proj__shot { height: auto; aspect-ratio: 16 / 10; }
+}
+
+
+/* ============================================================
+   the stacking Work index, restored from the restore point.
+   Each card sticks under the top bar and the next rises over it.
+   These rules sit after the reel-row rules on purpose, so they win.
+   ============================================================ */
+.works { display: flex; flex-direction: column; gap: 30px; align-items: stretch; }
+.proj {
+  position: sticky;
+  display: grid;
+  grid-template-columns: minmax(0, 0.86fr) minmax(0, 1fr);
+  align-items: stretch;
+  min-height: 340px;
+  box-shadow: 0 -22px 46px rgba(20, 22, 31, 0.10);
+}
+.proj:hover { transform: none; box-shadow: 0 -22px 46px rgba(20, 22, 31, 0.14); }
+.proj:nth-child(1) { top: 92px; }
+.proj:nth-child(2) { top: 104px; }
+.proj:nth-child(3) { top: 116px; }
+.proj:nth-child(4) { top: 128px; }
+.proj__shot { aspect-ratio: auto; height: 100%; }
+.proj__shot img { height: 100%; }
+.proj__body { justify-content: center; padding: 26px 34px 28px; gap: 9px; }
+.proj__name { font-size: clamp(1.5rem, 2.4vw, 1.95rem); }
+.proj__line { font-size: 15px; max-width: 46ch; }
+
+@media (max-width: 900px) {
+  .works { gap: 18px; }
+  .proj {
+    grid-template-columns: 1fr;
+    min-height: 0;
+    box-shadow: 0 -16px 34px rgba(20, 22, 31, 0.12);
+  }
+  .proj:nth-child(1) { top: 84px; }
+  .proj:nth-child(2) { top: 92px; }
+  .proj:nth-child(3) { top: 100px; }
+  .proj:nth-child(4) { top: 108px; }
+  .proj__shot { aspect-ratio: 16 / 10; height: auto; }
+  .proj__body { padding: 18px 20px 20px; }
+  .proj__name { font-size: 1.3rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .proj { position: static; }
+}
+
+/* the card is one solid panel: the shot is clipped to it and the writing
+   column carries its own surface so nothing shows through */
+.proj { overflow: hidden; background: #fff; }
+.proj__body { background: #fff; }
+.proj__shot { max-height: 100%; }
+
+/* one solid panel per card: a fixed card height, the shot filling the left
+   column, the writing centred in the right one */
+.proj { height: clamp(380px, 46vh, 520px); }
+.proj__device { display: flex; flex-direction: column; min-height: 0; }
+.proj__shot { flex: 1 1 auto; min-height: 0; }
+.proj__shot img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+.proj__body { justify-content: center; }
+@media (max-width: 900px) {
+  .proj { height: auto; }
+  .proj__device { display: block; }
+  .proj__shot { flex: none; }
+}
+
+/* the card itself is the panel: one radius, one border, one shadow, with the
+   device filling the left half instead of carrying its own frame */
+.proj { border-radius: 16px; border: 1px solid rgba(20, 22, 31, 0.14); background: #fff; }
+.proj__device { border-radius: 0; border: 0; box-shadow: none; }
+.proj__bar { border-radius: 0; }
+@media (max-width: 900px) {
+  .proj__device { border-radius: 16px 16px 0 0; }
+}
+
+
+/* the clip sits over the still and only shows once it is actually playing,
+   so nothing jumps while it loads and the still is the fallback */
+.proj__shot { position: relative; }
+.proj__loop {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover; object-position: top center;
+  opacity: 0; transition: opacity 0.5s ease;
+  pointer-events: none;
+}
+.proj__loop.is-playing { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .proj__loop { display: none; } }
+
+
+/* the floor the cards rise out of: the same wide dome as the Stack, pale on
+   the paper, its crest passing under the last card and running off both sides */
+.work { position: relative; overflow: hidden; }
+.work .wrap { position: relative; z-index: 1; }
+.work__floor {
+  position: absolute;
+  left: -18%; right: -18%; bottom: -20%; height: 37%;
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+  background:
+    linear-gradient(180deg,
+      rgba(29, 42, 107, 0.17) 0%,
+      rgba(29, 42, 107, 0.09) 38%,
+      rgba(29, 42, 107, 0.03) 70%,
+      rgba(29, 42, 107, 0) 100%);
+  box-shadow: inset 0 2px 0 rgba(29, 42, 107, 0.22);
+  pointer-events: none;
+  z-index: 0;
+}
+@media (max-width: 900px) {
+  .work__floor { left: -40%; right: -40%; bottom: -8%; height: 26%; }
+}
+
+/* phone: the shot takes the full card width on top, the writing sits under it,
+   so the card stays one solid panel instead of a small picture in a dark box */
+@media (max-width: 900px) {
+  .proj__device { width: 100%; }
+  .proj__shot {
+    display: block;
+    width: 100%;
+    max-height: none;
+    aspect-ratio: 16 / 10;
+    height: auto;
+  }
+  .proj__shot img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+  .proj__body { width: 100%; }
+}
