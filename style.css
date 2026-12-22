@@ -704,6 +704,8 @@ main > section.rise-sec::before {
 /* the projects read as one horizontal reel: each one a device shot with its
    own browser bar, a small label underneath, and the two links she needs.
    Same frame for all four, so the row scans like a contact strip. */
+/* ── the projects index, as a horizontal reel row ─────────────
+ cards sit side by side and you scroll sideways through them */
 .works {
   display: flex;
   gap: 26px;
@@ -778,8 +780,42 @@ main > section.rise-sec::before {
 .proj__link:hover { color: var(--accent); }
 
 /* ── stack ────────────────────────────────────────────────── */
-.stack { padding: 110px 0; background: linear-gradient(180deg, #05070f, #080c1d 60%, #05070f); }
-.stack__head { max-width: 40ch; margin-bottom: 54px; }
+.stack { padding: 110px 0 96px; background: linear-gradient(180deg, #05070f, #080c1d 60%, #05070f); overflow: hidden; }
+.stack__head { max-width: 46ch; margin-bottom: 40px; }
+.stack__lede { margin: 0; font-size: 15.5px; line-height: 1.55; color: rgba(233, 234, 243, 0.62); max-width: 46ch; }
+.h2 em { font-style: italic; }
+
+/* the stack reads as a field of bubbles: sizes and tones vary, each one
+   drifts a little, and the whole field scales with the page width */
+.bubfield {
+  position: relative; container-type: inline-size;
+  width: 100%; aspect-ratio: 100 / 42;
+  margin: 0; padding: 0; list-style: none;
+}
+.bub {
+  position: absolute;
+  left: calc(var(--x) * 1%);
+  top: calc(var(--y) * 1%);
+  width: calc(var(--d) * 1%);
+  aspect-ratio: 1; border-radius: 50%;
+  display: grid; place-items: center; text-align: center;
+  line-height: 1.06; letter-spacing: -0.01em;
+  font-size: 12px;                                  /* fallback */
+  font-size: calc(var(--d) * 0.108 * 1cqw);
+  animation: bubDrift 12s ease-in-out infinite alternate;
+  animation-delay: calc(var(--i) * -1.4s);
+}
+.bub > span { display: block; max-width: 84%; }
+.bub--ink {
+  background: #0d1124; color: #eef0ff;
+  box-shadow: inset 0 0 0 1px rgba(233, 234, 243, 0.10), 0 22px 44px rgba(0, 0, 0, 0.45);
+}
+.bub--pale { background: #c8d0ff; color: #0d1124; box-shadow: 0 22px 44px rgba(0, 0, 0, 0.35); }
+@keyframes bubDrift {
+  from { transform: translate3d(0, 0, 0); }
+  to   { transform: translate3d(0, -6px, 0); }
+}
+@media (prefers-reduced-motion: reduce) { .bub { animation: none; } }
 /* four named groups: each one says what she does with the tools, so the
    section reads as a skill set and not as a cloud of tags */
 .skillgrid {
@@ -915,8 +951,9 @@ main > section.rise-sec::before {
   .proj__line { font-size: 13.5px; }
   .proj__body { padding: 18px 20px 20px; }
   .proj__name { font-size: 1.3rem; }
-  .skillgrid { grid-template-columns: 1fr 1fr; gap: 24px 20px; }
-  .skillgrp__line { font-size: 13px; margin: 6px 0 12px; }
+  /* on a phone the field becomes a wrapped cluster so every name stays readable */
+  .bubfield { aspect-ratio: auto; display: flex; flex-wrap: wrap; gap: 9px; justify-content: center; }
+  .bub { position: static; width: calc(46px + var(--d) * 2.6px); padding: 0; font-size: 10.5px; }
   .journey__grid { grid-template-columns: 1fr; gap: 30px; }
   /* phone: the card keeps its arch, the cap is a share of the panel width
      rather than a semicircle, so it never eats a fifth of the screen */
@@ -1212,3 +1249,56 @@ main > section.rise-sec::before {
 /* a case page has no dark hero behind the bar, so the bar starts solid */
 body.is-case .nav { background: rgba(5, 7, 15, 0.92); border-bottom-color: var(--line); }
 .case__shot img { aspect-ratio: 16 / 10; object-fit: cover; object-position: top center; }
+
+/* ============================================================
+   RESTORE POINT — the stacking Work index
+   This is the exact CSS the Work section used before the reel row
+   (live as v58, commit ba7ef74). To bring the stacking back:
+     1. uncomment everything inside this block
+     2. delete the reel-row rules above, under
+        "the projects index, as a horizontal reel row"
+     3. in index.html, wrap each .proj body back into the stacking
+        markup if the card internals changed; the class names below
+        are the ones the row uses now (.proj, .proj__shot, .proj__body,
+        .proj__name, .proj__line), so the swap is CSS only.
+   ------------------------------------------------------------
+   .works { display: flex; flex-direction: column; gap: 30px; align-items: stretch; }
+   .proj {
+     position: sticky;
+     display: grid;
+     grid-template-columns: minmax(0, 0.86fr) minmax(0, 1fr);
+     align-items: stretch;
+     min-height: 340px;
+     box-shadow: 0 -22px 46px rgba(20, 22, 31, 0.10);
+   }
+   .proj:hover { transform: none; box-shadow: 0 -22px 46px rgba(20, 22, 31, 0.14); }
+   .proj:nth-child(1) { top: 92px; }
+   .proj:nth-child(2) { top: 104px; }
+   .proj:nth-child(3) { top: 116px; }
+   .proj:nth-child(4) { top: 128px; }
+   .proj__shot { aspect-ratio: auto; height: 100%; }
+   .proj__shot img { height: 100%; }
+   .proj__body { justify-content: center; padding: 26px 34px 28px; gap: 9px; }
+   .proj__name { font-size: clamp(1.5rem, 2.4vw, 1.95rem); }
+   .proj__line { font-size: 15px; max-width: 46ch; }
+
+   @media (max-width: 900px) {
+     .works { gap: 18px; }
+     .proj {
+       grid-template-columns: 1fr;
+       min-height: 0;
+       box-shadow: 0 -16px 34px rgba(20, 22, 31, 0.12);
+     }
+     .proj:nth-child(1) { top: 84px; }
+     .proj:nth-child(2) { top: 92px; }
+     .proj:nth-child(3) { top: 100px; }
+     .proj:nth-child(4) { top: 108px; }
+     .proj__shot { aspect-ratio: 16 / 10; height: auto; }
+     .proj__body { padding: 18px 20px 20px; }
+     .proj__name { font-size: 1.3rem; }
+   }
+
+   @media (prefers-reduced-motion: reduce) {
+     .proj { position: static; }
+   }
+   ============================================================ */
