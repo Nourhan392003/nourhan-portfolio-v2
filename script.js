@@ -885,6 +885,21 @@
     paint();
   }
 
+
+  /* ── an idea: the line opens her mail app, ready to send ───── */
+  var ideaForm = document.querySelector('.idea__form');
+  if (ideaForm) {
+    ideaForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var field = ideaForm.querySelector('.idea__input');
+      var text = (field && field.value ? field.value : '').trim();
+      var subject = 'A project idea from your site';
+      var body = text ? text : '';
+      window.location.href = 'mailto:nourhanagag392003@gmail.com?subject=' +
+        encodeURIComponent(subject) + (body ? '&body=' + encodeURIComponent(body) : '');
+    });
+  }
+
   /* ── year ───────────────────────────────────────────────── */
   var year = document.getElementById('year');
   if (year) year.textContent = String(new Date().getFullYear());

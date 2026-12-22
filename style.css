@@ -861,6 +861,64 @@ main > section.rise-sec::before {
 .timeline h3 { margin: 0 0 4px; font-family: var(--serif); font-weight: 500; font-size: 1.16rem; }
 .timeline p { margin: 0; color: var(--muted); font-size: 14.5px; }
 
+/* ── an idea ──────────────────────────────────────────────── */
+/* the reel's closing invitation, in her palette: one question, one line to
+   type in, and a signature. The line opens her own mail app, nothing sends
+   from the page itself. */
+.idea {
+  padding: 110px 0 104px;
+  background: var(--paper);
+  color: var(--paper-ink);
+  border-top: 1px solid rgba(20, 22, 31, 0.10);
+  text-align: center;
+}
+.idea__inner { display: flex; flex-direction: column; align-items: center; }
+/* the travelling character is injected as the first child of the wrap, and this
+   wrap is a centred column, so keep it at the left edge like every other section */
+.idea__inner > .guide { align-self: flex-start; }
+.idea__inner .eyebrow { margin-bottom: 20px; }
+.idea__title {
+  margin: 0 0 34px;
+  font-family: var(--serif); font-weight: 400;
+  font-size: clamp(2.5rem, 6.4vw, 4.6rem);
+  line-height: 1.02; letter-spacing: -0.025em;
+  font-variation-settings: "SOFT" 60, "WONK" 1;
+}
+.idea__title em { font-style: italic; color: #1d2a6b; }
+.idea__form {
+  display: flex; align-items: center; gap: 12px;
+  width: min(540px, 100%);
+  padding: 7px 8px 7px 8px;
+  background: #fff;
+  border: 1px solid rgba(20, 22, 31, 0.16);
+  border-radius: 999px;
+  box-shadow: 0 20px 44px rgba(20, 22, 31, 0.10);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.idea__form:focus-within { border-color: #1d2a6b; box-shadow: 0 22px 50px rgba(29, 42, 107, 0.18); }
+.idea__icon {
+  flex: none; width: 38px; height: 38px; border: 0; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--paper-ink); color: var(--paper);
+  cursor: pointer; transition: background 0.2s ease;
+}
+.idea__icon:hover { background: #1d2a6b; }
+.idea__input {
+  flex: 1; min-width: 0;
+  border: 0; background: transparent;
+  font-family: var(--sans); font-size: 15px; color: var(--paper-ink);
+  padding: 10px 6px 10px 0;
+}
+.idea__input::placeholder { color: #8a8fa3; }
+.idea__input:focus { outline: none; }
+.idea__note { margin: 16px 0 0; font-size: 12.5px; color: #7b7f92; }
+.idea__sign {
+  margin: 34px 0 0;
+  font-family: var(--serif); font-style: italic;
+  font-size: 1.6rem; color: #1d2a6b;
+  transform: rotate(-3deg);
+}
+
 /* ── contact ──────────────────────────────────────────────── */
 .contact {
   padding: 110px 0 0;
@@ -1018,6 +1076,12 @@ main > section.rise-sec::before {
   .about, .journey { padding: 74px 0; }
   .work { padding: 74px 0 84px; border-radius: 24px 24px 0 0; }
   .stack { padding: 80px 0; }
+  .idea { padding: 80px 0 76px; }
+  .idea__title { font-size: clamp(2.3rem, 11vw, 3rem); margin-bottom: 28px; }
+  .idea__form { gap: 8px; }
+  .idea__icon { width: 34px; height: 34px; }
+  .idea__input { font-size: 14px; }
+  .idea__sign { margin-top: 28px; font-size: 1.4rem; }
   .contact { padding-top: 80px; }
   .contact__row { grid-template-columns: 1fr auto; gap: 4px 12px; padding: 18px 0; }
   .contact__label { grid-column: 1 / -1; }
