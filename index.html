@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
 <script>/* set the saved theme before the first paint, so a light visitor never sees the night flash */(function(){try{if(localStorage.getItem("theme")==="light"){document.documentElement.setAttribute("data-theme","light");}}catch(e){}})();</script>
-<link rel="stylesheet" href="style.css?v=94" />
+<link rel="stylesheet" href="style.css?v=95" />
 </head>
 <body>
 
@@ -55,6 +55,11 @@
         <source src="assets/hero-gemini-2.mp4" type="video/mp4" />
       </video>
       <span class="hero__veil" aria-hidden="true"></span>
+    </div>
+
+    <div class="guide guide--hero" aria-hidden="true">
+      <img class="guide__img guide__img--closed" src="assets/guide-closed.png" alt="" width="405" height="900" />
+      <img class="guide__img guide__img--open" src="assets/guide-open.png" alt="" width="405" height="900" />
     </div>
 
     <div class="hero__copy">
@@ -236,9 +241,6 @@
           work you can open in a browser.
         </p>
       </div>
-      <div class="about__accent" data-reveal aria-hidden="true">
-        <img src="assets/cutout.webp" alt="" width="480" height="560" />
-      </div>
     </div>
   </section>
 
@@ -383,12 +385,6 @@
 
 </main>
 
-<!-- the guide: one character that follows the sections and talks on entry.
-     It is decorative; the words are always in the page itself. -->
-<div class="guide guide--fixed" id="guide-fixed" aria-hidden="true">
-  <img class="guide__img guide__img--closed" src="assets/guide-closed.png" alt="" width="405" height="900" />
-  <img class="guide__img guide__img--open" src="assets/guide-open.png" alt="" width="405" height="900" />
-</div>
 
 <div class="toast" id="toast" role="status" aria-live="polite" hidden>
   <span class="toast__dot" aria-hidden="true"></span><span id="toast-msg">Copied</span>
@@ -401,6 +397,6 @@
 </button>
 <div class="theme-wipe" id="theme-wipe" aria-hidden="true"></div>
 
-<script src="script.js?v=94"></script>
+<script src="script.js?v=95"></script>
 </body>
 </html>

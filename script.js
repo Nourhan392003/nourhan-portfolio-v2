@@ -177,77 +177,14 @@
   })();
 
   /* ── the guide ────────────────────────────────────────────
-     one character that travels with the sections. Below 1240 it is copied
-     into each section so it sits in the flow; at 1240 and up the single
-     fixed copy in the gutter is used. It talks for a beat when a section
-     becomes the active one. */
+     one character, in the hero only: it rides with the hero and scrolls away
+     with it. It used to be copied into every section and pinned in the gutter,
+     which made it look like it was stuck to the screen. It talks once. */
   (function () {
-    var fixed = document.getElementById('guide-fixed');
-    var seq = document.querySelector('.panelseq');
-    var workSec = document.querySelector('.work');
-    var stackSec = document.querySelector('.stack');
-    var secs = [].slice.call(document.querySelectorAll('main > section')).filter(function (s) {
-      return !s.classList.contains('hero') && !s.classList.contains('panelseq') && !s.classList.contains('deck');
-    });
-    if (!fixed || !secs.length) return;
-
-    var flows = [];
-    secs.forEach(function (s) {
-      var wrap = s.querySelector('.wrap') || s;
-      var g = document.createElement('div');
-      g.className = 'guide guide--flow';
-      g.setAttribute('aria-hidden', 'true');
-      g.innerHTML = fixed.innerHTML;
-      wrap.insertBefore(g, wrap.firstChild);
-      flows.push(g);
-    });
-
-    function talk(g) {
-      if (!g || reduced) return;
-      g.classList.add('is-talking');
-      clearTimeout(g._t);
-      g._t = setTimeout(function () { g.classList.remove('is-talking'); }, 1600);
-    }
-
-    var seen = [];
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        var i = secs.indexOf(en.target);
-        if (i < 0) return;
-        if (en.isIntersecting && !seen[i]) { seen[i] = true; talk(flows[i]); }
-        if (!en.isIntersecting && en.boundingClientRect.top > 0) seen[i] = false;
-      });
-    }, { rootMargin: '-38% 0px -38% 0px', threshold: 0 });
-    secs.forEach(function (s) { io.observe(s); });
-
-    /* the fixed copy only exists while a section after the panel is on screen */
-    var ticking = false;
-    function paint() {
-      ticking = false;
-      var vh = window.innerHeight || 1;
-      var on = false;
-      for (var i = 0; i < secs.length; i++) {
-        var r = secs[i].getBoundingClientRect();
-        if (r.top < vh * 0.82 && r.bottom > vh * 0.18) { on = true; break; }
-      }
-      if (seq) {
-        var sr = seq.getBoundingClientRect();
-        if (sr.top < vh * 0.5 && sr.bottom > vh * 0.5) on = false;
-      }
-      /* the work grid and the skill columns run the full width of the page, so
-         the floating copy would stand on their text; it steps aside for them */
-      var wide = [workSec, stackSec];
-      for (var j = 0; j < wide.length; j++) {
-        if (!wide[j]) continue;
-        var br = wide[j].getBoundingClientRect();
-        if (br.top < vh * 0.82 && br.bottom > vh * 0.18) { on = false; break; }
-      }
-      fixed.classList.toggle('is-on', on);
-    }
-    function req() { if (!ticking) { ticking = true; requestAnimationFrame(paint); } }
-    window.addEventListener('scroll', req, { passive: true });
-    window.addEventListener('resize', req, { passive: true });
-    paint();
+    var g = document.querySelector('.guide--hero');
+    if (!g || reduced) return;
+    setTimeout(function () { g.classList.add('is-talking'); }, 1400);
+    setTimeout(function () { g.classList.remove('is-talking'); }, 3000);
   })();
 
   /* ── nav jumps ──────────────────────────────────────────────
