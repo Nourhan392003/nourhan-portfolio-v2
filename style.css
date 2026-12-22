@@ -1522,3 +1522,12 @@ body.is-case .nav { background: rgba(5, 7, 15, 0.92); border-bottom-color: var(-
   .proj__shot img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
   .proj__body { width: 100%; }
 }
+
+/* phone: the cards flow instead of piling up. On a 390 wide screen a stuck
+   card keeps only a sliver uncovered once the next one arrives, so its two
+   links were being covered before she could tap them. Flowing keeps every
+   card, and both of its links, reachable while it is on screen. */
+@media (max-width: 900px) {
+  .proj { position: static; }
+  .works { gap: 22px; }
+}
