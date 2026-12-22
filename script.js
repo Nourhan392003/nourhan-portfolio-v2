@@ -951,9 +951,14 @@
 
 
   /* ── the cord ─────────────────────────────────────────────
-     Pull it down (or click it) and the page turns over from the bead out:
-     a disc grows out of the bead, the theme swaps while the disc covers the
-     screen, and the cord springs back. The choice is remembered. */
+     Tap it, click it or pull it down, and the page turns over from the bead
+     out: a disc grows out of the bead, the theme swaps while the disc covers
+     the screen, the cord springs back. The choice is remembered.
+
+     It has to work on a phone in Safari, so: the whole 56px-wide column is
+     the hit area, not the 15px bead; pointer events are used where they
+     exist, touch events where they do not; and a plain click is kept as a
+     last resort for keyboards and assistive tech. One toggle per gesture. */
   (function () {
     var btn = document.getElementById('cord');
     var wipe = document.getElementById('theme-wipe');
@@ -961,8 +966,10 @@
     var root = document.documentElement;
     var line = btn.querySelector('.cord__line');
     var bead = btn.querySelector('.cord__bead');
-    var THRESHOLD = 34;
+    var THRESHOLD = 26;          /* a deliberate pull, not a wobble */
+    var TAP_SLOP = 10;           /* a finger never holds still */
     var dragging = false, startY = 0, pull = 0, pointerId = null;
+    var lastGesture = 0;         /* when the last gesture finished */
 
     function current() { return root.getAttribute('data-theme') === 'light' ? 'light' : 'dark'; }
 
@@ -982,57 +989,85 @@
     }
 
     function toggle() {
+      lastGesture = Date.now();
       var next = current() === 'light' ? 'dark' : 'light';
       var r = bead.getBoundingClientRect();
       var x = r.left + r.width / 2, y = r.top + r.height / 2;
       var far = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y)) + 60;
-      if (wipe) {
-        wipe.style.left = x + 'px';
-        wipe.style.top = y + 'px';
-        wipe.style.setProperty('--wipe-s', (far * 2 / 12).toFixed(1));
-        wipe.style.setProperty('--wipe-bg', next === 'light' ? '#f3efe6' : '#05070f');
-        wipe.style.setProperty('--wipe-ring', next === 'light' ? 'rgba(20, 22, 31, 0.28)' : 'rgba(233, 234, 243, 0.45)');
-        wipe.classList.remove('is-on');
-        void wipe.offsetWidth;
-        wipe.classList.add('is-on');
-        window.setTimeout(function () { apply(next); }, 400);
-        window.setTimeout(function () { wipe.classList.remove('is-on'); }, 620);
-      } else {
-        apply(next);
-      }
+      if (!wipe) { apply(next); return; }
+      wipe.style.left = x + 'px';
+      wipe.style.top = y + 'px';
+      wipe.style.setProperty('--wipe-s', (far * 2 / 12).toFixed(1));
+      wipe.style.setProperty('--wipe-bg', next === 'light' ? '#f3efe6' : '#05070f');
+      wipe.style.setProperty('--wipe-ring', next === 'light' ? 'rgba(20, 22, 31, 0.28)' : 'rgba(233, 234, 243, 0.45)');
+      wipe.classList.remove('is-on');
+      void wipe.offsetWidth;
+      wipe.classList.add('is-on');
+      window.setTimeout(function () { apply(next); }, 380);
+      window.setTimeout(function () { wipe.classList.remove('is-on'); }, 620);
     }
 
-    function release() {
+    function start(y) { dragging = true; startY = y; setPull(0); btn.classList.add('is-pulling'); }
+    function move(y) { if (dragging) setPull(y - startY); }
+    function finish(y) {
       if (!dragging) return;
       dragging = false;
       btn.classList.remove('is-pulling');
+      var travelled = Math.max(pull, Math.abs((y || startY) - startY));
       setPull(0);
-      if (pull >= THRESHOLD) toggle();
+      if (travelled < TAP_SLOP || pull >= THRESHOLD || travelled >= THRESHOLD) toggle();
     }
 
-    btn.addEventListener('pointerdown', function (e) {
-      dragging = true; pointerId = e.pointerId; startY = e.clientY; setPull(0);
-      btn.classList.add('is-pulling');
-      if (btn.setPointerCapture) { try { btn.setPointerCapture(e.pointerId); } catch (err) {} }
+    if (window.PointerEvent) {
+      btn.addEventListener('pointerdown', function (e) {
+        if (e.button !== undefined && e.button > 0) return;
+        pointerId = e.pointerId;
+        start(e.clientY);
+        if (btn.setPointerCapture) { try { btn.setPointerCapture(e.pointerId); } catch (err) {} }
+        e.preventDefault();
+      });
+      btn.addEventListener('pointermove', function (e) {
+        if (!dragging || (pointerId !== null && e.pointerId !== pointerId)) return;
+        move(e.clientY);
+        if (e.cancelable) e.preventDefault();
+      }, { passive: false });
+      btn.addEventListener('pointerup', function (e) {
+        if (!dragging) return;
+        finish(e.clientY);
+        e.preventDefault();
+      });
+      btn.addEventListener('pointercancel', function () { if (dragging) finish(null); });
+    } else {
+      /* older WebKit without pointer events: touch directly */
+      btn.addEventListener('touchstart', function (e) {
+        var t = e.changedTouches[0];
+        start(t.clientY);
+        if (e.cancelable) e.preventDefault();
+      }, { passive: false });
+      btn.addEventListener('touchmove', function (e) {
+        var t = e.changedTouches[0];
+        move(t.clientY);
+        if (e.cancelable) e.preventDefault();
+      }, { passive: false });
+      btn.addEventListener('touchend', function (e) {
+        var t = e.changedTouches[0];
+        finish(t ? t.clientY : null);
+      });
+      btn.addEventListener('touchcancel', function () { if (dragging) finish(null); });
+    }
+
+    /* keyboard, assistive tech, and anything that only sends a click. A click
+       that follows a pointer or touch gesture within half a second is the same
+       gesture, so it is ignored. */
+    btn.addEventListener('click', function (e) {
       e.preventDefault();
+      if (Date.now() - lastGesture < 500) return;
+      toggle();
     });
-    btn.addEventListener('pointermove', function (e) {
-      if (!dragging || e.pointerId !== pointerId) return;
-      setPull(e.clientY - startY);
-    });
-    btn.addEventListener('pointerup', function (e) {
-      if (!dragging) return;
-      if (pull < 6) { /* a tap, not a drag: a short tug is enough */
-        dragging = false; btn.classList.remove('is-pulling'); setPull(0); toggle(); return;
-      }
-      release();
-    });
-    btn.addEventListener('pointercancel', release);
     btn.addEventListener('keydown', function (e) {
       if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
     });
 
-    /* the bead colour follows the saved theme on load */
     btn.setAttribute('aria-pressed', current() === 'light' ? 'true' : 'false');
   })();
 

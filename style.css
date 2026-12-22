@@ -2295,10 +2295,14 @@ html[data-theme="light"] .nav.is-warm .brand__face { border-color: rgba(20, 22, 
    going dark, with a soft ring at its leading edge.
    ============================================================ */
 .cord {
-  position: fixed; top: 74px; right: 26px; z-index: 39;
+  /* the whole column is the target, not the 15px bead: a thumb on a phone has
+     to be able to grab it without aiming. 56px wide, 98px tall. */
+  position: fixed; top: 74px; right: 6px; z-index: 39;
+  width: 56px; height: 98px;
   display: flex; flex-direction: column; align-items: center;
   padding: 0; background: none; border: 0; cursor: grab;
   touch-action: none; -webkit-tap-highlight-color: transparent;
+  -webkit-user-select: none; user-select: none;
 }
 .cord:active { cursor: grabbing; }
 .cord__line {
@@ -2350,9 +2354,9 @@ html[data-theme="light"] .cord__bead {
   .cord__line, .cord__bead { transition-duration: 0.01s; }
 }
 @media (max-width: 900px) {
-  .cord { top: 66px; right: 14px; }
+  .cord { top: 72px; right: 2px; width: 56px; height: 92px; }
   .cord__line { height: 58px; }
-  .cord__bead { width: 15px; height: 15px; }
+  .cord__bead { width: 16px; height: 16px; }
 }
 
 /* ── the guide, hero only ────────────────────────────────────
