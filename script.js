@@ -1057,6 +1057,30 @@
       if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
     });
 
+    /* where it hangs: at the light in the film, computed from the video's own
+       box so it lands in the same place at every width, and clamped clear of
+       the menu button on a phone. It always starts at the very top edge. */
+    function place() {
+      var v = document.getElementById('hero-video');
+      var w = btn.offsetWidth || 56;
+      var vw = window.innerWidth || 390;
+      var x = vw * 0.86;
+      if (v) {
+        var vr = v.getBoundingClientRect();
+        if (vr.width) x = vr.left + vr.width * 0.88;
+      }
+      var clearRight = vw <= 900 ? 88 : 10;   /* keep off the menu button */
+      x = Math.min(x - w / 2, vw - w - clearRight);
+      x = Math.max(6, x);
+      btn.style.left = Math.round(x) + 'px';
+      btn.style.top = '0px';
+    }
+    place();
+    window.addEventListener('resize', place, { passive: true });
+    window.addEventListener('orientationchange', place, { passive: true });
+    var hv = document.getElementById('hero-video');
+    if (hv) { hv.addEventListener('loadedmetadata', place); window.addEventListener('load', place); }
+
     btn.setAttribute('aria-pressed', current() === 'light' ? 'true' : 'false');
   })();
 
