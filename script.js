@@ -1012,6 +1012,93 @@
     measure();
   })();
 
+
+  /* ── the cord ─────────────────────────────────────────────
+     Pull it down (or click it) and the page turns over from the bead out:
+     a disc grows out of the bead, the theme swaps while the disc covers the
+     screen, and the cord springs back. The choice is remembered. */
+  (function () {
+    var btn = document.getElementById('cord');
+    var wipe = document.getElementById('theme-wipe');
+    if (!btn) return;
+    var root = document.documentElement;
+    var line = btn.querySelector('.cord__line');
+    var bead = btn.querySelector('.cord__bead');
+    var THRESHOLD = 34;
+    var dragging = false, startY = 0, pull = 0, pointerId = null;
+
+    function current() { return root.getAttribute('data-theme') === 'light' ? 'light' : 'dark'; }
+
+    function apply(theme) {
+      if (theme === 'light') root.setAttribute('data-theme', 'light');
+      else root.removeAttribute('data-theme');
+      try { localStorage.setItem('theme', theme); } catch (e) {}
+      btn.setAttribute('aria-pressed', theme === 'light' ? 'true' : 'false');
+      btn.setAttribute('aria-label', theme === 'light' ? 'Switch to the night theme' : 'Switch to the cream theme');
+    }
+
+    function setPull(px) {
+      pull = Math.max(0, Math.min(120, px));
+      var stretch = 1 + pull / Math.max(1, line.offsetHeight);
+      btn.style.setProperty('--pull', pull.toFixed(1) + 'px');
+      btn.style.setProperty('--stretch', stretch.toFixed(3));
+    }
+
+    function toggle() {
+      var next = current() === 'light' ? 'dark' : 'light';
+      var r = bead.getBoundingClientRect();
+      var x = r.left + r.width / 2, y = r.top + r.height / 2;
+      var far = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y)) + 60;
+      if (wipe) {
+        wipe.style.left = x + 'px';
+        wipe.style.top = y + 'px';
+        wipe.style.setProperty('--wipe-s', (far * 2 / 12).toFixed(1));
+        wipe.style.setProperty('--wipe-bg', next === 'light' ? '#f3efe6' : '#05070f');
+        wipe.style.setProperty('--wipe-ring', next === 'light' ? 'rgba(20, 22, 31, 0.28)' : 'rgba(233, 234, 243, 0.45)');
+        wipe.classList.remove('is-on');
+        void wipe.offsetWidth;
+        wipe.classList.add('is-on');
+        window.setTimeout(function () { apply(next); }, 400);
+        window.setTimeout(function () { wipe.classList.remove('is-on'); }, 620);
+      } else {
+        apply(next);
+      }
+    }
+
+    function release() {
+      if (!dragging) return;
+      dragging = false;
+      btn.classList.remove('is-pulling');
+      setPull(0);
+      if (pull >= THRESHOLD) toggle();
+    }
+
+    btn.addEventListener('pointerdown', function (e) {
+      dragging = true; pointerId = e.pointerId; startY = e.clientY; setPull(0);
+      btn.classList.add('is-pulling');
+      if (btn.setPointerCapture) { try { btn.setPointerCapture(e.pointerId); } catch (err) {} }
+      e.preventDefault();
+    });
+    btn.addEventListener('pointermove', function (e) {
+      if (!dragging || e.pointerId !== pointerId) return;
+      setPull(e.clientY - startY);
+    });
+    btn.addEventListener('pointerup', function (e) {
+      if (!dragging) return;
+      if (pull < 6) { /* a tap, not a drag: a short tug is enough */
+        dragging = false; btn.classList.remove('is-pulling'); setPull(0); toggle(); return;
+      }
+      release();
+    });
+    btn.addEventListener('pointercancel', release);
+    btn.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
+    });
+
+    /* the bead colour follows the saved theme on load */
+    btn.setAttribute('aria-pressed', current() === 'light' ? 'true' : 'false');
+  })();
+
   /* ── year ───────────────────────────────────────────────── */
   var year = document.getElementById('year');
   if (year) year.textContent = String(new Date().getFullYear());
