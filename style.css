@@ -1124,20 +1124,44 @@ main > section.rise-sec::before {
    edge, so the name sits on the picture while her face stays clear */
 @media (max-width: 900px) {
   .hero--film { display: flex; flex-direction: column; min-height: 100svh; }
-  /* the film block takes the clip's own 9:16 shape, so cover crops nothing and
-     she stands in the frame head to heels. It sits in the flow, so the copy
-     starts under her feet instead of covering her legs. */
-  .hero__film { position: relative; inset: auto; width: 100%; height: auto; aspect-ratio: 9 / 16; flex: none; }
-  .hero__ambient { display: none; }
+  /* the film runs the full height of the hero, behind the copy. Her whole figure
+     sits in the band above the text, uncropped, and the blurred bed carries the
+     film down behind the copy so the text sits on the film, not beside it. */
+  .hero__film { position: absolute; inset: 0; width: auto; height: auto; aspect-ratio: auto; flex: none; }
+  /* the bed sits at nearly the sharp clip's own exposure here: on a phone the
+     sharp figure is small, and any gap in brightness between the two layers
+     turns her into a bright card pasted on the page */
+  .hero__ambient { display: block; filter: blur(40px) saturate(1.2) brightness(0.92); object-position: 50% 30%; }
   .hero__bgvid {
-    position: absolute; inset: 0; width: 100%; height: 100%;
-    object-fit: cover; object-position: 50% 50%;
-    -webkit-mask-image: none; mask-image: none;
+    position: absolute; top: 84px; left: 50%; right: auto;
+    transform: translateX(-50%);
+    height: 31svh; width: auto;
+    object-fit: contain;
+    filter: saturate(1.02) contrast(0.88) brightness(1.07);
+    /* the edges dissolve into the bed, so the sharp figure reads as the film
+       continuing rather than a card pasted on top of it. The fallback is one
+       ellipse; where mask compositing exists the two straight gradients give a
+       clean feather right to each edge with her whole body left sharp. */
+    -webkit-mask-image: radial-gradient(ellipse 50% 54% at 50% 45%, #000 56%, rgba(0, 0, 0, 0.6) 82%, rgba(0, 0, 0, 0) 100%);
+    mask-image: radial-gradient(ellipse 50% 54% at 50% 45%, #000 56%, rgba(0, 0, 0, 0.6) 82%, rgba(0, 0, 0, 0) 100%);
+  }
+  @supports ((mask-composite: intersect) or (-webkit-mask-composite: source-in)) {
+    .hero__bgvid {
+      -webkit-mask-image:
+        linear-gradient(90deg, rgba(0, 0, 0, 0) 0%, #000 26%, #000 74%, rgba(0, 0, 0, 0) 100%),
+        linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, #000 8%, #000 90%, rgba(0, 0, 0, 0) 100%);
+      -webkit-mask-composite: source-in;
+      mask-image:
+        linear-gradient(90deg, rgba(0, 0, 0, 0) 0%, #000 26%, #000 74%, rgba(0, 0, 0, 0) 100%),
+        linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, #000 8%, #000 90%, rgba(0, 0, 0, 0) 100%);
+      mask-composite: intersect;
+    }
   }
   .hero__veil {
     background:
-      linear-gradient(180deg, rgba(15, 8, 36, 0.86) 0%, rgba(15, 8, 36, 0.08) 15%, rgba(15, 8, 36, 0) 26%),
-      linear-gradient(180deg, rgba(36, 24, 71, 0) 84%, rgba(36, 24, 71, 0.62) 94%, #241847 100%);
+      linear-gradient(180deg, rgba(15, 8, 36, 0.92) 0%, rgba(15, 8, 36, 0.14) 7%, rgba(15, 8, 36, 0) 12%),
+      radial-gradient(72% 34% at 50% 26%, rgba(20, 12, 44, 0) 42%, rgba(20, 12, 44, 0.72) 78%, rgba(20, 12, 44, 0.9) 100%),
+      linear-gradient(180deg, rgba(36, 24, 71, 0) 32%, rgba(36, 24, 71, 0.55) 40%, rgba(36, 24, 71, 0.78) 54%, rgba(36, 24, 71, 0.88) 100%);
   }
   /* the copy must size to its content here: with a 100% height it clipped its
      own children and the caption card landed on top of the sound button */
@@ -1146,7 +1170,7 @@ main > section.rise-sec::before {
     flex: none;
     justify-content: flex-start;
     padding: 0 20px;
-    margin-top: -18px;
+    margin-top: 33svh;
     order: 1;
   }
   .hero--film .hero__name { font-size: clamp(2.75rem, 14.6vw, 3.8rem); }
