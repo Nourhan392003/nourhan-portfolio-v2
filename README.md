@@ -9,10 +9,11 @@ Deployed on GitHub Pages from `main`.
 
 ## Music
 
-`ambient.mp3` (repo root) is a 90 second seamless loop, mono, 64 kbps, 720 KB.
+`ambient.mp3` (repo root) is a 90 second loop, mono, 80 kbps, 900 KB.
 
-- Track: **"LA1" by Moby**, from *Long Ambients 1: Calm. Sleep.* (2016).
-- Licence: **public domain**. Moby released the album as a free download and the file is tagged as a public-domain release by its author on Wikimedia Commons.
-- Source: https://commons.wikimedia.org/wiki/File:Moby_-_LA1.mp3 (original release: https://moby.com/journal/new-ambient-album-free-download/)
+- Track: **"Meditation Impromptu 01" by Kevin MacLeod** (incompetech.com).
+- Licence: **Creative Commons Attribution 4.0 (CC BY 4.0)**, http://creativecommons.org/licenses/by/4.0/ . Free to use, including commercially, with credit to the composer.
+- Source: https://incompetech.com/music/royalty-free/mp3-royaltyfree/Meditation%20Impromptu%2001.mp3
+- Credit line to keep with the site: *"Meditation Impromptu 01" by Kevin MacLeod (incompetech.com), licensed under CC BY 4.0.*
 
-It never starts when the page opens. It comes in on the reader's first scroll, and on the first tap or key if the browser insists on a gesture. The small round button at the bottom left is the mute, it appears once the music has started, and it remembers the choice in `localStorage` under `nourhan:music`. While the hero clip is playing with its sound on, the music drops to almost nothing and returns when she stops.
+Solo piano, no vocals, no percussion. It never starts when the page opens. It comes in on the reader's first scroll, and on the first tap or key if the browser insists on a gesture. The small round button at the bottom left is the mute, it appears once the music has started, and it remembers the choice in `localStorage` under `nourhan:music`. While the hero clip is playing with its sound on, the music drops to almost nothing and returns when she stops.

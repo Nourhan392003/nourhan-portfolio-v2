@@ -1103,9 +1103,11 @@
      for the next visit. While she is talking (the hero clip playing with its
      sound on) the music drops to almost nothing and comes back when she
      stops, so the two never fight.
-     Track: "LA1" by Moby, from Long Ambients 1: Calm. Sleep. (2016),
-     released by the artist into the public domain.
-     Source and licence: https://commons.wikimedia.org/wiki/File:Moby_-_LA1.mp3 */
+     Track: "Meditation Impromptu 01" by Kevin MacLeod (incompetech.com),
+     licensed under Creative Commons Attribution 4.0 (CC BY 4.0),
+     http://creativecommons.org/licenses/by/4.0/ . The credit is repeated in
+     README.md, which is what the licence asks for.
+     Source: https://incompetech.com/music/royalty-free/mp3-royaltyfree/Meditation%20Impromptu%2001.mp3 */
   (function () {
     var music = document.getElementById('ambient');
     var btn = document.getElementById('music-toggle');
