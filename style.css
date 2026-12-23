@@ -328,16 +328,6 @@ a { color: inherit; text-decoration: none; }
    studio violet are the same colour and no seam shows where the page begins. */
 .hero--film { display: block; padding: 0; background: #241847; }
 .hero__film { position: absolute; inset: 0; z-index: 0; overflow: hidden; }
-/* the ambient bed: the same clip, blurred and held back, so the hero is still
-   made of the film even where the sharp copy no longer reaches */
-.hero__ambient {
-  position: absolute; inset: -10%;
-  width: 120%; height: 120%;
-  object-fit: cover; object-position: 50% 38%;
-  filter: blur(46px) saturate(1.2) brightness(0.52);
-  transform: scale(1.04);
-  pointer-events: none;
-}
 .hero__bgvid {
   /* the clip is 720x1280 portrait and she fills it head to heels, so the sharp
      copy is fitted to the hero's height and never cropped: the whole figure
@@ -345,9 +335,8 @@ a { color: inherit; text-decoration: none; }
   position: absolute; right: 0; top: 0;
   height: 100%; width: auto; max-width: none;
   filter: saturate(1.03) contrast(1.02);
-  /* her panel dissolves into the bed instead of ending on a hard edge */
-  -webkit-mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.6) 13%, #000 34%);
-  mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.6) 13%, #000 34%);
+  /* a clean edge: no bed behind it and no feather, so the film ends where the
+     picture ends */
 }
 /* the scrim: solid violet under the type on the left, thinning to nothing
    where she stands, a shade under the nav and another under the caption */
@@ -1120,58 +1109,47 @@ main > section.rise-sec::before {
   .timeline li { grid-template-columns: 1fr; gap: 6px; }
 }
 
-/* phone: the film fills the top of the hero and the copy runs over its lower
-   edge, so the name sits on the picture while her face stays clear */
+/* phone: the film is a clean-edged picture on the right and the copy sits
+   beside it, not under it. No blurred bed, no halo, no feather: the picture
+   ends on a hard edge. The copy keeps its size and takes the width it needs,
+   so the film gives up width instead of the text shrinking. */
 @media (max-width: 900px) {
-  .hero--film { display: flex; flex-direction: column; min-height: 100svh; }
-  /* the film runs the full height of the hero, behind the copy. Her whole figure
-     sits in the band above the text, uncropped, and the blurred bed carries the
-     film down behind the copy so the text sits on the film, not beside it. */
-  .hero__film { position: absolute; inset: 0; width: auto; height: auto; aspect-ratio: auto; flex: none; }
-  /* the bed sits at nearly the sharp clip's own exposure here: on a phone the
-     sharp figure is small, and any gap in brightness between the two layers
-     turns her into a bright card pasted on the page */
-  .hero__ambient { display: block; filter: blur(40px) saturate(1.2) brightness(0.92); object-position: 50% 30%; }
+  .hero--film {
+    --film-w: clamp(104px, 33vw, 140px);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--film-w);
+    align-items: start;
+    column-gap: 12px;
+    padding: 84px 0 28px 20px;
+    min-height: 100svh;
+  }
+  /* the picture: 9:16, flush to the right edge, nothing behind it */
+  .hero__film {
+    position: relative; inset: auto;
+    grid-column: 2; grid-row: 1;
+    width: var(--film-w);
+    height: auto; aspect-ratio: 9 / 16;
+    overflow: hidden;
+    background: #1b1036;
+  }
   .hero__bgvid {
-    position: absolute; top: 84px; left: 50%; right: auto;
-    transform: translateX(-50%);
-    height: 31svh; width: auto;
+    position: absolute; inset: 0; top: 0; left: 0; right: auto;
+    width: 100%; height: 100%;
+    transform: none;
     object-fit: contain;
-    filter: saturate(1.02) contrast(0.88) brightness(1.07);
-    /* the edges dissolve into the bed, so the sharp figure reads as the film
-       continuing rather than a card pasted on top of it. The fallback is one
-       ellipse; where mask compositing exists the two straight gradients give a
-       clean feather right to each edge with her whole body left sharp. */
-    -webkit-mask-image: radial-gradient(ellipse 50% 54% at 50% 45%, #000 56%, rgba(0, 0, 0, 0.6) 82%, rgba(0, 0, 0, 0) 100%);
-    mask-image: radial-gradient(ellipse 50% 54% at 50% 45%, #000 56%, rgba(0, 0, 0, 0.6) 82%, rgba(0, 0, 0, 0) 100%);
+    filter: none;
+    -webkit-mask-image: none; mask-image: none;
   }
-  @supports ((mask-composite: intersect) or (-webkit-mask-composite: source-in)) {
-    .hero__bgvid {
-      -webkit-mask-image:
-        linear-gradient(90deg, rgba(0, 0, 0, 0) 0%, #000 26%, #000 74%, rgba(0, 0, 0, 0) 100%),
-        linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, #000 8%, #000 90%, rgba(0, 0, 0, 0) 100%);
-      -webkit-mask-composite: source-in;
-      mask-image:
-        linear-gradient(90deg, rgba(0, 0, 0, 0) 0%, #000 26%, #000 74%, rgba(0, 0, 0, 0) 100%),
-        linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, #000 8%, #000 90%, rgba(0, 0, 0, 0) 100%);
-      mask-composite: intersect;
-    }
-  }
-  .hero__veil {
-    background:
-      linear-gradient(180deg, rgba(15, 8, 36, 0.92) 0%, rgba(15, 8, 36, 0.14) 7%, rgba(15, 8, 36, 0) 12%),
-      radial-gradient(72% 34% at 50% 26%, rgba(20, 12, 44, 0) 42%, rgba(20, 12, 44, 0.72) 78%, rgba(20, 12, 44, 0.9) 100%),
-      linear-gradient(180deg, rgba(36, 24, 71, 0) 32%, rgba(36, 24, 71, 0.55) 40%, rgba(36, 24, 71, 0.78) 54%, rgba(36, 24, 71, 0.88) 100%);
-  }
-  /* the copy must size to its content here: with a 100% height it clipped its
-     own children and the caption card landed on top of the sound button */
+  .hero__veil { display: none; }
+  /* the copy sizes to its content and sits in the left column */
   .hero--film .hero__copy {
+    grid-column: 1; grid-row: 1;
     height: auto; min-height: 0; max-width: none;
     flex: none;
     justify-content: flex-start;
-    padding: 0 20px;
-    margin-top: 33svh;
-    order: 1;
+    padding: 0 4px 0 0;
+    margin-top: 0;
+    order: 0;
   }
   .hero--film .hero__name { font-size: clamp(2.75rem, 14.6vw, 3.8rem); }
   /* she leans toward the lens mid-clip and her hijab passes under the wordmark */
@@ -1180,6 +1158,13 @@ main > section.rise-sec::before {
   .hero--film .hero__tagline { font-size: clamp(1.08rem, 5.1vw, 1.45rem); line-height: 1.2; }
   .hero--film .hero__lede { font-size: 12.4px; line-height: 1.45; }
   .hero__voice { margin-top: 14px; }
+  /* the meta row stays on one line and keeps its size. It needs more width than
+     the column has, so it runs on past the column edge under the picture rather
+     than wrapping or shrinking */
+  .hero--film .hero__chips {
+    width: max-content; max-width: calc(100vw - 20px);
+    flex-wrap: nowrap;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -2241,9 +2226,11 @@ html[data-theme="light"] body { background: var(--paper); color: var(--paper-ink
    light while her film is still there */
 html[data-theme="light"] .hero--film { background: #efe9dc; }
 html[data-theme="light"] .hero__bgvid { opacity: 0.5; filter: saturate(0.9) contrast(0.95); }
-/* on the cream page the bed only greys the paper, so it steps aside and the
-   washed film sits on the page itself */
-html[data-theme="light"] .hero__ambient { display: none; }
+/* on a phone the film is a clean-edged picture, so on the cream page it stays
+   a photograph instead of a 50% wash that reads as a faded rectangle */
+@media (max-width: 900px) {
+  html[data-theme="light"] .hero__bgvid { opacity: 0.95; filter: saturate(0.98) contrast(0.98); }
+}
 html[data-theme="light"] .hero__veil {
   background:
     linear-gradient(92deg, rgba(244, 240, 230, 0.96) 0%, rgba(244, 240, 230, 0.86) 30%, rgba(244, 240, 230, 0.42) 58%, rgba(244, 240, 230, 0.08) 84%),

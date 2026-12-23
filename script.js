@@ -1057,33 +1057,31 @@
       if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
     });
 
-    /* where it hangs: at the light in the film, computed from the video's own
-       box so it lands in the same place at every width, and clamped clear of
-       the menu button on a phone. It always starts at the very top edge. */
+    /* where it hangs: at the right edge of the screen, at every width. It never
+       slides toward the middle. If the nav's own controls sit under it, it
+       starts below them instead, so the two never touch. */
     function place() {
-      var v = document.getElementById('hero-video');
       var w = btn.offsetWidth || 56;
       var vw = window.innerWidth || 390;
-      var x = vw * 0.86;
-      if (v) {
-        var vr = v.getBoundingClientRect();
-        if (vr.width) x = vr.left + vr.width * 0.88;
-      }
-      x = x - w / 2;
-      /* never let it hang over the nav's own controls: if the column would
-         touch the CV pill or the menu button, step it to their left */
+      var x = vw - w - 6;
+      var top = 0;
+      var nav = document.querySelector('header.nav') || document.querySelector('.nav');
       var ctrls = [document.querySelector('.nav__cv'), document.getElementById('burger')];
       for (var i = 0; i < ctrls.length; i++) {
         var c = ctrls[i];
-        if (!c || c.offsetParent === null || !c.getBoundingClientRect().width) continue;
+        if (!c || c.offsetParent === null) continue;
         var cr = c.getBoundingClientRect();
-        if (cr.left < w + 24) continue;          /* not laid out yet */
-        if (x + w > cr.left - 8 && x < cr.right + 8) x = cr.left - w - 10;
+        if (!cr.width || !cr.height) continue;   /* not laid out yet */
+        /* does the control sit over the cord's column at the right edge? then
+           the cord starts below the whole nav, never beside the control */
+        if (cr.right > x - 8 && cr.left < x + w + 8) {
+          var nb = nav ? nav.getBoundingClientRect().bottom : cr.bottom;
+          top = Math.max(top, Math.round(Math.max(nb, cr.bottom)) + 2);
+        }
       }
-      x = Math.max(6, Math.min(x, vw - w - 6));
       btn.style.left = Math.round(x) + 'px';
       btn.style.right = 'auto';
-      btn.style.top = '0px';
+      btn.style.top = Math.round(top) + 'px';
       btn.classList.add('is-placed');
     }
     place();
