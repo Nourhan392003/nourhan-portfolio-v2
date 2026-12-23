@@ -335,8 +335,10 @@ a { color: inherit; text-decoration: none; }
   position: absolute; right: 0; top: 0;
   height: 100%; width: auto; max-width: none;
   filter: saturate(1.03) contrast(1.02);
-  /* a clean edge: no bed behind it and no feather, so the film ends where the
-     picture ends */
+  /* it bleeds off the top, right and bottom of the hero and dissolves into the
+     page's own violet on its left, so there is no box and no edge */
+  -webkit-mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.3) 11%, rgba(0, 0, 0, 0.82) 24%, #000 32%);
+  mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.3) 11%, rgba(0, 0, 0, 0.82) 24%, #000 32%);
 }
 /* the scrim: solid violet under the type on the left, thinning to nothing
    where she stands, a shade under the nav and another under the caption */
@@ -1109,45 +1111,37 @@ main > section.rise-sec::before {
   .timeline li { grid-template-columns: 1fr; gap: 6px; }
 }
 
-/* phone: the film is a clean-edged picture on the right and the copy sits
-   beside it, not under it. No blurred bed, no halo, no feather: the picture
-   ends on a hard edge. The copy keeps its size and takes the width it needs,
-   so the film gives up width instead of the text shrinking. */
+/* phone: the film is the hero's own background. It fills the hero's full
+   height, bleeds off the top, right and bottom edges, and dissolves into the
+   page's violet on its left with a soft gradient, so there is no box and no
+   edge anywhere. The copy sits in the left column over the part that has faded
+   out, beside her, not under her. */
 @media (max-width: 900px) {
   .hero--film {
-    --film-w: clamp(104px, 33vw, 140px);
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) var(--film-w);
-    align-items: start;
-    column-gap: 12px;
-    padding: 84px 0 28px 20px;
+    --film-left: calc(100vw - 21.94svh - 8px);
+    display: block;
+    padding: 0;
     min-height: 100svh;
   }
-  /* the picture: 9:16, flush to the right edge, nothing behind it */
-  .hero__film {
-    position: relative; inset: auto;
-    grid-column: 2; grid-row: 1;
-    width: var(--film-w);
-    height: auto; aspect-ratio: 9 / 16;
-    overflow: hidden;
-    background: #1b1036;
-  }
+  .hero__film { position: absolute; inset: 0; overflow: hidden; }
   .hero__bgvid {
-    position: absolute; inset: 0; top: 0; left: 0; right: auto;
-    width: 100%; height: 100%;
+    position: absolute; top: 0; left: var(--film-left); right: auto;
+    height: 100%; width: auto; max-width: none;
     transform: none;
-    object-fit: contain;
+    object-fit: cover;
     filter: none;
-    -webkit-mask-image: none; mask-image: none;
+    -webkit-mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.5) 6%, rgba(0, 0, 0, 0.92) 11%, #000 15%);
+    mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.5) 6%, rgba(0, 0, 0, 0.92) 11%, #000 15%);
   }
   .hero__veil { display: none; }
-  /* the copy sizes to its content and sits in the left column */
+  /* the copy keeps its size and sits on the left, over the faded film */
   .hero--film .hero__copy {
-    grid-column: 1; grid-row: 1;
-    height: auto; min-height: 0; max-width: none;
+    position: relative; z-index: 2;
+    height: auto; min-height: 0;
+    max-width: 64%;
     flex: none;
     justify-content: flex-start;
-    padding: 0 4px 0 0;
+    padding: 84px 0 28px 20px;
     margin-top: 0;
     order: 0;
   }
@@ -1159,8 +1153,8 @@ main > section.rise-sec::before {
   .hero--film .hero__lede { font-size: 12.4px; line-height: 1.45; }
   .hero__voice { margin-top: 14px; }
   /* the meta row stays on one line and keeps its size. It needs more width than
-     the column has, so it runs on past the column edge under the picture rather
-     than wrapping or shrinking */
+     the column has, so it runs on past the column edge rather than wrapping or
+     shrinking */
   .hero--film .hero__chips {
     width: max-content; max-width: calc(100vw - 20px);
     flex-wrap: nowrap;
