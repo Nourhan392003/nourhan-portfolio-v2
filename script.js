@@ -1095,6 +1095,124 @@
     btn.setAttribute('aria-pressed', current() === 'light' ? 'true' : 'false');
   })();
 
+  /* ── the room tone ──────────────────────────────────────────
+     Nothing plays when the page opens. The music comes in on the reader's
+     first scroll, and if the browser still wants a real gesture it comes in
+     on the first tap or key after that. The small round button is the mute:
+     it appears once the music has actually started and remembers the choice
+     for the next visit. While she is talking (the hero clip playing with its
+     sound on) the music drops to almost nothing and comes back when she
+     stops, so the two never fight.
+     Track: "LA1" by Moby, from Long Ambients 1: Calm. Sleep. (2016),
+     released by the artist into the public domain.
+     Source and licence: https://commons.wikimedia.org/wiki/File:Moby_-_LA1.mp3 */
+  (function () {
+    var music = document.getElementById('ambient');
+    var btn = document.getElementById('music-toggle');
+    if (!music || !btn) return;
+
+    var KEY = 'nourhan:music';
+    var LEVEL = 0.42;   /* quiet: she asked for a bed, not a soundtrack */
+    var DUCK = 0.05;    /* under her voice */
+    var video = document.getElementById('hero-video');
+
+    function read() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
+    function save(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
+
+    var wanted = read() !== 'off';
+    var shown = false;
+
+    function reveal() {
+      if (shown) return;
+      shown = true;
+      btn.hidden = false;
+      requestAnimationFrame(function () { btn.classList.add('is-on'); });
+    }
+
+    function paint() {
+      /* the button says what the reader chose, not what the browser is
+         doing this second */
+      var on = wanted;
+      btn.setAttribute('aria-pressed', String(on));
+      btn.setAttribute('aria-label', on ? 'Turn the music off' : 'Turn the music on');
+      btn.title = btn.getAttribute('aria-label');
+    }
+
+    var level = 0;
+    var raf = 0;
+    function goal() {
+      if (music.paused || !wanted) return 0;
+      var talking = video && !video.paused && !video.muted;
+      return talking ? DUCK : LEVEL;
+    }
+    function step() {
+      var g = goal();
+      level += (g - level) * 0.09;
+      if (Math.abs(g - level) < 0.004) { level = g; music.volume = level; raf = 0; return; }
+      music.volume = level;
+      raf = requestAnimationFrame(step);
+    }
+    function ramp() { if (!raf) raf = requestAnimationFrame(step); }
+
+    music.volume = 0;
+
+    function start() {
+      if (!wanted || !music.paused) return;
+      var p = music.play();
+      if (p && p.then) {
+        p.then(function () { reveal(); ramp(); paint(); })
+         .catch(function () { arm(); });
+      } else {
+        reveal(); ramp(); paint();
+      }
+    }
+
+    /* the first scroll is the invitation */
+    var scrolled = false;
+    function onScroll() {
+      if (window.pageYOffset < 24) return;
+      scrolled = true;
+      window.removeEventListener('scroll', onScroll, true);
+      start();
+    }
+    window.addEventListener('scroll', onScroll, true);
+
+    /* most browsers do not take a scroll as the gesture that allows sound,
+       so the first touch, click or key after the scroll is the one that
+       starts it. These are armed from the start, not only after a refusal,
+       because on a phone the touch that scrolls comes before the scroll */
+    function arm() {
+      ['pointerdown', 'touchstart', 'keydown'].forEach(function (n) {
+        window.addEventListener(n, function () {
+          if (scrolled && music.paused) start();
+        }, { once: true, capture: true, passive: true });
+      });
+    }
+    arm();
+
+    btn.addEventListener('click', function () {
+      wanted = !wanted;
+      save(wanted ? 'on' : 'off');
+      if (wanted) start();
+      ramp();
+      paint();
+    });
+
+    if (video) {
+      ['play', 'pause', 'ended', 'volumechange', 'playing'].forEach(function (n) {
+        video.addEventListener(n, ramp);
+      });
+    }
+
+    /* a reader who already answered the question keeps the button, so the
+       answer can be changed without hunting for it */
+    if (read()) {
+      if (document.readyState === 'complete') reveal();
+      else window.addEventListener('load', reveal, { once: true });
+    }
+    paint();
+  })();
+
   /* ── year ───────────────────────────────────────────────── */
   var year = document.getElementById('year');
   if (year) year.textContent = String(new Date().getFullYear());
