@@ -2857,3 +2857,17 @@ html[lang="ar"] .shot figcaption { letter-spacing: normal; text-transform: none;
 @media (max-width: 900px) {
   .case__hero { padding-bottom: 54px; }
 }
+
+/* ── hero meta row: six items ─────────────────────────────────
+   Instagram and YouTube joined EGYPT · AVAILABLE FOR HIRE ·
+   LINKEDIN · CV, so the row carries six labels instead of four.
+   It still holds one line at 390 (the phone she checks on) by
+   tightening the tracking and the gaps a little; below 360 it
+   breaks in two rather than run off the screen. The Arabic row
+   keeps its 11px and normal tracking: it is shorter and fits. */
+@media (max-width: 900px) {
+  .hero--film .hero__chips { width: calc(100vw - 40px); max-width: none; flex-wrap: wrap; }
+  .hero__chips { gap: 6px 6px; font-size: 8.2px; letter-spacing: 0.025em; }
+  .hero__chips li { gap: 3px; }
+  .hero__chips li::before { width: 2px; height: 2px; }
+}
