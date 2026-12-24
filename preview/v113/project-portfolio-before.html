@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>The portfolio before this one — case study — Nourhan Ashraf</title>
+<meta name="description" content="Hand-written HTML, CSS and JavaScript, with an AI chat backend on Vercel." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Inter:wght@300;400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500&display=swap" rel="stylesheet" />
+<script>/* set the saved theme before the first paint, so a light visitor never sees the night flash */(function(){try{if(localStorage.getItem("theme")==="light"){document.documentElement.setAttribute("data-theme","light");}}catch(e){}})();</script>
+<link rel="stylesheet" href="style.css?v=113" />
+</head>
+<body class="is-case">
+
+<header class="nav" id="nav">
+  <div class="wrap nav__inner">
+    <a class="brand" href="index.html" aria-label="Nourhan Ashraf, back to the home page">
+      <img class="brand__face" src="assets/cutout.webp" alt="" width="480" height="560" />
+      <span class="brand__name">Nourhan <em>Ashraf</em></span>
+    </a>
+    <nav class="nav__links" aria-label="Sections">
+      <a href="index.html#about">About</a>
+      <a href="index.html#work">Work</a>
+      <a href="index.html#services">Services</a>
+      <a href="index.html#stack">Stack</a>
+      <a href="index.html#journey">Journey</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+    <a class="btn btn--ghost nav__cv" href="assets/cv.pdf" download="Nourhan-Ashraf-CV.pdf" target="_blank" rel="noopener">CV</a>
+    <a class="nav__lang" href="ar/project-portfolio-before.html" hreflang="ar" lang="ar" aria-label="النسخة العربية">ع</a>
+    <button class="nav__burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+      <span></span><span></span>
+    </button>
+  </div>
+  <div class="mobile-menu" id="mobile-menu" hidden>
+    <a href="index.html#about">About</a>
+    <a href="index.html#work">Work</a>
+      <a href="index.html#services">Services</a>
+    <a href="index.html#stack">Stack</a>
+    <a href="index.html#journey">Journey</a>
+    <a href="index.html#contact">Contact</a>
+    <a href="assets/cv.pdf" download="Nourhan-Ashraf-CV.pdf" target="_blank" rel="noopener">Download CV</a>
+    <a href="ar/project-portfolio-before.html" lang="ar">العربية</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="work case" id="case">
+    <div class="wrap">
+            <div class="case__hero">
+        <div class="work__floor" aria-hidden="true"></div>
+        <div class="case__copy">
+          <p class="eyebrow">Case study &middot; 04 &middot; Own site</p>
+          <h1 class="case__title">The portfolio before this one</h1>
+          <p class="case__lede">Hand-written HTML, CSS and JavaScript, with an AI chat backend on Vercel.</p>
+          <ul class="case__chips"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Supabase</li><li>Gemini API</li><li>Vercel</li></ul>
+          <div class="case__actions">
+            <a class="case__live" href="https://nourhan-portfolio-two.vercel.app/" target="_blank" rel="noopener">Live site <span aria-hidden="true">&#8599;</span></a>
+            <a class="case__work" href="index.html#work"><span aria-hidden="true">&larr;</span> All work</a>
+          </div>
+        </div>
+        <figure class="case__device">
+          <span class="proj__bar" aria-hidden="true"><span></span><span></span><span></span><em>nourhan-portfolio-two.vercel.app</em></span>
+          <span class="proj__shot"><img src="assets/work-portfolio.jpg" alt="The earlier portfolio site on the live site" loading="lazy" /></span>
+        </figure>
+      </div>
+
+      <dl class="case__meta">
+          <div><dt>Role</dt><dd>Everything, built solo</dd></div>
+          <div><dt>Kind</dt><dd>My own site</dd></div>
+          <div><dt>Stack</dt><dd>Supabase, Gemini API, Vercel</dd></div>
+          <div><dt>Status</dt><dd>Live</dd></div>
+        </dl>
+
+      <div class="case__blocks">
+        <section class="case__block">
+          <p class="case__num">01</p>
+          <div>
+            <h2>The problem</h2>
+            <p>I wanted a portfolio that could hold real case studies rather than screenshots with captions: a project index, a page per project, and content I could change from a dashboard without touching the code. It is also the site the project pages you are reading now are modelled on.</p>
+          </div>
+        </section>
+        <section class="case__block">
+          <p class="case__num">02</p>
+          <div>
+            <h2>What I built</h2>
+            <ul>
+            <li>A single page for the pitch, with services, experience, about and contact, and a light and dark switch.</li>
+            <li>A project index with a featured card per project, and a case-study page for each one: overview, stack, interface images and the live link.</li>
+            <li>Projects, images and copy are managed from a dashboard on Supabase, so a new project is a form, not a deploy.</li>
+            <li>An AI recruiter chat sits on the page, answered by a serverless function on Vercel using the Gemini API.</li>
+            <li>Contact is WhatsApp, LinkedIn, GitHub and email, each one a real link rather than a paragraph of text.</li>
+            </ul>
+          </div>
+        </section>
+        <section class="case__block">
+          <p class="case__num">03</p>
+          <div>
+            <h2>The stack</h2>
+            <ul class="case__stack"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Supabase</li><li>Gemini API</li><li>Vercel</li></ul>
+          </div>
+        </section>
+      </div>
+
+      <a class="case__next" href="project-khazana-tcg.html">
+        <span>
+          <span class="case__next-label">Next &middot; 01</span>
+          <span class="case__next-name">Khazana TCG</span>
+        </span>
+        <span aria-hidden="true">&#8594;</span>
+      </a>
+    </div>
+    <footer class="foot wrap">
+      <span>&copy; <span id="year">2026</span> Nourhan Ashraf</span>
+      <button class="copy" id="copy-email" data-copy="nourhanagag392003@gmail.com" type="button">Copy email</button>
+    </footer>
+  </section>
+</main>
+
+<!-- the cord: pull it and the page turns over from the bead outwards -->
+<button class="cord" id="cord" type="button" aria-label="Switch between the night and the cream theme" aria-pressed="false">
+  <span class="cord__line" aria-hidden="true"></span>
+  <span class="cord__bead" aria-hidden="true"></span>
+</button>
+<div class="theme-wipe" id="theme-wipe" aria-hidden="true"></div>
+
+<script src="script.js?v=113"></script>
+</body>
+</html>

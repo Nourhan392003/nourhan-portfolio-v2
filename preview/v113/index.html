@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Nourhan Ashraf — Front-End Developer</title>
+<meta name="description" content="Nourhan Ashraf, front-end developer in Egypt. Bilingual Next.js and React sites, e-commerce checkout flows, headless CMS dashboards." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Inter:wght@300;400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500&display=swap" rel="stylesheet" />
+<script>/* set the saved theme before the first paint, so a light visitor never sees the night flash */(function(){try{if(localStorage.getItem("theme")==="light"){document.documentElement.setAttribute("data-theme","light");}}catch(e){}})();</script>
+<link rel="stylesheet" href="style.css?v=113" />
+</head>
+<body>
+
+
+<a class="skip" href="#work">Skip to work</a>
+
+<header class="nav" id="nav">
+  <div class="wrap nav__inner">
+    <a class="brand" href="#top" aria-label="Nourhan Ashraf, back to top">
+      <img class="brand__face" src="assets/cutout.webp" alt="" width="480" height="560" />
+      <span class="brand__name">Nourhan <em>Ashraf</em></span>
+    </a>
+    <nav class="nav__links" aria-label="Sections">
+      <a href="#about">About</a>
+      <a href="#work">Work</a>
+      <a href="#services">Services</a>
+      <a href="#stack">Stack</a>
+      <a href="#journey">Journey</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="btn btn--ghost nav__cv" href="assets/cv.pdf" download="Nourhan-Ashraf-CV.pdf" target="_blank" rel="noopener">CV</a>
+    <a class="nav__lang" href="ar/index.html" hreflang="ar" lang="ar" aria-label="النسخة العربية">ع</a>
+    <button class="nav__burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+      <span></span><span></span>
+    </button>
+  </div>
+  <div class="mobile-menu" id="mobile-menu" hidden>
+    <a href="#about">About</a>
+    <a href="#work">Work</a>
+      <a href="#services">Services</a>
+    <a href="#stack">Stack</a>
+    <a href="#journey">Journey</a>
+    <a href="#contact">Contact</a>
+    <a href="assets/cv.pdf" download="Nourhan-Ashraf-CV.pdf" target="_blank" rel="noopener">Download CV</a>
+    <a href="ar/index.html" lang="ar">العربية</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ── hero ─────────────────────────────────────────────── -->
+  <section class="hero hero--film" id="hero">
+    <div class="hero__film">
+      <video class="hero__bgvid" id="hero-video" playsinline webkit-playsinline preload="metadata" muted
+             poster="assets/hero-clip-poster.jpg"
+             aria-label="Nourhan Ashraf introducing herself">
+        <source src="assets/hero-clip.mp4" type="video/mp4" />
+      </video>
+      <span class="hero__veil" aria-hidden="true"></span>
+    </div>
+
+    <div class="hero__copy">
+      <p class="hero__eyebrow" data-reveal>// Front-end developer</p>
+      <h1 class="hero__name" data-reveal>
+        <span>Nourhan</span>
+        <em>Ashraf</em>
+      </h1>
+      <p class="hero__tagline" data-reveal>A site that <em>takes orders</em> in English and Arabic, and a dashboard you run yourself.</p>
+      <p class="hero__tagline-ar" lang="ar" dir="rtl" data-reveal>موقع بيستقبل طلباتك بالعربي والإنجليزي، ولوحة تحكم تديرها بنفسك.</p>
+      <p class="hero__lede" data-reveal>Four live sites and one client project, built in Next.js, React and TypeScript, with a Paymob checkout, Convex and Supabase behind them.</p>
+
+      <div class="hero__cta" data-reveal>
+        <a class="hero__start" href="https://wa.me/201011405879?text=Hi%20Nourhan%2C%20I%20saw%20your%20portfolio%20and%20I%27d%20like%20to%20talk%20about%20a%20project." target="_blank" rel="noopener">
+          <span class="hero__start-en">Start your project</span>
+          <span class="hero__start-ar" lang="ar" dir="rtl">ابدأ مشروعك</span>
+        </a>
+        <button class="hero__play" id="hero-play" type="button" aria-pressed="false">
+          <span class="hero__play-icon" aria-hidden="true"></span>
+          <span class="hero__play-text" id="hero-play-text">Hear Nourhan introduce herself</span>
+        </button>
+      </div>
+
+      <ul class="hero__chips" data-reveal>
+        <li>Egypt</li>
+        <li>Available for hire</li>
+        <li><a href="https://www.linkedin.com/in/nourhan-ashraf-a1a503272" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="assets/cv.pdf" download="Nourhan-Ashraf-CV.pdf" target="_blank" rel="noopener">CV</a></li>
+      </ul>
+
+    </div>
+
+    <p class="hero__scroll" aria-hidden="true"><span></span>Scroll</p>
+  </section>
+
+  <!-- ── panel 01: the numbers, and the arch that opens out of them ──
+       one arch panel per section: it sits as a card in the row, grows to
+       full-bleed on scroll, reveals the next content inside, then shrinks
+       back as the following panel rises. -->
+  <section class="panelseq" id="numbers" aria-label="In numbers">
+    <div class="panelseq__stage">
+
+      <div class="numbers">
+        <div class="numbers__col numbers__col--l">
+          <div class="stat">
+            <span class="stat__num" data-count="4">4</span>
+            <span class="stat__label">live sites</span>
+          </div>
+          <div class="stat">
+            <span class="stat__num" data-count="1">1</span>
+            <span class="stat__label">client project</span>
+          </div>
+        </div>
+        <div class="numbers__gap" aria-hidden="true"></div>
+        <div class="numbers__col numbers__col--r">
+          <div class="stat">
+            <span class="stat__num" data-count="2">2</span>
+            <span class="stat__label">languages, EN and AR</span>
+          </div>
+          <div class="stat">
+            <span class="stat__num stat__num--year">2025</span>
+            <span class="stat__label">Freelancing since 2025</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel" id="panel-1">
+        <!-- face A: the words. Small on the card, large when the panel fills the screen -->
+        <div class="panel__card">
+          <div class="panel__sm">
+            <p class="panel__eyebrow">How I work</p>
+            <p class="panel__teaser">I build it, test it, and keep it running.</p>
+          </div>
+          <div class="panel__lg">
+            <p class="panel__eyebrow panel__eyebrow--lg">How I work</p>
+            <p class="panel__lgword">I build it, test it, and keep it running.</p>
+          </div>
+        </div>
+        <!-- face B: the photo face, revealed by the flip -->
+        <div class="panel__full">
+          <div class="panel__sm" aria-hidden="true">
+            <p class="panel__eyebrow">How I work</p>
+            <p class="panel__teaser">I build it, test it, and keep it running.</p>
+          </div>
+          <div class="panel__lg panel__lg--photo">
+            <div class="panel__portrait" aria-hidden="true">
+              <img src="assets/cutout-waist.webp" alt="" width="602" height="1100" />
+            </div>
+            <div class="panel__text">
+              <p class="panel__eyebrow">How I work</p>
+              <blockquote class="panel__quote">
+                <p><span class="ln">I build it, test it,</span> <span class="ln">and keep it running.</span></p>
+              </blockquote>
+              <p class="panel__cite">Front-end developer &middot; Egypt</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ── services ────────────────────────────────────────── -->
+  <section class="services" id="services">
+    <div class="wrap">
+      <header class="services__head">
+        <p class="eyebrow" data-reveal>Services</p>
+        <h2 class="h2" data-reveal>What you can <em>ask me for</em></h2>
+        <p class="services__lede" data-reveal>Six things I take on, from a one-page site to a store with a dashboard. Tell me what you need and I will tell you what it takes.</p>
+      </header>
+
+      <ul class="svcs">
+        <li class="svc" data-reveal>
+          <p class="svc__num">01</p>
+          <h3 class="svc__name">A site for your business</h3>
+          <p class="svc__ar" lang="ar" dir="rtl">موقع تعريفي</p>
+          <p class="svc__line">A cafe, a clinic, a studio: what you do, where you are, and a way to reach you, readable on a phone first.</p>
+        </li>
+        <li class="svc" data-reveal>
+          <p class="svc__num">02</p>
+          <h3 class="svc__name">An online store</h3>
+          <p class="svc__ar" lang="ar" dir="rtl">متجر إلكتروني</p>
+          <p class="svc__line">Catalogue, cart and a checkout that takes card payments, in Arabic and English, with stock that stays honest.</p>
+        </li>
+        <li class="svc" data-reveal>
+          <p class="svc__num">03</p>
+          <h3 class="svc__name">A landing page</h3>
+          <p class="svc__ar" lang="ar" dir="rtl">صفحة هبوط</p>
+          <p class="svc__line">One page for one product or one campaign: the offer, the proof, and a button that actually does something.</p>
+        </li>
+        <li class="svc" data-reveal>
+          <p class="svc__num">04</p>
+          <h3 class="svc__name">A portfolio site</h3>
+          <p class="svc__ar" lang="ar" dir="rtl">موقع بورتفوليو</p>
+          <p class="svc__line">For a photographer, designer or maker: the work up front, in a gallery that loads fast and looks right on a phone.</p>
+        </li>
+        <li class="svc" data-reveal>
+          <p class="svc__num">05</p>
+          <h3 class="svc__name">A redesign</h3>
+          <p class="svc__ar" lang="ar" dir="rtl">إعادة تصميم</p>
+          <p class="svc__line">A site you already have, rebuilt: faster, clearer, and working on a phone. Your words and your photos stay yours.</p>
+        </li>
+        <li class="svc" data-reveal>
+          <p class="svc__num">06</p>
+          <h3 class="svc__name">An admin dashboard</h3>
+          <p class="svc__ar" lang="ar" dir="rtl">لوحة تحكم</p>
+          <p class="svc__line">The screen where you add products, change the gallery or read the orders yourself, without waiting on me.</p>
+        </li>
+      </ul>
+
+      <p class="services__foot" data-reveal>Not sure which one fits? <a href="https://wa.me/201011405879?text=Hi%20Nourhan%2C%20I%20saw%20your%20portfolio%20and%20I%27d%20like%20to%20talk%20about%20a%20project." target="_blank" rel="noopener">Tell me what you need</a> and I will say what it takes.</p>
+    </div>
+  </section>
+
+  <!-- ── work ────────────────────────────────────────────── -->
+  <section class="work" id="work">
+    <div class="work__floor" aria-hidden="true"></div>
+    <div class="wrap">
+      <header class="work__head">
+        <p class="eyebrow eyebrow--dark" data-reveal>Selected work</p>
+        <h2 class="h2 h2--dark" data-reveal>Things I've shipped</h2>
+        <p class="work__lede" data-reveal>Four live sites, all of them open to click. No mockups.</p>
+      </header>
+
+      <div class="works">
+        <article class="proj" data-reveal>
+          <a class="proj__device" href="project-khazana-tcg.html" aria-label="Khazana TCG, read the case study">
+            <span class="proj__bar" aria-hidden="true"><span></span><span></span><span></span><em>tcg-web-nuhh-nourhan392003s-projects.vercel.app/en</em></span>
+            <span class="proj__shot"><img src="assets/work-khazana.jpg" alt="Khazana TCG storefront" loading="lazy" />
+              <video class="proj__loop" muted loop playsinline preload="none" data-src="assets/work-khazana-loop.mp4" aria-hidden="true"></video></span>
+          </a>
+          <div class="proj__body">
+          <p class="proj__label"><span class="proj__num">01</span><span class="proj__kind">Store</span></p>
+          <h3 class="proj__name"><a href="project-khazana-tcg.html">Khazana TCG</a></h3>
+          <p class="proj__line">Bilingual trading-card store with a Paymob checkout and a Convex backend.</p>
+          <p class="proj__actions"><a class="proj__link" href="project-khazana-tcg.html">Case study <span aria-hidden="true">&#8594;</span></a><a class="proj__link proj__link--quiet" href="https://tcg-web-nuhh-nourhan392003s-projects.vercel.app/en/" target="_blank" rel="noopener">Live site <span aria-hidden="true">&#8599;</span></a></p>
+          </div>
+        </article>
+        <article class="proj" data-reveal>
+          <a class="proj__device" href="project-mohamed-ramadan.html" aria-label="Mohamed Ramadan, read the case study">
+            <span class="proj__bar" aria-hidden="true"><span></span><span></span><span></span><em>mohamedramdanph.pages.dev</em></span>
+            <span class="proj__shot"><img src="assets/work-photographer.jpg" alt="Mohamed Ramadan photography site" loading="lazy" />
+              <video class="proj__loop" muted loop playsinline preload="none" data-src="assets/work-photographer-loop.mp4" aria-hidden="true"></video></span>
+          </a>
+          <div class="proj__body">
+          <p class="proj__label"><span class="proj__num">02</span><span class="proj__kind">Client site</span></p>
+          <h3 class="proj__name"><a href="project-mohamed-ramadan.html">Mohamed Ramadan</a></h3>
+          <p class="proj__line">Arabic photographer portfolio and gallery, right-to-left, with an admin panel he edits himself.</p>
+          <p class="proj__actions"><a class="proj__link" href="project-mohamed-ramadan.html">Case study <span aria-hidden="true">&#8594;</span></a><a class="proj__link proj__link--quiet" href="https://mohamedramdanph.pages.dev" target="_blank" rel="noopener">Live site <span aria-hidden="true">&#8599;</span></a></p>
+          </div>
+        </article>
+        <article class="proj" data-reveal>
+          <a class="proj__device" href="project-bon-abdo-basha.html" aria-label="Bon Abdo Basha, read the case study">
+            <span class="proj__bar" aria-hidden="true"><span></span><span></span><span></span><em>nourhan392003.github.io/abdo-basha-website</em></span>
+            <span class="proj__shot"><img src="assets/work-cafe.jpg" alt="Bon Abdo Basha cafe site" loading="lazy" />
+              <video class="proj__loop" muted loop playsinline preload="none" data-src="assets/work-cafe-loop.mp4" aria-hidden="true"></video></span>
+          </a>
+          <div class="proj__body">
+          <p class="proj__label"><span class="proj__num">03</span><span class="proj__kind">Cafe site</span></p>
+          <h3 class="proj__name"><a href="project-bon-abdo-basha.html">Bon Abdo Basha</a></h3>
+          <p class="proj__line">Cafe site with a searchable menu, opening hours and a WhatsApp order path.</p>
+          <p class="proj__actions"><a class="proj__link" href="project-bon-abdo-basha.html">Case study <span aria-hidden="true">&#8594;</span></a><a class="proj__link proj__link--quiet" href="https://nourhan392003.github.io/abdo-basha-website/" target="_blank" rel="noopener">Live site <span aria-hidden="true">&#8599;</span></a></p>
+          </div>
+        </article>
+        <article class="proj" data-reveal>
+          <a class="proj__device" href="project-portfolio-before.html" aria-label="The portfolio before this one, read the case study">
+            <span class="proj__bar" aria-hidden="true"><span></span><span></span><span></span><em>nourhan-portfolio-two.vercel.app</em></span>
+            <span class="proj__shot"><img src="assets/work-portfolio.jpg" alt="Earlier portfolio site" loading="lazy" />
+              <video class="proj__loop" muted loop playsinline preload="none" data-src="assets/work-portfolio-loop.mp4" aria-hidden="true"></video></span>
+          </a>
+          <div class="proj__body">
+          <p class="proj__label"><span class="proj__num">04</span><span class="proj__kind">Own site</span></p>
+          <h3 class="proj__name"><a href="project-portfolio-before.html">The portfolio before this one</a></h3>
+          <p class="proj__line">Hand-written HTML, CSS and JavaScript, with an AI chat backend on Vercel.</p>
+          <p class="proj__actions"><a class="proj__link" href="project-portfolio-before.html">Case study <span aria-hidden="true">&#8594;</span></a><a class="proj__link proj__link--quiet" href="https://nourhan-portfolio-two.vercel.app/" target="_blank" rel="noopener">Live site <span aria-hidden="true">&#8599;</span></a></p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── stack ────────────────────────────────────────────── -->
+  <section class="about" id="about">
+    <div class="wrap about__grid">
+      <div class="about__copy">
+        <p class="eyebrow" data-reveal>About</p>
+        <h2 class="h2" data-reveal>Front-end, with the backend kept in view.</h2>
+        <p data-reveal>
+          I am a front-end developer in Egypt, working freelance since May 2025. Most of what I
+          build is Next.js and React: storefronts, client sites, and admin panels that someone
+          else has to use every day.
+        </p>
+        <p data-reveal>
+          My first client project is an Arabic photographer site, right-to-left from the first
+          line of CSS. The biggest is a trading-card store with bilingual pages, a Paymob
+          checkout and a Convex backend. I am early in my career and I say so; what I have is
+          work you can open in a browser.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── work (light) ─────────────────────────────────────── -->
+  <section class="stack" id="stack">
+    <div class="wrap">
+      <header class="stack__head">
+        <p class="eyebrow" data-reveal>Tools</p>
+        <h2 class="h2" data-reveal>The stack, <em>in your hands</em></h2>
+        <p class="stack__lede" data-reveal>The tools behind the sites above, from the layout to the checkout.</p>
+      </header>
+      <div class="bubwrap">
+      <span class="stack__dome" aria-hidden="true"></span>
+      <ul class="bubfield">
+
+        <li class="bub bub--ink" style="--d:8.4;--x:4.7;--y:32.8;--i:0"><span>JavaScript</span></li>
+        <li class="bub bub--pale" style="--d:6.3;--x:9.6;--y:19.6;--i:1"><span>Clerk</span></li>
+        <li class="bub bub--pale" style="--d:6.9;--x:13.1;--y:32.3;--i:2"><span>Checkout flows</span></li>
+        <li class="bub bub--pale" style="--d:7.7;--x:20.0;--y:27.3;--i:3"><span>Supabase</span></li>
+        <li class="bub bub--ink" style="--d:6.3;--x:17.1;--y:14.1;--i:4"><span>Cloudflare</span></li>
+        <li class="bub bub--pale" style="--d:6.6;--x:25.1;--y:4.6;--i:5"><span>Vercel</span></li>
+        <li class="bub bub--pale" style="--d:5.9;--x:35.0;--y:7.5;--i:6"><span>Figma</span></li>
+        <li class="bub bub--ink" style="--d:6.6;--x:44.2;--y:5.0;--i:7"><span>Cart state</span></li>
+        <li class="bub bub--ink" style="--d:10.4;--x:27.7;--y:17.9;--i:8"><span>React</span></li>
+        <li class="bub bub--ink" style="--d:9.7;--x:38.1;--y:18.1;--i:9"><span>Next.js</span></li>
+        <li class="bub bub--ink" style="--d:8.4;--x:47.8;--y:21.0;--i:10"><span>Node.js</span></li>
+        <li class="bub bub--ink" style="--d:7.7;--x:56.2;--y:23.4;--i:11"><span>Paymob</span></li>
+        <li class="bub bub--pale" style="--d:9.1;--x:63.9;--y:21.5;--i:12"><span>TypeScript</span></li>
+        <li class="bub bub--pale" style="--d:6.3;--x:61.1;--y:8.8;--i:13"><span>Order handoff</span></li>
+        <li class="bub bub--pale" style="--d:6.9;--x:52.6;--y:6.6;--i:14"><span>HTML & CSS</span></li>
+        <li class="bub bub--pale" style="--d:7.7;--x:73.0;--y:27.5;--i:15"><span>Tailwind</span></li>
+        <li class="bub bub--ink" style="--d:7.3;--x:80.7;--y:31.7;--i:16"><span>Convex</span></li>
+        <li class="bub bub--pale" style="--d:6.6;--x:69.4;--y:8.0;--i:17"><span>REST APIs</span></li>
+        <li class="bub bub--ink" style="--d:5.9;--x:77.6;--y:15.6;--i:18"><span>Git</span></li>
+        <li class="bub bub--ink" style="--d:7.3;--x:88.0;--y:35.9;--i:19"><span>Arabic / RTL</span></li>
+      
+      </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── journey ──────────────────────────────────────────── -->
+  <section class="journey" id="journey">
+    <div class="work__floor" aria-hidden="true"></div>
+    <div class="wrap journey__head">
+      <p class="eyebrow" data-reveal>Journey</p>
+      <h2 class="h2" data-reveal>The path <em>so far</em></h2>
+    </div>
+    <div class="wrap journey__grid">
+      <div class="dialwrap">
+        <div class="dial" aria-hidden="true">
+          <span class="dial__ring"></span>
+          <span class="dial__ticks"></span>
+          <span class="dial__marker"></span>
+          <span class="dial__dot"></span>
+          <ul class="dial__years">
+            <li style="--a:-90deg"><span>2026</span></li>
+            <li style="--a:90deg"><span>2025</span></li>
+          </ul>
+          <span class="dial__face">
+            <span class="dial__year">2026</span>
+            <span class="dial__cap">studying now</span>
+          </span>
+        </div>
+      </div>
+      <ol class="jentries">
+        <li class="jentry is-active" data-year="2026" data-cap="studying now">
+          <p class="jentry__when">2026 <span aria-hidden="true">&middot;</span> studying now</p>
+          <h3 class="jentry__title">Train to Hire &times; Sprints</h3>
+          <p class="jentry__text">Full-stack software development programme, accepted this year and still going.</p>
+        </li>
+        <li class="jentry" data-year="2025" data-cap="freelance">
+          <p class="jentry__when">May 2025 <span aria-hidden="true">&middot;</span> present</p>
+          <h3 class="jentry__title">Freelance front-end developer</h3>
+          <p class="jentry__text">Storefronts, brand sites and dashboards for clients, in English and Arabic.</p>
+        </li>
+        <li class="jentry" data-year="2025" data-cap="independent work">
+          <p class="jentry__when">Jan 2025 <span aria-hidden="true">&middot;</span> May 2025</p>
+          <h3 class="jentry__title">Independent front-end projects</h3>
+          <p class="jentry__text">Component-driven interfaces in Next.js, React and TypeScript.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ── an idea ──────────────────────────────────────────── -->
+  <section class="idea" id="idea">
+    <div class="wrap idea__inner">
+      <p class="eyebrow eyebrow--dark" data-reveal>An idea</p>
+      <h2 class="idea__title" data-reveal>Have an idea?<br /><em>Let's build it calmly.</em></h2>
+      <form class="idea__form" data-reveal>
+        <button class="idea__icon" type="submit" aria-label="Send this idea">
+          <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M4 12h14M12 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <input class="idea__input" id="idea-text" name="idea" type="text" aria-label="What are you building?"
+               placeholder="One line about what you want to build" autocomplete="off" />
+      </form>
+      <p class="idea__note" data-reveal>It opens your email app with the line ready to send.</p>
+      <p class="idea__sign" data-reveal aria-hidden="true">Nourhan</p>
+    </div>
+  </section>
+
+  <!-- ── contact ──────────────────────────────────────────── -->
+  <section class="contact" id="contact">
+    <div class="wrap contact__inner">
+      <div class="contact__portrait" aria-hidden="true">
+        <img src="assets/cutout.webp" alt="" width="480" height="560" />
+      </div>
+      <p class="eyebrow" data-reveal>Contact</p>
+      <h2 class="contact__title" data-reveal>Everything is<br /><em>in reach</em></h2>
+      <div class="contact__cta" data-reveal>
+        <a class="wa" href="https://wa.me/201011405879?text=Hi%20Nourhan%2C%20I%20saw%20your%20portfolio%20and%20I%27d%20like%20to%20talk%20about%20a%20project." target="_blank" rel="noopener">
+          <span class="wa__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" focusable="false"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm0 18.15c-1.52 0-3.01-.41-4.31-1.18l-.31-.18-3.2.84.85-3.12-.2-.32a8.19 8.19 0 0 1-1.26-4.36c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.23 3.7 8.23 8.24 0 4.54-3.69 8.24-8.23 8.24zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.16.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.44.12-.14.16-.25.25-.41.08-.17.04-.31-.02-.44-.06-.12-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.43-.14 0-.31-.01-.47-.01-.17 0-.44.06-.67.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.57.12.17 1.75 2.67 4.24 3.74.59.26 1.06.41 1.42.52.6.19 1.14.16 1.57.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.14-1.18-.06-.11-.23-.17-.48-.29z"/></svg>
+          </span>
+          <span class="wa__text">
+            <span class="wa__en">Message me on WhatsApp</span>
+            <span class="wa__ar" lang="ar" dir="rtl">كلّمني على واتساب</span>
+          </span>
+          <span class="wa__go" aria-hidden="true">&#8599;</span>
+        </a>
+      </div>
+      <div class="contact__rows">
+        <a class="contact__row" href="mailto:nourhanagag392003@gmail.com" data-reveal>
+          <span class="contact__label">Email</span>
+          <span class="contact__value">nourhanagag392003@gmail.com</span>
+          <span class="contact__go" aria-hidden="true">↗</span>
+        </a>
+        <a class="contact__row" href="tel:+201011405879" data-reveal>
+          <span class="contact__label">Phone</span>
+          <span class="contact__value">+20 101 140 5879</span>
+          <span class="contact__go" aria-hidden="true">↗</span>
+        </a>
+        <a class="contact__row" href="https://www.linkedin.com/in/nourhan-ashraf-a1a503272" target="_blank" rel="noopener" data-reveal>
+          <span class="contact__label">LinkedIn</span>
+          <span class="contact__value">/in/nourhan-ashraf-a1a503272</span>
+          <span class="contact__go" aria-hidden="true">↗</span>
+        </a>
+        <a class="contact__row" href="https://github.com/Nourhan392003" target="_blank" rel="noopener" data-reveal>
+          <span class="contact__label">GitHub</span>
+          <span class="contact__value">github.com/Nourhan392003</span>
+          <span class="contact__go" aria-hidden="true">↗</span>
+        </a>
+        <a class="contact__row" href="assets/cv.pdf" download="Nourhan-Ashraf-CV.pdf" target="_blank" rel="noopener" data-reveal>
+          <span class="contact__label">CV</span>
+          <span class="contact__value">Download the PDF</span>
+          <span class="contact__go" aria-hidden="true">↓</span>
+        </a>
+      </div>
+    </div>
+    <footer class="foot wrap">
+      <span>© <span id="year">2026</span> Nourhan Ashraf</span>
+      <p class="foot__credit">Music: <a href="https://incompetech.com/music/royalty-free/mp3-royaltyfree/Meditation%20Impromptu%2001.mp3" target="_blank" rel="noopener">Meditation Impromptu 01</a>, Kevin MacLeod (incompetech.com), <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></p>
+      <button class="copy" id="copy-email" data-copy="nourhanagag392003@gmail.com" type="button">Copy email</button>
+    </footer>
+  </section>
+
+</main>
+
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden>
+  <span class="toast__dot" aria-hidden="true"></span><span id="toast-msg">Copied</span>
+</div>
+
+<!-- the cord: pull it and the page turns over from the bead outwards -->
+<button class="cord" id="cord" type="button" aria-label="Switch between the night and the cream theme" aria-pressed="false">
+  <span class="cord__line" aria-hidden="true"></span>
+  <span class="cord__bead" aria-hidden="true">
+    <svg viewBox="0 0 10 30" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="cordMetal" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#191c22" />
+          <stop offset="0.26" stop-color="#7c828b" />
+          <stop offset="0.44" stop-color="#dde2ea" />
+          <stop offset="0.62" stop-color="#5d626a" />
+          <stop offset="1" stop-color="#111318" />
+        </linearGradient>
+      </defs>
+      <path d="M5 0.5 C6.4 4.6 9.2 10.2 9.2 16.8 C9.2 24.2 7.5 29.5 5 29.5 C2.5 29.5 0.8 24.2 0.8 16.8 C0.8 10.2 3.6 4.6 5 0.5 Z" fill="url(#cordMetal)" />
+      <path d="M4.2 3.4 C3.3 7.6 2.5 12.2 2.6 17 C2.7 21 3.1 24 3.7 26.4" stroke="rgba(255,255,255,0.42)" stroke-width="0.5" fill="none" stroke-linecap="round" />
+    </svg>
+  </span>
+</button>
+<div class="theme-wipe" id="theme-wipe" aria-hidden="true"></div>
+
+<!-- ── the room tone ─────────────────────────────────────────────
+     Nothing plays when the page opens. The music comes in on the reader's
+     first scroll, and if the browser still wants a real gesture it comes in
+     on the first tap or key after that. The small round button is the mute:
+     it appears once the music has actually started and remembers the choice.
+     While she is talking in the hero clip the music drops to almost nothing
+     and comes back when she stops.
+     Track: "Meditation Impromptu 01" by Kevin MacLeod (incompetech.com).
+     Licence: Creative Commons Attribution 4.0 (CC BY 4.0),
+     http://creativecommons.org/licenses/by/4.0/ . Free to use with credit,
+     which is why the credit is repeated in README.md.
+     Source: https://incompetech.com/music/royalty-free/mp3-royaltyfree/Meditation%20Impromptu%2001.mp3
+     Here: ambient.mp3 at the repo root, a 90 second loop, mono, 80 kbps, 900 KB. -->
+<audio id="ambient" src="ambient.mp3" preload="metadata" loop></audio>
+<button class="music" id="music-toggle" type="button" aria-pressed="false" aria-label="Turn the music on" hidden>
+  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+    <path class="music__cone" d="M3.6 9.3h3.2L11.4 5.1v13.8l-4.6-4.2H3.6z"/>
+    <g class="music__on">
+      <path d="M14.7 8.8a4.5 4.5 0 0 1 0 6.4"/>
+      <path d="M17.5 6.2a8.3 8.3 0 0 1 0 11.6"/>
+    </g>
+    <g class="music__off">
+      <path d="M15.2 9.7l4.6 4.6"/>
+      <path d="M19.8 9.7l-4.6 4.6"/>
+    </g>
+  </svg>
+</button>
+
+<script src="script.js?v=113"></script>
+</body>
+</html>
