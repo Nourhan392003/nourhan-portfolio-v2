@@ -264,12 +264,31 @@
     var L_MUTE = AR ? 'اقفل الصوت' : 'Mute the sound';
     var started = false;
 
+    /* the clip is the heaviest thing this page paints, and it is not the
+       first paint: the poster (43 KB) holds the hero until the document has
+       loaded and the browser is idle, then the clip is asked for. a visitor
+       never sees a gap: the poster is the frame the clip opens on. */
+    var HERO_SRC = video.getAttribute('data-src');
+    function loadHero() {
+      if (!HERO_SRC || video.getAttribute('src')) return;
+      video.setAttribute('src', HERO_SRC);
+      video.load();
+    }
+    function whenIdle(fn) {
+      if ('requestIdleCallback' in window) requestIdleCallback(fn, { timeout: 1500 });
+      else setTimeout(fn, 300);
+    }
+
     /* she asked why the visitor has to find the button: the first touch,
        scroll, click or key anywhere on the page brings the sound in by
        itself. the button still works and still owns its own toggle, so a tap
        on it is never fought by this. nothing here runs for a reader who asked
        for less motion: the clip does not start for them at all. */
     var interacted = false;
+    /* a scroll can also come from the page itself (a restored position, a
+       jump), so only a real touch, click, wheel or key may turn the clip's
+       sound on at the start. a scroll still brings the sound in afterwards. */
+    var touchedByHand = false;
     var GESTURES = ['pointerdown', 'touchstart', 'wheel', 'scroll', 'keydown'];
 
     function detachGestures() {
@@ -282,6 +301,7 @@
     function onGesture(e) {
       if (e.target && btn.contains(e.target)) return; /* the button toggles itself */
       interacted = true;
+      if (e.type !== 'scroll') touchedByHand = true;
       detachGestures();
       if (reduce) return;
       if (!video.paused && video.muted) { video.muted = false; paint(); }
@@ -306,6 +326,7 @@
       if (video.paused) {
         /* the click is the gesture that allows sound, so start with it on */
         video.muted = false;
+        loadHero();
         var p = video.play();
         if (p && p.catch) p.catch(function () {
           video.muted = true;
@@ -327,13 +348,16 @@
 
     /* one muted start per page load, and only for a reader who did not ask
        for less motion. if the browser refuses, the poster and the button stay */
-    function autoStart() {
+    function autoStart(allowSound) {
       if (reduce || started) return;
       started = true;
-      /* a visitor who already touched the page gave the browser its gesture
-         before the clip started, so the clip may come in with the sound on.
-         everyone else still gets the quiet start the browsers require. */
-      video.muted = !interacted;
+      /* a visitor who had already touched the page before the clip was
+         scheduled gave the browser its gesture, so the clip may come in with
+         the sound on. everyone else still gets the quiet start the browsers
+         require. the answer is taken when the start is scheduled, not when it
+         runs, so scrolling during the first second never turns the sound on. */
+      video.muted = !allowSound;
+      loadHero();
       var p = video.play();
       if (p && p.catch) p.catch(function () {
         if (!video.muted) {
@@ -345,8 +369,32 @@
         }
       });
     }
-    if (document.readyState === 'complete') autoStart();
-    else window.addEventListener('load', autoStart, { once: true });
+    function scheduleStart() {
+      var allowSound = touchedByHand;
+      whenIdle(function () { autoStart(allowSound); });
+    }
+    if (document.readyState === 'complete') scheduleStart();
+    else window.addEventListener('load', scheduleStart, { once: true });
+
+    /* a full-screen video is the most expensive thing on the page to keep
+       decoding, so it stops when the hero scrolls away and picks up where it
+       stopped when the visitor comes back. it never starts on its own here. */
+    if ('IntersectionObserver' in window) {
+      var wasPlaying = false;
+      new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) {
+            if (wasPlaying && video.paused && !video.ended) {
+              var r = video.play();
+              if (r && r.catch) r.catch(function () {});
+            }
+          } else if (!video.paused) {
+            wasPlaying = true;
+            video.pause();
+          }
+        });
+      }, { threshold: 0.12 }).observe(video);
+    }
 
     paint();
   })();
