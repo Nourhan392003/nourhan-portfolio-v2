@@ -2478,3 +2478,396 @@ html[data-theme="light"] .cord__bead { filter: brightness(0.7) contrast(1.06); }
   .hero__chips { gap: 5px 7px; font-size: 8px; letter-spacing: 0.07em; }
   .hero__chips li { gap: 4px; }
 }
+
+/* ============================================================
+   v113 — the client's side of the page
+   The hero now sells the result and offers one way in, a Services
+   section says what can be ordered, and the contact section leads
+   with WhatsApp. Arabic is set in IBM Plex Sans Arabic, which is
+   loaded next to Fraunces and Inter in every page head.
+   ============================================================ */
+
+#services { scroll-margin-top: 88px; }
+
+/* ── hero: the Arabic line, and the one button ─────────────── */
+.hero__tagline-ar {
+  margin: calc(-1 * clamp(2px, 0.6vh, 8px)) 0 clamp(12px, 1.8vh, 20px);
+  max-width: 36ch;
+  font-family: "IBM Plex Sans Arabic", var(--sans);
+  font-size: clamp(0.95rem, 1.3vw, 1.14rem);
+  font-weight: 400;
+  line-height: 1.85;
+  color: rgba(var(--fg-rgb), 0.74);
+  text-align: left;
+}
+.hero__cta {
+  display: flex; flex-wrap: wrap; align-items: center;
+  gap: 10px 14px;
+  margin: 0 0 clamp(14px, 2vh, 22px);
+}
+.hero__start {
+  display: inline-flex; flex-direction: column; align-items: flex-start;
+  justify-content: center; gap: 1px;
+  padding: 11px 26px 12px; border-radius: 999px;
+  background: var(--accent); color: #070a16;
+  box-shadow: 0 16px 34px rgba(84, 66, 220, 0.4);
+  transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+.hero__start:hover,
+.hero__start:focus-visible {
+  transform: translateY(-2px);
+  background: var(--accent-3);
+  box-shadow: 0 20px 42px rgba(84, 66, 220, 0.5);
+}
+.hero__start-en { font-size: 14.5px; font-weight: 600; line-height: 1.15; letter-spacing: 0.01em; }
+.hero__start-ar {
+  font-family: "IBM Plex Sans Arabic", var(--sans);
+  font-size: 11.5px; font-weight: 500; line-height: 1.5;
+  opacity: 0.82;
+}
+.hero__cta .hero__play { margin: 0; }
+
+/* ── services ─────────────────────────────────────────────── */
+.services { padding: 104px 0 100px; background: var(--ink); }
+.services__head { max-width: 62ch; margin-bottom: 46px; }
+.services__lede {
+  margin: 0; max-width: 54ch;
+  font-size: 15.5px; line-height: 1.62;
+  color: #c2c6da;
+}
+.svcs {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.svc {
+  padding: 24px 24px 26px;
+  border-radius: 18px;
+  border: 1px solid rgba(var(--fg-rgb), 0.10);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.012));
+  transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+}
+.svc:hover {
+  transform: translateY(-4px);
+  border-color: rgba(124, 140, 255, 0.55);
+  background: linear-gradient(180deg, rgba(124, 140, 255, 0.13), rgba(255, 255, 255, 0.02));
+}
+.svc__num {
+  margin: 0 0 14px;
+  font-size: 10.5px; letter-spacing: 0.2em; color: var(--accent-3);
+}
+.svc__ar {
+  margin: 0 0 11px;
+  font-family: "IBM Plex Sans Arabic", var(--sans);
+  font-size: 16px; font-weight: 500; line-height: 1.7;
+  color: rgba(var(--fg-rgb), 0.82);
+  text-align: left;
+}
+.svc__name {
+  margin: 0 0 4px;
+  font-family: var(--serif); font-weight: 500;
+  font-size: 1.28rem; line-height: 1.16; letter-spacing: -0.01em;
+  color: #f4f2ff;
+}
+.svc__line { margin: 0; font-size: 13.8px; line-height: 1.58; color: rgba(var(--fg-rgb), 0.68); }
+.services__foot { margin: 30px 0 0; font-size: 14px; color: rgba(var(--fg-rgb), 0.66); }
+.services__foot a {
+  color: var(--accent-3);
+  border-bottom: 1px solid rgba(200, 208, 255, 0.38);
+  padding-bottom: 1px;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+.services__foot a:hover { color: #fff; border-bottom-color: #fff; }
+
+/* ── contact: WhatsApp first ───────────────────────────────── */
+.contact__cta { margin: 0 0 34px; }
+.wa {
+  display: inline-flex; align-items: center; gap: 14px;
+  padding: 12px 22px 12px 14px; border-radius: 999px;
+  background: var(--accent); color: #070a16;
+  box-shadow: 0 16px 34px rgba(84, 66, 220, 0.4);
+  transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+.wa:hover, .wa:focus-visible {
+  transform: translateY(-2px);
+  background: var(--accent-3);
+  box-shadow: 0 20px 42px rgba(84, 66, 220, 0.5);
+}
+.wa__icon {
+  width: 32px; height: 32px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: #25d366; color: #04331a;
+}
+.wa__text { display: flex; flex-direction: column; gap: 1px; }
+.wa__en { font-size: 14px; font-weight: 600; line-height: 1.2; }
+.wa__ar {
+  font-family: "IBM Plex Sans Arabic", var(--sans);
+  font-size: 11.5px; line-height: 1.6; opacity: 0.8;
+}
+.wa__go { font-size: 14px; opacity: 0.7; margin-left: 2px; }
+
+/* ── the dome now sits beside the bubble list, not inside it ──
+   an empty <li> was the only thing in the list without a label */
+.bubwrap { position: relative; }
+
+/* ── the Khazana screens, on the case page ─────────────────── */
+.case__gallery {
+  margin-top: 70px; padding-top: 34px;
+  border-top: 1px solid rgba(20, 17, 15, 0.12);
+}
+.case__gallery .case__num { margin-bottom: 10px; }
+.case__gallery h2 {
+  font-family: var(--serif, Georgia, serif); font-weight: 400;
+  font-size: clamp(1.5rem, 2.6vw, 2rem); line-height: 1.15;
+  margin: 0 0 12px; color: var(--paper-ink);
+}
+.case__gallery > p {
+  margin: 0 0 26px; max-width: 60ch;
+  font-size: 15.5px; line-height: 1.6; color: #4d5163;
+}
+.shots {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  align-items: start;
+}
+.shot {
+  margin: 0; border-radius: 14px; overflow: hidden;
+  background: #0d1024;
+  border: 1px solid rgba(20, 22, 31, 0.14);
+  box-shadow: 0 20px 40px rgba(20, 17, 15, 0.14);
+}
+.shot--wide { grid-column: 1 / -1; }
+.shot--phone { grid-column: 1 / -1; justify-self: center; max-width: 300px; }
+.shot img { display: block; width: 100%; height: auto; }
+.shot figcaption {
+  padding: 9px 13px;
+  font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase;
+  color: #6b6f80; background: #f6f3ec;
+}
+
+@media (max-width: 1000px) {
+  .svcs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 900px) {
+  .services { padding: 82px 0 76px; }
+  .services__head { margin-bottom: 34px; }
+  .svc { padding: 20px 20px 22px; }
+  .svc__name { font-size: 1.2rem; }
+  .svc__ar { font-size: 15px; }
+  .case__gallery { margin-top: 48px; }
+}
+@media (max-width: 620px) {
+  .svcs { grid-template-columns: 1fr; }
+  .hero__tagline-ar { font-size: 0.95rem; line-height: 1.8; }
+  .hero__start { padding: 10px 20px 11px; }
+  .hero__start-en { font-size: 13.5px; }
+  .wa { padding: 11px 18px 11px 12px; gap: 11px; }
+  .wa__icon { width: 29px; height: 29px; }
+  .wa__en { font-size: 13px; }
+  .shots { grid-template-columns: 1fr; }
+  .shot--phone { max-width: 260px; }
+}
+
+/* ── the language switch ────────────────────────────────────── */
+.nav__lang {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 38px; height: 34px; padding: 0 12px; border-radius: 999px;
+  border: 1px solid var(--line);
+  font-size: 12.5px; font-weight: 500; line-height: 1;
+  color: var(--text);
+  transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+}
+.nav__lang:hover { border-color: rgba(var(--fg-rgb), 0.42); background: rgba(var(--fg-rgb), 0.06); }
+.nav.is-warm .nav__lang { border-color: rgba(226, 216, 255, 0.34); color: var(--fg-strong); }
+html[lang="ar"] .nav__lang { font-family: "IBM Plex Sans Arabic", var(--sans); font-size: 13px; }
+
+/* ============================================================
+   v113 — the Arabic pages (/ar): right to left
+   Fraunces has no Arabic, so the display face becomes IBM Plex
+   Sans Arabic there. Arabic letters never take tracking (it cuts
+   the joins) and never take a synthesised italic, so both are
+   dropped and the accent colour carries the emphasis instead.
+   ============================================================ */
+html[lang="ar"] {
+  --serif: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, sans-serif;
+  --sans: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, sans-serif;
+}
+html[lang="ar"] body { font-family: var(--sans); line-height: 1.8; }
+html[lang="ar"] * { letter-spacing: normal !important; }
+html[lang="ar"] em { font-style: normal; }
+html[lang="ar"] .hero__name,
+html[lang="ar"] .h2,
+html[lang="ar"] .contact__title,
+html[lang="ar"] .panel__quote p,
+html[lang="ar"] .proj__name,
+html[lang="ar"] .svc__name,
+html[lang="ar"] .idea__title,
+html[lang="ar"] .case__title,
+html[lang="ar"] .jentry__title,
+html[lang="ar"] .case__block h2,
+html[lang="ar"] .case__gallery h2 {
+  font-family: var(--serif);
+  font-variation-settings: normal;
+  line-height: 1.3;
+}
+html[lang="ar"] .hero__name { line-height: 1.12; }
+html[lang="ar"] .h2 { line-height: 1.28; }
+html[lang="ar"] .contact__title { line-height: 1.2; }
+html[lang="ar"] .eyebrow,
+html[lang="ar"] .proj__label,
+html[lang="ar"] .contact__label,
+html[lang="ar"] .stat__label,
+html[lang="ar"] .hero__chips { letter-spacing: normal !important; }
+html[lang="ar"] .hero__chips { font-size: 11px; }
+html[lang="ar"] .eyebrow { font-size: 12px; }
+
+/* the film sits on the right of the copy on the English page, so it moves
+   to the left edge here and its mask is turned around with it */
+html[lang="ar"] .hero__bgvid {
+  right: auto; left: 0;
+  -webkit-mask-image: linear-gradient(270deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.3) 11%, rgba(0, 0, 0, 0.82) 24%, #000 32%);
+  mask-image: linear-gradient(270deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.3) 11%, rgba(0, 0, 0, 0.82) 24%, #000 32%);
+}
+html[lang="ar"] .hero__veil {
+  background:
+    linear-gradient(268deg, rgba(19, 11, 44, 0.9) 0%, rgba(23, 14, 52, 0.74) 28%, rgba(29, 18, 64, 0.3) 54%, rgba(29, 18, 64, 0) 80%),
+    linear-gradient(180deg, rgba(15, 8, 36, 0.62) 0%, rgba(15, 8, 36, 0) 20%),
+    linear-gradient(0deg, rgba(12, 6, 30, 0.92) 0%, rgba(12, 6, 30, 0.22) 22%, rgba(12, 6, 30, 0) 40%);
+}
+html[lang="ar"] .hero--film .hero__copy { padding: 78px 5.4vw 74px 3vw; }
+html[lang="ar"] .hero__tagline { max-width: 22ch; }
+html[lang="ar"] .hero__tagline-en {
+  margin: 0 0 clamp(12px, 1.8vh, 20px);
+  max-width: 40ch;
+  font-size: clamp(0.88rem, 1.1vw, 1.02rem);
+  line-height: 1.65;
+  color: rgba(var(--fg-rgb), 0.58);
+  text-align: right;
+}
+html[lang="ar"] .hero__start-en { font-size: 14.5px; font-weight: 600; line-height: 1.3; }
+html[lang="ar"] .hero__start-ar { font-size: 11px; line-height: 1.4; }
+html[lang="ar"] .wa__en { font-size: 14px; font-weight: 600; line-height: 1.4; }
+html[lang="ar"] .wa__ar { font-size: 11px; line-height: 1.5; }
+html[lang="ar"] .svc__ar { text-align: right; font-size: 12.5px; }
+html[lang="ar"] .svc__line { font-size: 14.5px; line-height: 1.75; }
+html[lang="ar"] .services__lede,
+html[lang="ar"] .about__copy p,
+html[lang="ar"] .jentry__text,
+html[lang="ar"] .proj__line,
+html[lang="ar"] .case__block p,
+html[lang="ar"] .case__block li { line-height: 1.8; }
+
+/* the fake browser chrome in the work cards stays left to right */
+html[lang="ar"] .proj__bar { direction: ltr; }
+
+/* the portrait and the two fixed controls trade sides */
+html[lang="ar"] .contact__portrait { right: auto; left: 3%; }
+html[lang="ar"] .contact__row:hover { padding-left: 0; padding-right: 10px; }
+html[lang="ar"] .cord { right: auto; left: 0; }
+html[lang="ar"] .music { left: auto; right: 22px; }
+html[lang="ar"] .toast { right: auto; left: 22px; }
+
+@media (max-width: 900px) {
+  html[lang="ar"] .hero--film .hero__copy { padding: 84px 0 28px 20px; max-width: 68%; }
+  html[lang="ar"] .hero__name { font-size: clamp(2.6rem, 13.5vw, 3.5rem); }
+  html[lang="ar"] .hero__tagline { font-size: clamp(1.05rem, 4.8vw, 1.35rem); max-width: 20ch; }
+  html[lang="ar"] .hero__tagline-en { font-size: 12px; }
+  html[lang="ar"] .hero__lede { font-size: 12.6px; line-height: 1.7; }
+  html[lang="ar"] .contact__portrait { left: 10px; right: auto; }
+  html[lang="ar"] .contact__row { grid-template-columns: 96px 1fr auto; }
+}
+@media (max-width: 620px) {
+  html[lang="ar"] .hero--film .hero__copy { max-width: 74%; }
+}
+
+/* --- Arabic mobile hero: stack normally, no horizontal overflow --- */
+@media (max-width: 900px) {
+  html[lang="ar"] .hero--film .hero__inner { display: block; overflow: hidden; }
+  html[lang="ar"] .hero--film .hero__copy {
+    position: relative; inset: auto; transform: none;
+    width: 100%; max-width: none; flex: none;
+    padding: 84px 20px 28px 20px;
+  }
+  html[lang="ar"] .hero__bgvid { position: absolute; inset: 0; width: 100%; height: 100%; }
+}
+
+/* Arabic pages: kill horizontal overflow so RTL scroll origin stays at the content */
+html[lang="ar"], html[lang="ar"] body { overflow-x: clip; max-width: 100%; }
+@media (max-width: 900px) {
+  html[lang="ar"] .nav { width: 100% !important; left: 0 !important; right: 0 !important; max-width: 100vw; }
+  html[lang="ar"] .nav__inner { width: 100% !important; max-width: 100% !important; }
+  html[lang="ar"] main, html[lang="ar"] .wrap { width: 100% !important; max-width: 100vw; }
+}
+
+/* the skip link parks off-screen to the left in LTR; in RTL that is the
+   scroll-end side, so it would widen the page by 9999px. Mirror it. */
+html[lang="ar"] .skip { left: auto; right: -9999px; }
+html[lang="ar"] .skip:focus { right: 12px; left: auto; }
+
+/* Arabic hero on a phone: the copy sits over the portrait, so quiet the
+   English line further and give the Arabic a little shadow to hold it. */
+@media (max-width: 900px) {
+  html[lang="ar"] .hero__tagline-en { font-size: 11px; color: rgba(239, 234, 255, 0.62); }
+  html[lang="ar"] .hero__lede { text-shadow: 0 1px 10px rgba(5, 7, 15, 0.85); }
+  html[lang="ar"] .hero__tagline { text-shadow: 0 2px 14px rgba(5, 7, 15, 0.8); }
+}
+
+/* a soft dark pocket behind the Arabic copy on a phone, so the words hold
+   over the portrait without flattening the photo */
+@media (max-width: 900px) {
+  html[lang="ar"] .hero--film .hero__copy {
+    background: radial-gradient(125% 78% at 62% 42%, rgba(5, 7, 15, 0.86) 0%, rgba(5, 7, 15, 0.55) 46%, rgba(5, 7, 15, 0) 74%);
+  }
+}
+
+/* Arabic contact rows on a phone: every value reads as one unit, the arrow
+   stays an icon at the end instead of landing inside the value */
+@media (max-width: 900px) {
+  html[lang="ar"] .contact__row { grid-template-columns: 78px minmax(0, 1fr) 18px; column-gap: 10px; }
+  html[lang="ar"] .contact__value {
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    font-size: 12px; letter-spacing: normal;
+  }
+  html[lang="ar"] .contact__row:nth-child(1) .contact__value { font-size: 10.8px; }
+  html[lang="ar"] .contact__row:nth-child(3) .contact__value { font-size: 11px; }
+  html[lang="ar"] .contact__go { justify-self: end; }
+}
+
+/* Arabic contact rows on a phone, take two: the label gets its own line so
+   the value has the whole width and never breaks mid-address */
+@media (max-width: 900px) {
+  html[lang="ar"] .contact__rows .contact__row {
+    grid-template-columns: minmax(0, 1fr) 18px !important;
+    column-gap: 10px; row-gap: 2px;
+  }
+  html[lang="ar"] .contact__rows .contact__label { grid-column: 1 / -1; }
+  html[lang="ar"] .contact__rows .contact__value { grid-column: 1; }
+  html[lang="ar"] .contact__rows .contact__go { grid-column: 2; justify-self: end; }
+}
+
+/* the caption strip belongs to the card it sits under, in both themes */
+.shot figcaption { background: #0d1024; color: rgba(239, 234, 255, 0.58); }
+html[data-theme="light"] .shot figcaption { background: #f6f3ec; color: #6b6f80; }
+html[lang="ar"] .shot figcaption { letter-spacing: normal; text-transform: none; font-size: 12px; }
+
+/* the case card was left hanging in a band of empty starfield */
+.case__hero { padding-bottom: 72px; }
+.case__meta { margin-top: 34px; }
+@media (max-width: 900px) {
+  .case__hero { padding-bottom: 54px; }
+}
+
+/* ── hero meta row: six items ─────────────────────────────────
+   Instagram and YouTube joined EGYPT · AVAILABLE FOR HIRE ·
+   LINKEDIN · CV, so the row carries six labels instead of four.
+   It still holds one line at 390 (the phone she checks on) by
+   tightening the tracking and the gaps a little; below 360 it
+   breaks in two rather than run off the screen. The Arabic row
+   keeps its 11px and normal tracking: it is shorter and fits. */
+@media (max-width: 900px) {
+  .hero--film .hero__chips { width: calc(100vw - 40px); max-width: none; flex-wrap: wrap; }
+  .hero__chips { gap: 6px 6px; font-size: 8.2px; letter-spacing: 0.025em; }
+  .hero__chips li { gap: 3px; }
+  .hero__chips li::before { width: 2px; height: 2px; }
+}
