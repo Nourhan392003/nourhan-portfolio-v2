@@ -2919,3 +2919,25 @@ html[lang="ar"] .menu-theme__value { letter-spacing: normal; text-transform: non
   }
   html[data-theme="light"] .mobile-menu { background: var(--ink); }
 }
+
+/* ── the bar on the cream page ────────────────────────────────
+   Over the hero the bar is transparent and draws its controls in the
+   hero's own colours. On the cream page the hero is a paper wash on a
+   desktop, but on a phone and a tablet it stays her photograph (the
+   film keeps its 95% there) and the top of that photograph runs from
+   cream on the left to near-black on the right, so no single text
+   colour reads across it: the name and the two buttons were dark on
+   dark. Below 900px the cream bar therefore takes the paper as its own
+   surface, and over the hero at every width its hairlines are drawn
+   dark instead of lilac, which had gone invisible on cream. The night
+   page keeps its transparent bar and its light hairlines. */
+@media (max-width: 900px) {
+  html[data-theme="light"] .nav.is-warm {
+    background: var(--paper);
+    border-bottom-color: var(--line);
+  }
+}
+html[data-theme="light"] .nav.is-warm .nav__lang,
+html[data-theme="light"] .nav.is-warm .nav__cv,
+html[data-theme="light"] .nav.is-warm .nav__burger { border-color: rgba(20, 22, 31, 0.24); }
+html[data-theme="light"] .nav.is-warm .nav__links a:hover { color: #14161f; }
