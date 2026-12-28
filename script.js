@@ -1269,3 +1269,62 @@
   var year = document.getElementById('year');
   if (year) year.textContent = String(new Date().getFullYear());
 })();
+
+/* ── the theme switch, on a phone ─────────────────────────────
+   Below 760px the chain is hidden (style.css): the burger owns the top
+   right corner and the cord had nowhere of its own to hang. The same
+   switch is a row in the menu instead, with the same saved choice and
+   the same wipe, opened out from the row the reader tapped. */
+(function () {
+  var menu = document.getElementById('mobile-menu');
+  if (!menu) return;
+  var root = document.documentElement;
+  var wipe = document.getElementById('theme-wipe');
+  var arabic = (root.getAttribute('lang') || 'en').slice(0, 2) === 'ar';
+  var WORDS = {
+    en: { label: 'Theme', night: 'Night', cream: 'Cream' },
+    ar: { label: 'المظهر', night: 'ليلي', cream: 'نهاري' }
+  };
+  var w = arabic ? WORDS.ar : WORDS.en;
+
+  var btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'menu-theme';
+  var key = document.createElement('span');
+  key.textContent = w.label;
+  var val = document.createElement('span');
+  val.className = 'menu-theme__value';
+  btn.appendChild(key);
+  btn.appendChild(val);
+  if (menu.lastElementChild) menu.insertBefore(btn, menu.lastElementChild);
+  else menu.appendChild(btn);
+
+  function current() { return root.getAttribute('data-theme') === 'light' ? 'light' : 'dark'; }
+  function paint() { val.textContent = current() === 'light' ? w.cream : w.night; }
+  function apply(theme) {
+    if (theme === 'light') root.setAttribute('data-theme', 'light');
+    else root.removeAttribute('data-theme');
+    try { localStorage.setItem('theme', theme); } catch (e) {}
+    paint();
+  }
+
+  btn.addEventListener('click', function () {
+    var next = current() === 'light' ? 'dark' : 'light';
+    if (!wipe) { apply(next); return; }
+    var r = btn.getBoundingClientRect();
+    var x = r.left + r.width / 2, y = r.top + r.height / 2;
+    var far = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y)) + 60;
+    wipe.style.left = x + 'px';
+    wipe.style.top = y + 'px';
+    wipe.style.setProperty('--wipe-s', (far * 2 / 12).toFixed(1));
+    wipe.style.setProperty('--wipe-bg', next === 'light' ? '#f3efe6' : '#05070f');
+    wipe.style.setProperty('--wipe-ring', next === 'light' ? 'rgba(20, 22, 31, 0.28)' : 'rgba(233, 234, 243, 0.45)');
+    wipe.classList.remove('is-on');
+    void wipe.offsetWidth;
+    wipe.classList.add('is-on');
+    window.setTimeout(function () { apply(next); }, 380);
+    window.setTimeout(function () { wipe.classList.remove('is-on'); }, 620);
+  });
+
+  paint();
+})();

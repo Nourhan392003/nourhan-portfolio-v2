@@ -2871,3 +2871,30 @@ html[lang="ar"] .shot figcaption { letter-spacing: normal; text-transform: none;
   .hero__chips li { gap: 3px; }
   .hero__chips li::before { width: 2px; height: 2px; }
 }
+
+/* ── the cord on a phone ──────────────────────────────────────
+   Below the tablet breakpoint the header's own controls fill the top
+   right, so the chain had nowhere to hang: it ran through the burger,
+   over the language button, and out past the rounded edge of the
+   screen. A phone has no empty column at the edge for it, so there it
+   steps aside and the same switch becomes a row in the menu, built by
+   script.js. Tablet and desktop keep the cord exactly where it was. */
+@media (max-width: 760px) {
+  .cord { display: none; }
+}
+
+/* the row that carries the theme in the menu on a phone */
+.menu-theme {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 12px; width: 100%; padding: 11px 0;
+  font: inherit; font-size: 15px; line-height: 1.3;
+  color: var(--text); text-align: start;
+  background: none; border: 0; border-bottom: 1px solid var(--line);
+  cursor: pointer; -webkit-tap-highlight-color: transparent;
+}
+.menu-theme__value {
+  font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--accent-3); border: 1px solid var(--line);
+  border-radius: 999px; padding: 4px 10px; white-space: nowrap;
+}
+html[lang="ar"] .menu-theme__value { letter-spacing: normal; text-transform: none; font-size: 12px; }
