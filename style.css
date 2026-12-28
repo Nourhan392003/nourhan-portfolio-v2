@@ -2898,3 +2898,24 @@ html[lang="ar"] .shot figcaption { letter-spacing: normal; text-transform: none;
   border-radius: 999px; padding: 4px 10px; white-space: nowrap;
 }
 html[lang="ar"] .menu-theme__value { letter-spacing: normal; text-transform: none; font-size: 12px; }
+
+/* ── the menu, open on a phone ────────────────────────────────
+   As a tab that stopped where its last row stopped it cut across
+   whatever was behind it: the hero's title showed faintly through
+   it, and at mid-scroll a leader line and a figure were sliced by
+   its bottom edge. Open on a phone it is a sheet now: it runs to the
+   bottom of the screen and it is opaque, so nothing behind it shows.
+   Tablet and desktop cannot open it at all (the burger is hidden
+   there), so they are untouched. */
+@media (max-width: 760px) {
+  .mobile-menu {
+    min-height: calc(100vh - 74px);
+    min-height: calc(100svh - 74px);
+    max-height: calc(100svh - 74px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: var(--ink);
+    padding-bottom: max(22px, env(safe-area-inset-bottom));
+  }
+  html[data-theme="light"] .mobile-menu { background: var(--ink); }
+}
