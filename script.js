@@ -909,6 +909,45 @@
   })();
 
 
+  /* ── the site / panel switch ───────────────────────────
+     The cards that have a panel behind them carry two views: the site a
+     visitor sees, and the panel its owner runs. The buttons sit in the
+     browser bar and swap the view and the address next to them, so the
+     frame never moves. Without this script the site view simply stays,
+     which is the honest fallback. */
+  (function () {
+    var devices = [].slice.call(document.querySelectorAll('.proj__device[data-view]'));
+    if (!devices.length) return;
+    devices.forEach(function (dev) {
+      var btns = [].slice.call(dev.querySelectorAll('.proj__toggle-btn'));
+      var views = [].slice.call(dev.querySelectorAll('.proj__view'));
+      var path = dev.querySelector('.proj__url-path');
+      var loop = dev.querySelector('.proj__loop');
+      if (btns.length < 2 || !views.length) return;
+      function show(view) {
+        dev.setAttribute('data-view', view);
+        btns.forEach(function (b) {
+          var on = b.getAttribute('data-view-to') === view;
+          b.classList.toggle('is-on', on);
+          b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+        views.forEach(function (v) {
+          v.classList.toggle('is-on', v.getAttribute('data-view') === view);
+        });
+        if (path) {
+          path.textContent = (view === 'admin' && path.getAttribute('data-admin')) || '';
+        }
+        if (view === 'admin' && loop && !loop.paused) loop.pause();
+      }
+      btns.forEach(function (b) {
+        b.addEventListener('click', function () {
+          show(b.getAttribute('data-view-to'));
+        });
+      });
+    });
+  })();
+
+
   /* ── the skill bubbles drop onto the dome ─────────────────
      They fall into place when the field first comes into view, once.
      With reduced motion (or no observer) they are simply already there. */

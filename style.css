@@ -744,7 +744,7 @@ main > section.rise-sec::before {
   background: #171a2b;
   border-bottom: 1px solid rgba(255, 255, 255, 0.06);
 }
-.proj__bar span { width: 7px; height: 7px; border-radius: 50%; background: rgba(255, 255, 255, 0.22); }
+.proj__bar > span { width: 7px; height: 7px; border-radius: 50%; background: rgba(255, 255, 255, 0.22); }
 .proj__bar em {
   margin-left: 12px; font-style: normal; font-size: 9.5px; letter-spacing: 0.06em;
   color: rgba(255, 255, 255, 0.42); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
@@ -2941,3 +2941,53 @@ html[data-theme="light"] .nav.is-warm .nav__lang,
 html[data-theme="light"] .nav.is-warm .nav__cv,
 html[data-theme="light"] .nav.is-warm .nav__burger { border-color: rgba(20, 22, 31, 0.24); }
 html[data-theme="light"] .nav.is-warm .nav__links a:hover { color: #14161f; }
+
+/* ============================================================
+   the switch: every card with a panel behind it flips between
+   the site a visitor sees and the panel its owner runs.
+   Site / Admin sits in the browser bar, so the frame stays the
+   same and only what it is showing changes.
+   ============================================================ */
+.proj__bar { position: relative; }
+.proj__bar em { display: flex; align-items: center; flex: 1 1 auto; min-width: 0; height: 100%; }
+/* the address keeps its path visible: the domain shrinks and elides, the
+   "/admin" part never does, so the switch visibly changes where you are */
+.proj__url-host { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; line-height: 1.7; }
+.proj__url-path { flex: 0 0 auto; white-space: nowrap; line-height: 1.7; }
+.proj__bar .proj__url-host, .proj__bar .proj__url-path { width: auto; height: auto; border-radius: 0; background: transparent; }
+.proj__toggle {
+  margin-left: auto;
+  display: inline-flex; align-items: center; gap: 2px;
+  padding: 2px; border-radius: 99px;
+  background: rgba(255, 255, 255, 0.09);
+}
+.proj__toggle-btn {
+  appearance: none; -webkit-appearance: none;
+  border: 0; background: transparent; cursor: pointer;
+  font-family: inherit; font-size: 8.5px; font-weight: 500;
+  letter-spacing: 0.09em; text-transform: uppercase; line-height: 1;
+  padding: 4px 8px; border-radius: 99px;
+  color: rgba(255, 255, 255, 0.52);
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.proj__toggle-btn:hover { color: rgba(255, 255, 255, 0.82); }
+.proj__toggle-btn.is-on { background: rgba(255, 255, 255, 0.93); color: #14172a; }
+.proj__toggle-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.proj__shot .proj__view {
+  position: absolute; inset: 0;
+  opacity: 0; visibility: hidden;
+  transition: opacity 0.4s ease, visibility 0s linear 0.4s;
+}
+.proj__shot .proj__view.is-on {
+  opacity: 1; visibility: visible;
+  transition: opacity 0.4s ease, visibility 0s;
+}
+.proj__device[data-view="admin"] .proj__loop { display: none; }
+.proj__device[data-view="admin"] .proj__view img { transform: none !important; }
+@media (max-width: 900px) {
+  .proj__bar { height: 32px; }
+  .proj__toggle-btn { font-size: 9.5px; padding: 6px 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .proj__shot .proj__view { transition: none; }
+}
