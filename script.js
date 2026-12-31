@@ -34,7 +34,7 @@
   (function () {
     var arc = document.querySelector('.hero__arc');
     if (!arc) return;
-    var srcs = ['assets/work-khazana.jpg', 'assets/work-photographer.jpg', 'assets/work-cafe.jpg', 'assets/work-portfolio.jpg'];
+    var srcs = ['assets/work-khazana.jpg', 'assets/work-photographer.jpg', 'assets/work-cafe.jpg'];
     var N = 22, cards = [], i;
     for (i = 0; i < N; i++) {
       var fig = document.createElement('figure');
@@ -923,6 +923,7 @@
       var views = [].slice.call(dev.querySelectorAll('.proj__view'));
       var path = dev.querySelector('.proj__url-path');
       var loop = dev.querySelector('.proj__loop');
+      var state = dev.querySelector('.proj__switch-state');
       if (btns.length < 2 || !views.length) return;
       function show(view) {
         dev.setAttribute('data-view', view);
@@ -936,6 +937,9 @@
         });
         if (path) {
           path.textContent = (view === 'admin' && path.getAttribute('data-admin')) || '';
+        }
+        if (state) {
+          state.textContent = state.getAttribute(view === 'admin' ? 'data-state-admin' : 'data-state-site') || '';
         }
         if (view === 'admin' && loop && !loop.paused) loop.pause();
       }
