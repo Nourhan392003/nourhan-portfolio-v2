@@ -1183,8 +1183,8 @@ html[data-theme="light"] .music:hover { background: #fffdf7; border-color: rgba(
     transform: none;
     object-fit: cover;
     filter: none;
-    -webkit-mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.5) 12%, rgba(0, 0, 0, 0.88) 26%, #000 44%);
-    mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.5) 12%, rgba(0, 0, 0, 0.88) 26%, #000 44%);
+    -webkit-mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0) 30%, rgba(0, 0, 0, 0.55) 44%, rgba(0, 0, 0, 0.92) 58%, #000 70%);
+    mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0) 30%, rgba(0, 0, 0, 0.55) 44%, rgba(0, 0, 0, 0.92) 58%, #000 70%);
   }
   .hero__veil { display: none; }
   /* the copy keeps its size and sits on the left, over the faded film */
@@ -3065,3 +3065,101 @@ html[data-theme="light"] .nav.is-warm .nav__links a:hover { color: #14161f; }
 @media (min-width: 1200px) {
   .works { justify-content: center; }
 }
+
+/* ── stage: work first, figures on the cards ─────────────────────────── */
+.proj__figure {
+  margin: 12px 0 0; display: flex; align-items: baseline; gap: 10px;
+}
+.proj__figure-num {
+  font-family: var(--serif); font-size: clamp(1.9rem, 2.5vw, 2.6rem);
+  line-height: 1; letter-spacing: -0.02em; color: #1d2a6b;
+  font-variant-numeric: tabular-nums;
+}
+.proj__figure-label {
+  font-size: 11px; line-height: 1.35; letter-spacing: 0.06em;
+  text-transform: uppercase; color: #6b7089; max-width: 22ch;
+}
+@media (min-width: 1024px) {
+  .works {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px; overflow: visible; padding-bottom: 8px;
+  }
+  .proj { flex: none; }
+}
+
+/* stage: even card heights and room for the floor under the row */
+@media (min-width: 1024px) {
+  .works { align-items: stretch; }
+  .proj__body { flex: 1 1 auto; display: flex; flex-direction: column; }
+  .proj__actions { margin-top: auto; }
+  .work { padding-bottom: 170px; }
+}
+/* the Arabic film follows the copy side on phones too */
+@media (max-width: 900px) {
+  html[lang="ar"] .hero__bgvid {
+    left: auto; right: 25vw;
+    -webkit-mask-image: linear-gradient(270deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0) 30%, rgba(0, 0, 0, 0.55) 44%, rgba(0, 0, 0, 0.92) 58%, #000 70%);
+    mask-image: linear-gradient(270deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0) 30%, rgba(0, 0, 0, 0.55) 44%, rgba(0, 0, 0, 0.92) 58%, #000 70%);
+  }
+  html[lang="ar"] .hero--film .hero__copy { max-width: 64%; }
+}
+
+/* ── stage: the result block on each case study ──────────────────────── */
+.case__result {
+  margin: 34px 0 0; padding: 26px 28px;
+  border: 1px solid rgba(233, 234, 243, 0.16); border-radius: 20px;
+  background: rgba(233, 234, 243, 0.05);
+}
+.case__result-eyebrow {
+  margin: 0 0 14px; font-size: 10.5px; letter-spacing: 0.16em;
+  text-transform: uppercase; color: rgba(233, 234, 243, 0.55);
+}
+.case__result-list {
+  list-style: none; display: flex; flex-wrap: wrap; gap: 30px;
+  margin: 0 0 20px; padding: 0;
+}
+.case__result-list li { display: flex; flex-direction: column; gap: 4px; }
+.case__result-num {
+  font-family: var(--serif); font-size: clamp(1.6rem, 2.2vw, 2.2rem);
+  line-height: 1; color: #b9c2ff; font-variant-numeric: tabular-nums;
+}
+.case__result-label {
+  font-size: 11.5px; line-height: 1.35; letter-spacing: 0.05em;
+  text-transform: uppercase; color: rgba(233, 234, 243, 0.58); max-width: 20ch;
+}
+.case__deciding { margin: 0; font-size: 15px; line-height: 1.55; color: rgba(233, 234, 243, 0.88); }
+.case__deciding b {
+  display: inline-block; margin-right: 8px; font-weight: 600;
+  font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; color: #b9c2ff;
+}
+html[lang="ar"] .case__deciding b { margin: 0 0 0 8px; letter-spacing: normal; }
+html[lang="ar"] .case__result-eyebrow,
+html[lang="ar"] .case__result-label { letter-spacing: normal; }
+
+/* ── stage: the two halves, named on every case study ────────────────── */
+.case__halves {
+  margin: 24px 0 0; padding: 24px 2px 0;
+  border-top: 1px solid rgba(233, 234, 243, 0.14);
+  display: grid; gap: 20px;
+}
+@media (min-width: 760px) {
+  .case__halves { grid-template-columns: 1fr 1fr; gap: 40px; padding-top: 28px; }
+}
+.case__half { display: flex; flex-direction: column; gap: 7px; }
+.case__half-eyebrow {
+  margin: 0; font-size: 10.5px; letter-spacing: 0.16em;
+  text-transform: uppercase; color: #b9c2ff;
+}
+.case__half-line {
+  margin: 0; font-size: 15px; line-height: 1.58;
+  color: rgba(233, 234, 243, 0.86); max-width: 46ch;
+}
+html[lang="ar"] .case__half-eyebrow { letter-spacing: normal; }
+html[lang="ar"] .case__half-line { max-width: 52ch; }
+
+/* which half a service is: the page, the system, or both */
+.svc__half {
+  margin-inline-start: 9px; font-size: 9.5px; letter-spacing: 0.12em;
+  text-transform: uppercase; color: rgba(var(--fg-rgb), 0.4);
+}
+html[lang="ar"] .svc__half { letter-spacing: normal; text-transform: none; font-size: 10.5px; }

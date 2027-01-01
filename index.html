@@ -26,7 +26,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Inter:wght@300;400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500&display=swap" rel="stylesheet" />
 <script>/* set the saved theme before the first paint, so a light visitor never sees the night flash */(function(){try{if(localStorage.getItem("theme")==="light"){document.documentElement.setAttribute("data-theme","light");}}catch(e){}})();</script>
-<link rel="stylesheet" href="style.css?v=115" />
+<link rel="stylesheet" href="style.css?v=116" />
 </head>
 <body>
 
@@ -40,8 +40,8 @@
       <span class="brand__name">Nourhan <em>Ashraf</em></span>
     </a>
     <nav class="nav__links" aria-label="Sections">
-      <a href="#about">About</a>
       <a href="#work">Work</a>
+      <a href="#about">About</a>
       <a href="#services">Services</a>
       <a href="#stack">Stack</a>
       <a href="#journey">Journey</a>
@@ -54,8 +54,8 @@
     </button>
   </div>
   <div class="mobile-menu" id="mobile-menu" hidden>
-    <a href="#about">About</a>
     <a href="#work">Work</a>
+    <a href="#about">About</a>
       <a href="#services">Services</a>
     <a href="#stack">Stack</a>
     <a href="#journey">Journey</a>
@@ -108,6 +108,77 @@
     </div>
 
     <p class="hero__scroll" aria-hidden="true"><span></span>Scroll</p>
+  </section>
+
+  <!-- ── work ────────────────────────────────────────────── -->
+  <section class="work" id="work">
+    <div class="work__floor" aria-hidden="true"></div>
+    <div class="wrap">
+      <header class="work__head">
+        <p class="eyebrow eyebrow--dark" data-reveal>Selected work</p>
+        <h2 class="h2 h2--dark" data-reveal>Things I've shipped</h2>
+        <p class="work__lede" data-reveal>Three live sites, all of them open to click. Each one is both halves in the same pair of hands: the pages you click, and the system under them.</p>
+      </header>
+
+      <div class="works">
+        <article class="proj" data-reveal>
+          <a class="proj__device" href="project-khazana-tcg.html" aria-label="Khazana TCG, read the case study">
+            <span class="proj__bar" aria-hidden="true"><span></span><span></span><span></span><em>tcg-web-nuhh-nourhan392003s-projects.vercel.app/en</em></span>
+            <span class="proj__shot"><img src="assets/work-khazana.webp" alt="Khazana TCG storefront" loading="lazy" />
+              <video class="proj__loop" muted loop playsinline preload="none" data-src="assets/work-khazana-loop.mp4" aria-hidden="true"></video></span>
+          </a>
+          <div class="proj__body">
+          <p class="proj__label"><span class="proj__num">01</span><span class="proj__kind">Self-initiated store</span></p>
+          <p class="proj__figure"><span class="proj__figure-num">74</span><span class="proj__figure-label">products in the catalogue</span></p>
+          <h3 class="proj__name"><a href="project-khazana-tcg.html">Khazana TCG</a></h3>
+          <p class="proj__line">Bilingual trading-card store with a Paymob checkout and a Convex backend.</p>
+          <p class="proj__actions"><a class="proj__link" href="project-khazana-tcg.html">Case study <span aria-hidden="true">&#8594;</span></a><a class="proj__link proj__link--quiet" href="https://tcg-web-nuhh-nourhan392003s-projects.vercel.app/en/" target="_blank" rel="noopener">Live site <span aria-hidden="true">&#8599;</span></a></p>
+          </div>
+        </article>
+        <article class="proj" data-reveal>
+          <p class="proj__hint"><span class="proj__hint-mark" aria-hidden="true">&#8646;</span><span>Flip the card to see the panel</span></p>
+          <div class="proj__device" data-view="site">
+            <div class="proj__bar">
+              <span></span><span></span><span></span>
+              <em class="proj__url"><span class="proj__url-host">mohamedramdanph.pages.dev</span><span class="proj__url-path" data-admin="/admin"></span></em>
+            </div>
+            <div class="proj__switch">
+              <div class="proj__toggle" role="group" aria-label="Show the site or the panel behind it">
+                <button type="button" class="proj__toggle-btn is-on" data-view-to="site" aria-pressed="true">Site</button>
+                <button type="button" class="proj__toggle-btn" data-view-to="admin" aria-pressed="false">Panel</button>
+              </div>
+              <span class="proj__switch-state" data-state-site="Showing the site" data-state-admin="Showing the panel" aria-live="polite">Showing the site</span>
+            </div>
+            <a class="proj__shot" href="project-mohamed-ramadan.html" aria-label="Mohamed Ramadan, read the case study">
+              <span class="proj__view is-on" data-view="site"><img src="assets/work-photographer.webp" alt="Mohamed Ramadan photography site" loading="lazy" /></span>
+              <span class="proj__view" data-view="admin"><img src="assets/admin-mohamed-dashboard.png" alt="The admin panel behind the photographer site, where he edits his albums himself" loading="lazy" /></span>
+              <video class="proj__loop" muted loop playsinline preload="none" data-src="assets/work-photographer-loop.mp4" aria-hidden="true"></video>
+            </a>
+          </div>
+          <div class="proj__body">
+          <p class="proj__label"><span class="proj__num">02</span><span class="proj__kind">Client site</span></p>
+          <p class="proj__figure"><span class="proj__figure-num">77%</span><span class="proj__figure-label">less layout work per page</span></p>
+          <h3 class="proj__name"><a href="project-mohamed-ramadan.html">Mohamed Ramadan</a></h3>
+          <p class="proj__line">Arabic photographer portfolio and gallery, right-to-left, with an admin panel he edits himself.</p>
+          <p class="proj__actions"><a class="proj__link" href="project-mohamed-ramadan.html">Case study <span aria-hidden="true">&#8594;</span></a><a class="proj__link proj__link--quiet" href="https://mohamedramdanph.pages.dev" target="_blank" rel="noopener">Live site <span aria-hidden="true">&#8599;</span></a></p>
+          </div>
+        </article>
+        <article class="proj" data-reveal>
+          <a class="proj__device" href="project-bon-abdo-basha.html" aria-label="Bon Abdo Basha, read the case study">
+            <span class="proj__bar" aria-hidden="true"><span></span><span></span><span></span><em>nourhan392003.github.io/abdo-basha-website</em></span>
+            <span class="proj__shot"><img src="assets/work-cafe.jpg" alt="Bon Abdo Basha cafe site" loading="lazy" />
+              <video class="proj__loop" muted loop playsinline preload="none" data-src="assets/work-cafe-loop.mp4" aria-hidden="true"></video></span>
+          </a>
+          <div class="proj__body">
+          <p class="proj__label"><span class="proj__num">03</span><span class="proj__kind">Cafe site</span></p>
+          <p class="proj__figure"><span class="proj__figure-num">137</span><span class="proj__figure-label">menu items, 11 categories</span></p>
+          <h3 class="proj__name"><a href="project-bon-abdo-basha.html">Bon Abdo Basha</a></h3>
+          <p class="proj__line">Cafe site with a searchable menu, opening hours and a WhatsApp order path.</p>
+          <p class="proj__actions"><a class="proj__link" href="project-bon-abdo-basha.html">Case study <span aria-hidden="true">&#8594;</span></a><a class="proj__link proj__link--quiet" href="https://nourhan392003.github.io/abdo-basha-website/" target="_blank" rel="noopener">Live site <span aria-hidden="true">&#8599;</span></a></p>
+          </div>
+        </article>
+      </div>
+    </div>
   </section>
 
   <!-- ── panel 01: the numbers, and the arch that opens out of them ──
@@ -183,37 +254,37 @@
       <header class="services__head">
         <p class="eyebrow" data-reveal>Services</p>
         <h2 class="h2" data-reveal>What you can <em>ask me for</em></h2>
-        <p class="services__lede" data-reveal>Six things I take on, from a one-page site to a store with a dashboard. Tell me what you need and I will tell you what it takes.</p>
+        <p class="services__lede" data-reveal>Six things I take on, from a one-page site to a store with a dashboard. Each one has a second half behind it, and I build that too.</p>
       </header>
 
       <ul class="svcs">
         <li class="svc" data-reveal>
-          <p class="svc__num">01</p>
+          <p class="svc__num">01<span class="svc__half">The page</span></p>
           <h3 class="svc__name">A site for your business</h3>
           <p class="svc__line">A cafe, a clinic, a studio: what you do, where you are, and a way to reach you, readable on a phone first.</p>
         </li>
         <li class="svc" data-reveal>
-          <p class="svc__num">02</p>
+          <p class="svc__num">02<span class="svc__half">Both halves</span></p>
           <h3 class="svc__name">An online store</h3>
           <p class="svc__line">Catalogue, cart and a checkout that takes card payments, in Arabic and English, with stock that stays honest.</p>
         </li>
         <li class="svc" data-reveal>
-          <p class="svc__num">03</p>
+          <p class="svc__num">03<span class="svc__half">The page</span></p>
           <h3 class="svc__name">A landing page</h3>
           <p class="svc__line">One page for one product or one campaign: the offer, the proof, and a button that actually does something.</p>
         </li>
         <li class="svc" data-reveal>
-          <p class="svc__num">04</p>
+          <p class="svc__num">04<span class="svc__half">Both halves</span></p>
           <h3 class="svc__name">A portfolio site</h3>
           <p class="svc__line">For a photographer, designer or maker: the work up front, in a gallery that loads fast and looks right on a phone.</p>
         </li>
         <li class="svc" data-reveal>
-          <p class="svc__num">05</p>
+          <p class="svc__num">05<span class="svc__half">The page</span></p>
           <h3 class="svc__name">A redesign</h3>
           <p class="svc__line">A site you already have, rebuilt: faster, clearer, and working on a phone. Your words and your photos stay yours.</p>
         </li>
         <li class="svc" data-reveal>
-          <p class="svc__num">06</p>
+          <p class="svc__num">06<span class="svc__half">The system</span></p>
           <h3 class="svc__name">An admin dashboard</h3>
           <p class="svc__line">The screen where you add products, change the gallery or read the orders yourself, without waiting on me.</p>
         </li>
@@ -223,73 +294,6 @@
     </div>
   </section>
 
-  <!-- ── work ────────────────────────────────────────────── -->
-  <section class="work" id="work">
-    <div class="work__floor" aria-hidden="true"></div>
-    <div class="wrap">
-      <header class="work__head">
-        <p class="eyebrow eyebrow--dark" data-reveal>Selected work</p>
-        <h2 class="h2 h2--dark" data-reveal>Things I've shipped</h2>
-        <p class="work__lede" data-reveal>Three live sites, all of them open to click. No mockups. Flip a card to see the panel behind it.</p>
-      </header>
-
-      <div class="works">
-        <article class="proj" data-reveal>
-          <a class="proj__device" href="project-khazana-tcg.html" aria-label="Khazana TCG, read the case study">
-            <span class="proj__bar" aria-hidden="true"><span></span><span></span><span></span><em>tcg-web-nuhh-nourhan392003s-projects.vercel.app/en</em></span>
-            <span class="proj__shot"><img src="assets/work-khazana.webp" alt="Khazana TCG storefront" loading="lazy" />
-              <video class="proj__loop" muted loop playsinline preload="none" data-src="assets/work-khazana-loop.mp4" aria-hidden="true"></video></span>
-          </a>
-          <div class="proj__body">
-          <p class="proj__label"><span class="proj__num">01</span><span class="proj__kind">Store</span></p>
-          <h3 class="proj__name"><a href="project-khazana-tcg.html">Khazana TCG</a></h3>
-          <p class="proj__line">Bilingual trading-card store with a Paymob checkout and a Convex backend.</p>
-          <p class="proj__actions"><a class="proj__link" href="project-khazana-tcg.html">Case study <span aria-hidden="true">&#8594;</span></a><a class="proj__link proj__link--quiet" href="https://tcg-web-nuhh-nourhan392003s-projects.vercel.app/en/" target="_blank" rel="noopener">Live site <span aria-hidden="true">&#8599;</span></a></p>
-          </div>
-        </article>
-        <article class="proj" data-reveal>
-          <p class="proj__hint"><span class="proj__hint-mark" aria-hidden="true">&#8646;</span><span>Flip the card to see the panel</span></p>
-          <div class="proj__device" data-view="site">
-            <div class="proj__bar">
-              <span></span><span></span><span></span>
-              <em class="proj__url"><span class="proj__url-host">mohamedramdanph.pages.dev</span><span class="proj__url-path" data-admin="/admin"></span></em>
-            </div>
-            <div class="proj__switch">
-              <div class="proj__toggle" role="group" aria-label="Show the site or the panel behind it">
-                <button type="button" class="proj__toggle-btn is-on" data-view-to="site" aria-pressed="true">Site</button>
-                <button type="button" class="proj__toggle-btn" data-view-to="admin" aria-pressed="false">Panel</button>
-              </div>
-              <span class="proj__switch-state" data-state-site="Showing the site" data-state-admin="Showing the panel" aria-live="polite">Showing the site</span>
-            </div>
-            <a class="proj__shot" href="project-mohamed-ramadan.html" aria-label="Mohamed Ramadan, read the case study">
-              <span class="proj__view is-on" data-view="site"><img src="assets/work-photographer.webp" alt="Mohamed Ramadan photography site" loading="lazy" /></span>
-              <span class="proj__view" data-view="admin"><img src="assets/admin-mohamed-dashboard.png" alt="The admin panel behind the photographer site, where he edits his albums himself" loading="lazy" /></span>
-              <video class="proj__loop" muted loop playsinline preload="none" data-src="assets/work-photographer-loop.mp4" aria-hidden="true"></video>
-            </a>
-          </div>
-          <div class="proj__body">
-          <p class="proj__label"><span class="proj__num">02</span><span class="proj__kind">Client site</span></p>
-          <h3 class="proj__name"><a href="project-mohamed-ramadan.html">Mohamed Ramadan</a></h3>
-          <p class="proj__line">Arabic photographer portfolio and gallery, right-to-left, with an admin panel he edits himself.</p>
-          <p class="proj__actions"><a class="proj__link" href="project-mohamed-ramadan.html">Case study <span aria-hidden="true">&#8594;</span></a><a class="proj__link proj__link--quiet" href="https://mohamedramdanph.pages.dev" target="_blank" rel="noopener">Live site <span aria-hidden="true">&#8599;</span></a></p>
-          </div>
-        </article>
-        <article class="proj" data-reveal>
-          <a class="proj__device" href="project-bon-abdo-basha.html" aria-label="Bon Abdo Basha, read the case study">
-            <span class="proj__bar" aria-hidden="true"><span></span><span></span><span></span><em>nourhan392003.github.io/abdo-basha-website</em></span>
-            <span class="proj__shot"><img src="assets/work-cafe.jpg" alt="Bon Abdo Basha cafe site" loading="lazy" />
-              <video class="proj__loop" muted loop playsinline preload="none" data-src="assets/work-cafe-loop.mp4" aria-hidden="true"></video></span>
-          </a>
-          <div class="proj__body">
-          <p class="proj__label"><span class="proj__num">03</span><span class="proj__kind">Cafe site</span></p>
-          <h3 class="proj__name"><a href="project-bon-abdo-basha.html">Bon Abdo Basha</a></h3>
-          <p class="proj__line">Cafe site with a searchable menu, opening hours and a WhatsApp order path.</p>
-          <p class="proj__actions"><a class="proj__link" href="project-bon-abdo-basha.html">Case study <span aria-hidden="true">&#8594;</span></a><a class="proj__link proj__link--quiet" href="https://nourhan392003.github.io/abdo-basha-website/" target="_blank" rel="noopener">Live site <span aria-hidden="true">&#8599;</span></a></p>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
 
   <!-- ── stack ────────────────────────────────────────────── -->
   <section class="about" id="about">
@@ -307,6 +311,12 @@
           line of CSS. The biggest is a trading-card store with bilingual pages, a Paymob
           checkout and a Convex backend. I am early in my career and I say so; what I have is
           work you can open in a browser.
+        </p>
+        <p data-reveal>
+          That is why I keep both halves together. When the same person draws the screen and
+          writes the panel behind it, nothing gets handed over and explained twice, and the
+          panel ends up shaped around the job the client does every day rather than around a
+          template.
         </p>
       </div>
     </div>
